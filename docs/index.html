@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.2.0</title>
-  <meta name="description" content="SELENE v1.2.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.3.0</title>
+  <meta name="description" content="SELENE v1.3.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
   <style>
     :root {
       color-scheme: dark;
@@ -166,7 +166,7 @@
       <div class="header-meta">
         <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
         <span>ME Frame (0–360°E)</span>
-        <span class="ver-badge" id="hdr-version">v1.2.0</span>
+        <span class="ver-badge" id="hdr-version">v1.3.0</span>
       </div>
     </header>
 
@@ -208,7 +208,7 @@
 
     <section class="grid-2">
       <div class="panel">
-        <h2>Blind Control Results (Live LROC WMS)</h2>
+        <h2>Blind Controls (WAC Baseline &amp; NAC CDRNAC4 Audit)</h2>
         <div id="blind-panel"></div>
         <div class="table-wrap" style="margin:12px 0 0;">
           <table>
@@ -281,7 +281,7 @@
     </section>
 
     <footer>
-      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.2.0</span></span>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.3.0</span></span>
       <span>Source: data/manifest.json · zero hardcoded counts</span>
     </footer>
   </div>
@@ -529,14 +529,23 @@
         <p><strong>Recall:</strong> ${esc(bl.positive_tiles_recovered)}/${esc(bl.positive_tiles_tested)} (${esc(bl.recall)}) · <strong>FPR:</strong> ${esc(bl.negative_tiles_false_alarm)}/${esc(bl.negative_tiles_tested)} (${esc(bl.false_alarm_rate)}) · <strong>Temp cleaned:</strong> ${esc(bl.all_temp_tiles_deleted)}</p>
         <p class="dim">${esc(bl.native_resolution_note)}</p>
       `;
-      document.getElementById('blind-sites-body').innerHTML = (bl.sites || []).map(s => `
+      const na = bl.nac_metadata_audit || {};
+      const nacMap = Object.fromEntries((na.sites || []).map(x => [x.id, x]));
+      document.getElementById('blind-panel').innerHTML += na.endpoint_status ? `
+        <p style="margin-top:8px;"><strong>NAC ODE:</strong> <code>${esc(na.endpoint_status)}</code> · <strong>Binary .IMG:</strong> <code>${esc(na.binary_fetch_status)}</code> · <strong>NAC Pixel Recall/FPR:</strong> ${esc(fmt(na.nac_pixel_recall))} / ${esc(fmt(na.nac_pixel_false_alarm_rate))}</p>
+        <p class="dim">${esc(na.honesty_note)}</p>
+      ` : '';
+      document.getElementById('blind-sites-body').innerHTML = (bl.sites || []).map(s => {
+        const n = nacMap[s.id];
+        const nacTag = n && n.sample_product_id ? ` | NAC: ${n.sample_product_id} (${n.sample_resolution_m_px} m/px, ${n.sample_incidence_deg}°, ${n.daylight_products} day strips)` : '';
+        return `
         <tr>
           <td>${esc(s.name)}</td>
           <td class="mono dim">${esc(s.control_type)}</td>
           <td class="mono">${s.detected ? 'yes' : 'no'}</td>
-          <td class="dim" style="white-space:normal;">${esc(s.diagnostic)}</td>
-        </tr>
-      `).join('');
+          <td class="dim" style="white-space:normal;">${esc(s.diagnostic + nacTag)}</td>
+        </tr>`;
+      }).join('');
 
       document.getElementById('queue-body').innerHTML = (state.queue.regions || []).map(r => `
         <tr>

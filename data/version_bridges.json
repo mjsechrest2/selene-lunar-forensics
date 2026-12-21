@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2.0",
-  "release_version": "v1.2.0",
+  "schema_version": "1.3.0",
+  "release_version": "v1.3.0",
   "bridges": [
     {
       "version": "v1.0.0",
@@ -64,6 +64,27 @@
         "total": 278
       },
       "notes": "Zero silent count jumps. No fabricated recall scores; real live WAC measurements recorded verbatim."
+    },
+    {
+      "version": "v1.3.0",
+      "date": "2026-12-21",
+      "summary": "Native PDS ODE CDRNAC4 discovery & SQ-MARE-01 metadata audit: added query_ode_nac_products() to scripts/lroc_stream.py, indexed real 0.4-2.0 m/px NAC product IDs/incidences across all 10 blind-control sites + 4 SQ-MARE-01 perimeter boxes (25 daylight strips). Direct binary .IMG/.tif downloads returned HTTP 403 (CloudFront/WAF); zero fabricated Tier 2-4 entries.",
+      "deltas": {
+        "Tier 0": 0,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 278,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0,
+        "total": 278
+      },
+      "notes": "Zero silent count jumps. Prior v1.2.0 WAC baseline (0/5 recall, 0/5 FPR) preserved alongside v1.3.0 NAC metadata audit."
     }
   ]
 }

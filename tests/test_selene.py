@@ -26,6 +26,7 @@ from classical_pit_detector import (
 )
 from essa_eval import check_essa_environment
 from lroc_stream import (
+    parse_ode_nac_response,
     estimate_resolution_m_px,
     generate_bbox_grid,
     stream_and_process_tile,
@@ -54,7 +55,7 @@ class TestManifestAndBridges(unittest.TestCase):
     def test_real_version_bridges_reconcile(self) -> None:
         counts = compute_counts(self.manifest["entries"])
         self.assertEqual(validate_version_bridges(self.bridges, counts), [])
-        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.2.0")
+        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.3.0")
 
     def test_portal_link_version_and_count_integrity(self) -> None:
         self.assertEqual(validate_portal_integrity(self.manifest["release_version"]), [])
@@ -205,6 +206,25 @@ class TestMorphometricsMultiIllumAndRedTeam(unittest.TestCase):
         self.assertIsNone(run_blind_controls(None, None)["recall"])
         self.assertEqual(check_essa_environment(None)["license"], "Apache-2.0")
 
+
+    def test_ode_nac_parser_and_index(self) -> None:
+        sample = {"ODEResults": {"Products": {"Product": [{
+            "Map_resolution": "0.428",
+            "Incidence_angle": "41.61",
+            "Emission_angle": "29.53",
+            "Phase_angle": "13.87",
+            "UTC_start_time": "2011-11-04T14:47:38.507000Z",
+            "LabelURL": "https://example.org/M175057326RC.xml",
+            "External_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M175057326RC",
+            "Product_files": {"Product_file": [{"FileName": "M175057326RC.IMG", "URL": "https://example.org/M175057326RC.IMG"}]}
+        }]}}}
+        parsed = parse_ode_nac_response(sample)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].product_id, "M175057326RC")
+        self.assertAlmostEqual(parsed[0].map_resolution_m_px, 0.428, places=3)
+        idx = json.loads((ROOT / "data" / "nac_catalog_index.json").read_text(encoding="utf-8"))
+        self.assertEqual(idx["pilot_tiles_indexed"], 4)
+        self.assertGreater(idx["total_daylight_products"], 0)
 
 if __name__ == "__main__":
     unittest.main()

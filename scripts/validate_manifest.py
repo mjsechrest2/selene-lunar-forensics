@@ -276,6 +276,7 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
     bridges = json.loads((DATA_DIR / "version_bridges.json").read_text(encoding="utf-8"))
     blind = json.loads((DATA_DIR / "blind_control_report.json").read_text(encoding="utf-8"))
     blind_live = json.loads((DATA_DIR / "blind_controls.json").read_text(encoding="utf-8"))
+    nac_idx = json.loads((DATA_DIR / "nac_catalog_index.json").read_text(encoding="utf-8"))
     sweep_queue = json.loads((DATA_DIR / "sweep_queue.json").read_text(encoding="utf-8"))
 
     errors = validate_manifest(manifest)
@@ -291,6 +292,7 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
             "blind_control_report.json",
             "blind_controls.json",
             "sweep_queue.json",
+            "nac_catalog_index.json",
         ):
             shutil.copyfile(DATA_DIR / fname, DOCS_DATA_DIR / fname)
 
@@ -312,6 +314,8 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
         "blind_control_recall": blind_live.get("recall"),
         "blind_control_fpr": blind_live.get("false_alarm_rate"),
         "essa_checkpoint_status": blind.get("essa_status", {}).get("checkpoint_status"),
+        "nac_pilot_daylight_strips": nac_idx.get("total_daylight_products"),
+        "nac_binary_http_status": nac_idx.get("binary_img_http_status"),
     }
 
     if emit_docs:

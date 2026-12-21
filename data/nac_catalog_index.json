@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.3.0",
+  "release_version": "v1.3.0",
+  "generated_at": "2026-12-21T22:06:08Z",
+  "region_id": "SQ-MARE-01",
+  "region_name": "Mare Tranquillitatis perimeter",
+  "ode_endpoint": "https://oderest.rsl.wustl.edu/live2/?pt=CDRNAC4",
+  "binary_img_http_status": 403,
+  "pilot_tiles_indexed": 4,
+  "total_ode_products_found": 32,
+  "total_daylight_products": 25,
+  "multi_illumination_ready_tiles": 4,
+  "tiles": [
+    {
+      "tile_id": "SQ-MARE-01-T01",
+      "bbox": {
+        "min_lat": 7.4,
+        "max_lat": 7.6,
+        "min_lon": 32.4,
+        "max_lon": 32.6
+      },
+      "ode_products_found": 8,
+      "daylight_products": 5,
+      "distinct_incidence_angles_deg": [
+        6.9,
+        7.0,
+        45.7,
+        45.8,
+        59.1
+      ],
+      "multi_illumination_ready": true,
+      "binary_fetch_status": "blocked_http_403",
+      "products": [
+        {
+          "product_id": "M1389149089LC",
+          "map_resolution_m_px": 0.892,
+          "incidence_angle_deg": 6.93,
+          "emission_angle_deg": 1.73,
+          "phase_angle_deg": 8.12,
+          "utc_start_time": "2021-10-17T22:30:22.393000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049B/DATA/ESM4/2021290/NAC/M1389149089LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049B/DATA/ESM4/2021290/NAC/M1389149089LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1389149089LC"
+        },
+        {
+          "product_id": "M1389149089RC",
+          "map_resolution_m_px": 0.891,
+          "incidence_angle_deg": 7.02,
+          "emission_angle_deg": 1.17,
+          "phase_angle_deg": 6.41,
+          "utc_start_time": "2021-10-17T22:30:22.393000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049B/DATA/ESM4/2021290/NAC/M1389149089RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049B/DATA/ESM4/2021290/NAC/M1389149089RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1389149089RC"
+        },
+        {
+          "product_id": "M1304583873RC",
+          "map_resolution_m_px": 0.962,
+          "incidence_angle_deg": 59.06,
+          "emission_angle_deg": 1.17,
+          "phase_angle_deg": 57.89,
+          "utc_start_time": "2019-02-12T04:10:05.993000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038B/DATA/ESM3/2019043/NAC/M1304583873RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038B/DATA/ESM3/2019043/NAC/M1304583873RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1304583873RC"
+        }
+      ]
+    },
+    {
+      "tile_id": "SQ-MARE-01-T02",
+      "bbox": {
+        "min_lat": 7.4,
+        "max_lat": 7.6,
+        "min_lon": 33.6,
+        "max_lon": 33.8
+      },
+      "ode_products_found": 8,
+      "daylight_products": 7,
+      "distinct_incidence_angles_deg": [
+        13.0,
+        26.7,
+        26.8,
+        29.3,
+        50.2,
+        50.3
+      ],
+      "multi_illumination_ready": true,
+      "binary_fetch_status": "blocked_http_403",
+      "products": [
+        {
+          "product_id": "M111375309LC",
+          "map_resolution_m_px": 0.517,
+          "incidence_angle_deg": 26.74,
+          "emission_angle_deg": 1.7,
+          "phase_angle_deg": 28.36,
+          "utc_start_time": "2009-10-28T13:20:41.749000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009301/NAC/M111375309LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009301/NAC/M111375309LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M111375309LC"
+        },
+        {
+          "product_id": "M111375309RC",
+          "map_resolution_m_px": 0.517,
+          "incidence_angle_deg": 26.81,
+          "emission_angle_deg": 1.14,
+          "phase_angle_deg": 25.76,
+          "utc_start_time": "2009-10-28T13:20:41.749000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009301/NAC/M111375309RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009301/NAC/M111375309RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M111375309RC"
+        },
+        {
+          "product_id": "M1254023380LC",
+          "map_resolution_m_px": 0.878,
+          "incidence_angle_deg": 13.01,
+          "emission_angle_deg": 1.73,
+          "phase_angle_deg": 14.41,
+          "utc_start_time": "2017-07-06T23:35:12.829000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1032/DATA/ESM3/2017187/NAC/M1254023380LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1032/DATA/ESM3/2017187/NAC/M1254023380LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1254023380LC"
+        }
+      ]
+    },
+    {
+      "tile_id": "SQ-MARE-01-T03",
+      "bbox": {
+        "min_lat": 8.8,
+        "max_lat": 9.0,
+        "min_lon": 32.4,
+        "max_lon": 32.6
+      },
+      "ode_products_found": 8,
+      "daylight_products": 8,
+      "distinct_incidence_angles_deg": [
+        30.6,
+        30.7,
+        39.2,
+        40.4,
+        45.9,
+        52.2
+      ],
+      "multi_illumination_ready": true,
+      "binary_fetch_status": "blocked_http_403",
+      "products": [
+        {
+          "product_id": "M1376235773LC",
+          "map_resolution_m_px": 0.776,
+          "incidence_angle_deg": 30.61,
+          "emission_angle_deg": 1.73,
+          "phase_angle_deg": 32.3,
+          "utc_start_time": "2021-05-21T11:28:26.186000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021141/NAC/M1376235773LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021141/NAC/M1376235773LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1376235773LC"
+        },
+        {
+          "product_id": "M1376235773RC",
+          "map_resolution_m_px": 0.775,
+          "incidence_angle_deg": 30.72,
+          "emission_angle_deg": 1.21,
+          "phase_angle_deg": 29.78,
+          "utc_start_time": "2021-05-21T11:28:26.186000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021141/NAC/M1376235773RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021141/NAC/M1376235773RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1376235773RC"
+        },
+        {
+          "product_id": "M1274019398RC",
+          "map_resolution_m_px": 0.819,
+          "incidence_angle_deg": 52.25,
+          "emission_angle_deg": 1.15,
+          "phase_angle_deg": 51.12,
+          "utc_start_time": "2018-02-23T10:02:11.002000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1034/DATA/ESM3/2018054/NAC/M1274019398RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1034/DATA/ESM3/2018054/NAC/M1274019398RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1274019398RC"
+        }
+      ]
+    },
+    {
+      "tile_id": "SQ-MARE-01-T04",
+      "bbox": {
+        "min_lat": 8.8,
+        "max_lat": 9.0,
+        "min_lon": 33.6,
+        "max_lon": 33.8
+      },
+      "ode_products_found": 8,
+      "daylight_products": 5,
+      "distinct_incidence_angles_deg": [
+        12.8,
+        12.9,
+        15.2,
+        15.3,
+        18.4
+      ],
+      "multi_illumination_ready": true,
+      "binary_fetch_status": "blocked_http_403",
+      "products": [
+        {
+          "product_id": "M1404392057LC",
+          "map_resolution_m_px": 0.879,
+          "incidence_angle_deg": 18.4,
+          "emission_angle_deg": 1.75,
+          "phase_angle_deg": 20.01,
+          "utc_start_time": "2022-04-12T08:39:49.680000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022102/NAC/M1404392057LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022102/NAC/M1404392057LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1404392057LC"
+        },
+        {
+          "product_id": "M1210499363LC",
+          "map_resolution_m_px": 0.925,
+          "incidence_angle_deg": 15.19,
+          "emission_angle_deg": 1.73,
+          "phase_angle_deg": 16.72,
+          "utc_start_time": "2016-02-19T05:34:55.979000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016050/NAC/M1210499363LC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016050/NAC/M1210499363LC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1210499363LC"
+        },
+        {
+          "product_id": "M1210499363RC",
+          "map_resolution_m_px": 0.923,
+          "incidence_angle_deg": 15.31,
+          "emission_angle_deg": 1.16,
+          "phase_angle_deg": 14.34,
+          "utc_start_time": "2016-02-19T05:34:55.979000Z",
+          "img_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016050/NAC/M1210499363RC.IMG",
+          "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016050/NAC/M1210499363RC.xml",
+          "external_url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1210499363RC"
+        }
+      ]
+    }
+  ]
+}

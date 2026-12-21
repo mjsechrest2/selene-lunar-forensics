@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2.0",
-  "release_version": "v1.2.0",
+  "schema_version": "1.3.0",
+  "release_version": "v1.3.0",
   "policy": "Priority-ordered non-overlapping bounding-box tile queue: (1) Mare, (2) Highlands, (3) Polar / PSR margins.",
   "regions": [
     {
@@ -9,15 +9,20 @@
       "priority": 1,
       "terrain_class": "Mare",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 32.0, "min_lat": 7.0, "max_lon": 34.4, "max_lat": 9.4 },
+      "bbox": {
+        "min_lon": 32.0,
+        "min_lat": 7.0,
+        "max_lon": 34.4,
+        "max_lat": 9.4
+      },
       "tile_step_deg": 0.4,
       "tiles_planned": 36,
       "tiles_processed": 0,
-      "status": "pending",
+      "status": "blocked",
       "yield_t2": 0,
       "yield_t3": 0,
       "yield_t4": 0,
-      "notes": "Surrounds Mare Tranquillitatis Pit (MTP, 8.3355°N, 33.222°E)."
+      "notes": "ODE CDRNAC4 metadata indexed (25 daylight strips across 4 pilot boxes); binary .IMG/.tif download blocked (HTTP 403 CloudFront/WAF). Tier 2-4 honestly 0."
     },
     {
       "id": "SQ-MARE-02",
@@ -25,7 +30,12 @@
       "priority": 1,
       "terrain_class": "Mare",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 301.2, "min_lat": 12.8, "max_lon": 304.2, "max_lat": 15.2 },
+      "bbox": {
+        "min_lon": 301.2,
+        "min_lat": 12.8,
+        "max_lon": 304.2,
+        "max_lat": 15.2
+      },
       "tile_step_deg": 0.5,
       "tiles_planned": 30,
       "tiles_processed": 0,
@@ -33,7 +43,7 @@
       "yield_t2": 0,
       "yield_t3": 0,
       "yield_t4": 0,
-      "notes": "Volcanic dome field surrounding Marius Hills Pit (14.0917°N, 303.2299°E) & West Marius Hills Pit."
+      "notes": "Volcanic dome field surrounding Marius Hills Pit (14.0917\u00b0N, 303.2299\u00b0E) & West Marius Hills Pit."
     },
     {
       "id": "SQ-MARE-03",
@@ -41,7 +51,12 @@
       "priority": 1,
       "terrain_class": "Mare",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 164.5, "min_lat": -37.2, "max_lon": 167.5, "max_lat": -34.7 },
+      "bbox": {
+        "min_lon": 164.5,
+        "min_lat": -37.2,
+        "max_lon": 167.5,
+        "max_lat": -34.7
+      },
       "tile_step_deg": 0.5,
       "tiles_planned": 30,
       "tiles_processed": 0,
@@ -49,7 +64,7 @@
       "yield_t2": 0,
       "yield_t3": 0,
       "yield_t4": 0,
-      "notes": "Far-side mare basin containing Mare Ingenii Pit (-35.9494°S, 166.0559°E)."
+      "notes": "Far-side mare basin containing Mare Ingenii Pit (-35.9494\u00b0S, 166.0559\u00b0E)."
     },
     {
       "id": "SQ-MARE-04",
@@ -57,7 +72,12 @@
       "priority": 1,
       "terrain_class": "Mare",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 24.4, "min_lat": 43.8, "max_lon": 26.8, "max_lat": 46.2 },
+      "bbox": {
+        "min_lon": 24.4,
+        "min_lat": 43.8,
+        "max_lon": 26.8,
+        "max_lat": 46.2
+      },
       "tile_step_deg": 0.4,
       "tiles_planned": 36,
       "tiles_processed": 0,
@@ -65,15 +85,20 @@
       "yield_t2": 0,
       "yield_t3": 0,
       "yield_t4": 0,
-      "notes": "High-latitude mare plain surrounding Lacus Mortis Pit (44.9608°N, 25.6119°E)."
+      "notes": "High-latitude mare plain surrounding Lacus Mortis Pit (44.9608\u00b0N, 25.6119\u00b0E)."
     },
     {
       "id": "SQ-MARE-05",
-      "name": "Oceanus Procellarum (Rümker)",
+      "name": "Oceanus Procellarum (R\u00fcmker)",
       "priority": 1,
       "terrain_class": "Mare",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 300.0, "min_lat": 40.0, "max_lon": 304.0, "max_lat": 44.0 },
+      "bbox": {
+        "min_lon": 300.0,
+        "min_lat": 40.0,
+        "max_lon": 304.0,
+        "max_lat": 44.0
+      },
       "tile_step_deg": 0.5,
       "tiles_planned": 64,
       "tiles_processed": 0,
@@ -89,7 +114,12 @@
       "priority": 2,
       "terrain_class": "Highlands",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 119.2, "min_lat": 5.8, "max_lon": 120.4, "max_lat": 7.0 },
+      "bbox": {
+        "min_lon": 119.2,
+        "min_lat": 5.8,
+        "max_lon": 120.4,
+        "max_lat": 7.0
+      },
       "tile_step_deg": 0.3,
       "tiles_planned": 16,
       "tiles_processed": 0,
@@ -105,7 +135,12 @@
       "priority": 2,
       "terrain_class": "Highlands",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 347.6, "min_lat": -44.2, "max_lon": 349.6, "max_lat": -42.4 },
+      "bbox": {
+        "min_lon": 347.6,
+        "min_lat": -44.2,
+        "max_lon": 349.6,
+        "max_lat": -42.4
+      },
       "tile_step_deg": 0.4,
       "tiles_planned": 25,
       "tiles_processed": 0,
@@ -117,11 +152,16 @@
     },
     {
       "id": "SQ-POL-01",
-      "name": "South Pole (Shackleton–de Gerlache Margin)",
+      "name": "South Pole (Shackleton\u2013de Gerlache Margin)",
       "priority": 3,
       "terrain_class": "Polar / PSR",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 0.0, "min_lat": -89.5, "max_lon": 30.0, "max_lat": -85.0 },
+      "bbox": {
+        "min_lon": 0.0,
+        "min_lat": -89.5,
+        "max_lon": 30.0,
+        "max_lat": -85.0
+      },
       "tile_step_deg": 1.5,
       "tiles_planned": 60,
       "tiles_processed": 0,
@@ -137,7 +177,12 @@
       "priority": 3,
       "terrain_class": "Polar / PSR",
       "wms_layer": "luna_wac_global",
-      "bbox": { "min_lon": 15.0, "min_lat": 85.0, "max_lon": 45.0, "max_lat": 89.5 },
+      "bbox": {
+        "min_lon": 15.0,
+        "min_lat": 85.0,
+        "max_lon": 45.0,
+        "max_lat": 89.5
+      },
       "tile_step_deg": 1.5,
       "tiles_planned": 60,
       "tiles_processed": 0,
