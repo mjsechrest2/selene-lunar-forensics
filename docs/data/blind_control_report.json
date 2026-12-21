@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
-  "release_version": "v1.0.0",
+  "schema_version": "1.1.0",
+  "release_version": "v1.1.0",
   "status": "not_run_no_live_nac_tiles",
-  "detector_version": "classical-shadow-geom-v1.0.0",
+  "detector_version": "classical-shadow-geom-v1.1.0",
   "positive_tiles_tested": 0,
   "positive_tiles_recovered": null,
   "negative_tiles_tested": 0,
@@ -14,17 +14,78 @@
     "repo_url": "https://github.com/dlecorre387/Entrances-to-Sub-Surface-Areas",
     "license": "Apache-2.0",
     "checkpoint_doi": "https://doi.org/10.5281/zenodo.15438463",
+    "zenodo_published": "2025-05-16",
+    "zenodo_license": "cc-by-4.0",
     "checkpoint_filename": "ESSA_ResNet50FPN_best_version.pt",
+    "checkpoint_size_mb": 551.67,
+    "companion_files": [
+      {
+        "name": "ESSA_ResNet50FPN_best_version.pt",
+        "size_mb": 551.67
+      },
+      {
+        "name": "ESSA_shapefiles.zip",
+        "size_mb": 0.88
+      },
+      {
+        "name": "training_images.csv",
+        "size_mb": 0.01
+      }
+    ],
     "reported_literature_bbox_f1_pct": 82.4,
     "reported_literature_mask_f1_pct": 93.7,
-    "checkpoint_status": "blocked_missing_pytorch_and_zenodo_504",
-    "notes": "Zenodo API returned HTTP 504 Gateway Time-out during v1.0.0 build and PyTorch is not installed in the build runtime. Literature F1 scores are cited verbatim from the ESSA repository README and are NOT SELENE local measurements."
+    "checkpoint_status": "zenodo_verified_requires_gpu_pytorch",
+    "notes": "Zenodo API record verified live (HTTP 200, published 2025-05-16, cc-by-4.0). 551.67 MB PyTorch checkpoint not bundled in git repo; execute notebooks/selene_essa_blind_colab.ipynb on a PyTorch GPU runtime."
   },
   "lroc_endpoints": {
     "wms_capabilities": "https://wms.im-ldi.com/lroc?SERVICE=WMS&REQUEST=GetCapabilities",
     "wms_status": "HTTP 200 (351 layers incl. luna_pits & Apollo high-res NAC mosaics)",
+    "lpa_list_url": "https://lroc.im-ldi.com/atlases/pits/list",
+    "lpa_list_status": "HTTP 200 (278 published pit rows ingested)",
     "nasa_trek_wmts": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/WMTSCapabilities.xml",
     "nasa_trek_status": "HTTP 200"
   },
+  "pre_sweep_gates": [
+    {
+      "gate": "Tier 0 Lunar Pit Atlas ingested",
+      "status": "pass",
+      "detail": "278 deduplicated pits (14 mare / 264 impact melt)"
+    },
+    {
+      "gate": "Human hardware exclusion lane",
+      "status": "pass",
+      "detail": "51 verified spacecraft sites"
+    },
+    {
+      "gate": "8GB-safe LROC WMS streaming + temp cleanup",
+      "status": "pass",
+      "detail": "scripts/lroc_stream.py unit-tested"
+    },
+    {
+      "gate": "Hardened detector + Red-Team Tier 4 kill logging",
+      "status": "pass",
+      "detail": "classical-shadow-geom-v1.1.0"
+    },
+    {
+      "gate": "Multi-illumination Tier 2 -> Tier 1 gate",
+      "status": "pass",
+      "detail": "scripts/multi_illumination.py"
+    },
+    {
+      "gate": "Change detection Tier 3 quarantine",
+      "status": "pass",
+      "detail": "scripts/change_detection.py"
+    },
+    {
+      "gate": "ESSA Zenodo checkpoint metadata verified",
+      "status": "pass",
+      "detail": "551.67 MB cc-by-4.0 (Colab GPU notebook ready)"
+    },
+    {
+      "gate": "Live blind recall on withheld NAC tiles",
+      "status": "pending",
+      "detail": "Run notebooks/selene_essa_blind_colab.ipynb on real NAC stack"
+    }
+  ],
   "note": "No fabricated blind recall scores. Real recall and false-alarm rates will populate only after running blind_control_harness.py on withheld LROC NAC positive/negative GeoTIFF tile stacks."
 }

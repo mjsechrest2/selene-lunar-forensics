@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.0.0</title>
-  <meta name="description" content="SELENE v1.0.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.1.0</title>
+  <meta name="description" content="SELENE v1.1.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
   <style>
     :root {
       color-scheme: dark;
@@ -27,7 +27,6 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       background: var(--bg);
       color: var(--ink);
@@ -36,187 +35,58 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 20px 24px 56px;
-    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 24px 56px; }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 24px;
     }
+    .brand-group { display: flex; align-items: baseline; gap: 12px; }
+    .brand { font-size: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+    .subtitle { font-size: 13px; color: var(--ink-dim); }
+    .header-meta { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+    .ver-badge { border: 1px solid var(--line-strong); color: var(--ink); padding: 2px 8px; letter-spacing: 0.04em; }
 
-    .brand-group {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--ink-dim);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .ver-badge {
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-      padding: 2px 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 14px 16px;
-    }
-
-    .kpi-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-family: var(--mono);
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-
-    .kpi-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-dim);
-      margin-top: 4px;
-    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; }
+    .kpi-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: var(--mono); font-size: 24px; font-weight: 500; color: var(--ink); line-height: 1.1; }
+    .kpi-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); margin-top: 4px; }
 
     .notice {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      padding: 12px 16px;
-      margin-bottom: 24px;
-      color: var(--ink-dim);
-      font-size: 13px;
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+      padding: 12px 16px; margin-bottom: 20px; color: var(--ink-dim); font-size: 13px;
     }
-
     .notice strong { color: var(--ink); font-weight: 600; }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-dim);
-      padding: 6px 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim);
+      padding: 6px 11px; font-family: var(--mono); font-size: 11px; cursor: pointer;
     }
-
     .tab:hover { border-color: var(--line-strong); color: var(--ink); }
-    .tab.active {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--ink);
-    }
+    .tab.active { background: var(--surface-hover); border-color: var(--accent); color: var(--ink); }
 
-    .search {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      padding: 6px 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      width: 260px;
-      max-width: 100%;
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search, .select {
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 6px 10px; font-family: var(--mono); font-size: 12px;
     }
-    .search:focus { outline: none; border-color: var(--accent); }
+    .search { width: 220px; max-width: 100%; }
+    .select { max-width: 210px; }
+    .search:focus, .select:focus { outline: none; border-color: var(--accent); }
 
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      overflow-x: auto;
-      margin-bottom: 28px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-    }
-
+    .table-wrap { background: var(--surface); border: 1px solid var(--line); overflow-x: auto; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); white-space: nowrap; }
     th {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      cursor: pointer;
-      user-select: none;
+      font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink-muted); cursor: pointer; user-select: none;
     }
     th:hover { color: var(--ink); }
-
     tbody tr { cursor: pointer; transition: background 100ms ease; }
     tbody tr:hover { background: var(--surface-hover); }
     tbody tr:last-child td { border-bottom: none; }
@@ -225,115 +95,59 @@
     .dim { color: var(--ink-dim); }
     .muted { color: var(--ink-muted); }
 
-    .pill {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border: 1px solid var(--line-strong);
-      letter-spacing: 0.03em;
-    }
+    .pill { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 6px; border: 1px solid var(--line-strong); }
     .pill-t0 { color: var(--t0); border-color: rgba(125,166,201,0.4); }
     .pill-t1 { color: var(--t1); border-color: rgba(126,196,154,0.4); }
     .pill-t2 { color: var(--t2); border-color: rgba(214,178,111,0.4); }
     .pill-t3 { color: var(--t3); border-color: rgba(212,138,106,0.4); }
     .pill-t4 { color: var(--t4); border-color: rgba(141,137,131,0.4); }
+    .pill-pass { color: var(--t1); border-color: rgba(126,196,154,0.4); }
+    .pill-pend { color: var(--t2); border-color: rgba(214,178,111,0.4); }
 
-    .empty-row td {
-      text-align: center;
-      color: var(--ink-dim);
-      padding: 28px 16px;
-      cursor: default;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 18px 20px;
-    }
-
+    .empty-row td { text-align: center; color: var(--ink-dim); padding: 28px 16px; cursor: default; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; }
     .panel h2 {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-dim);
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--ink-dim); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px;
     }
-
-    .panel p, .panel li {
-      color: var(--ink-dim);
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
+    .panel p, .panel li { color: var(--ink-dim); font-size: 13px; margin-bottom: 8px; }
     .panel ul { padding-left: 18px; }
     .panel strong { color: var(--ink); font-weight: 500; }
 
+    .pager {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: var(--ink-dim); margin: -14px 0 24px;
+    }
+    .pager button {
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 4px 10px; font-family: var(--mono); font-size: 11px; cursor: pointer;
+    }
+    .pager button:disabled { opacity: 0.4; cursor: default; }
+
     footer {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
+      border-top: 1px solid var(--line); padding-top: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-family: var(--mono); font-size: 11px; color: var(--ink-muted);
     }
 
     dialog {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line-strong);
-      max-width: 680px;
-      width: calc(100% - 32px);
-      margin: auto;
-      padding: 0;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+      max-width: 680px; width: calc(100% - 32px); margin: auto; padding: 0;
     }
     dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--line); }
     .modal-body { padding: 16px 18px; max-height: 75vh; overflow-y: auto; }
-    .close-btn {
-      background: transparent;
-      border: 1px solid var(--line-strong);
-      color: var(--ink-dim);
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 8px;
-      cursor: pointer;
-    }
+    .close-btn { background: transparent; border: 1px solid var(--line-strong); color: var(--ink-dim); font-family: var(--mono); font-size: 11px; padding: 3px 8px; cursor: pointer; }
     .close-btn:hover { color: var(--ink); border-color: var(--accent); }
-
-    .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-bottom: 14px; font-size: 12px; }
     .kv-k { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
     .kv-v { font-family: var(--mono); color: var(--ink); word-break: break-word; }
 
     @media (max-width: 640px) {
       .wrap { padding: 14px 14px 40px; }
       .kv-grid { grid-template-columns: 1fr; }
-      .search { width: 100%; }
+      .search, .select { width: 100%; max-width: 100%; }
     }
   </style>
 </head>
@@ -347,19 +161,24 @@
       <div class="header-meta">
         <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
         <span>ME Frame (0–360°E)</span>
-        <span class="ver-badge" id="hdr-version">v1.0.0</span>
+        <span class="ver-badge" id="hdr-version">v1.1.0</span>
       </div>
     </header>
 
     <section class="kpis" id="kpi-row" aria-label="Catalog metrics"></section>
 
-    <div class="notice" id="terminology-notice">
-      <strong>Terminology &amp; Provenance Rule:</strong> Every row loads dynamically from <code>data/manifest.json</code> (single source of truth). Unconfirmed detections are strictly labeled <strong>candidates</strong> (never discoveries). Non-pit or unexplained multi-epoch changes are quarantined in Tier 3 as <strong>unexplained feature pending review</strong>.
+    <div class="notice">
+      <strong>Terminology &amp; Provenance Rule:</strong> Every count and row loads dynamically from <code>data/manifest.json</code> (single source of truth). Unconfirmed detections are strictly labeled <strong>candidates</strong> (never discoveries). Non-pit or unexplained multi-epoch changes are quarantined in Tier 3 as <strong>unexplained feature pending review</strong>.
     </div>
 
     <div class="controls">
       <div class="tabs" id="tier-tabs" role="tablist"></div>
-      <input type="search" class="search" id="search-input" placeholder="Search id, name, region, LROC ID…" aria-label="Search catalog">
+      <div class="filters">
+        <select class="select" id="region-filter" aria-label="Filter by region">
+          <option value="">All regions</option>
+        </select>
+        <input type="search" class="search" id="search-input" placeholder="Search id, name, region, LROC ID…" aria-label="Search catalog">
+      </div>
     </div>
 
     <div class="table-wrap">
@@ -368,21 +187,28 @@
         <tbody id="catalog-body"></tbody>
       </table>
     </div>
+    <div class="pager" id="pager"></div>
 
     <section class="grid-2">
       <div class="panel">
-        <h2>Methodology &amp; Blind Controls</h2>
-        <div id="blind-panel"></div>
+        <h2>Pre-Sweep Gate Checklist</h2>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr><th>Gate</th><th>Status</th><th>Detail</th></tr>
+            </thead>
+            <tbody id="gates-body"></tbody>
+          </table>
+        </div>
       </div>
       <div class="panel">
-        <h2>Red-Team Kill Rules &amp; ESSA Status</h2>
-        <ul>
-          <li><strong>Missing sunlit opposite rim:</strong> shadow-only patch killed as <code>Tier 4</code>.</li>
-          <li><strong>Low rim-to-floor contrast:</strong> insufficient albedo step killed as <code>Tier 4</code>.</li>
-          <li><strong>Non-circular deep shadow:</strong> routed to <code>Tier 3</code> (<em>unexplained feature pending review</em>) for human inspection.</li>
-          <li><strong>Multi-illumination gate:</strong> <code>Tier 1</code> requires ≥2 LROC NAC observations at distinct sun incidence angles.</li>
-        </ul>
+        <h2>Methodology, Red-Team &amp; ESSA Status</h2>
+        <div id="blind-panel"></div>
         <div id="essa-panel"></div>
+        <ul style="margin-top:10px;">
+          <li><strong>Tier 4 Kills:</strong> saturated tiles, mosaic seams/banding, secondary crater chains, boulder shadows, symmetric impact craters, missing sunlit opposite rim, low contrast.</li>
+          <li><strong>Multi-illumination Gate:</strong> Tier 1 requires ≥2 LROC NAC observations at distinct sun incidence angles.</li>
+        </ul>
       </div>
     </section>
 
@@ -393,14 +219,7 @@
           <table>
             <thead>
               <tr>
-                <th>Version</th>
-                <th>Date</th>
-                <th>T0</th>
-                <th>T1</th>
-                <th>T2</th>
-                <th>T3</th>
-                <th>T4</th>
-                <th>Total</th>
+                <th>Version</th><th>Date</th><th>ΔT0</th><th>T0</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Total</th>
               </tr>
             </thead>
             <tbody id="bridges-body"></tbody>
@@ -412,16 +231,16 @@
         <h2>Credits &amp; Researcher-First Disclosure</h2>
         <p><strong>Disclosure Policy:</strong> Any <code>Tier 1</code> skylight candidate or novel subsurface-access feature is reported first to the <strong>LROC Science Operations Center at Arizona State University</strong> prior to public promotion.</p>
         <ul>
-          <li><strong>NASA / GSFC / ASU / Intuitive Machines:</strong> LROC NAC/WAC imagery, WMS service, and Spacecraft Coordinates 2016 Update (Wagner et al., 2016, <em>Icarus</em>, <a href="https://dx.doi.org/10.1016/j.icarus.2016.05.011">DOI</a>).</li>
-          <li><strong>Lunar Pit Atlas:</strong> R. V. Wagner &amp; M. S. Robinson (2021, 2022), <a href="https://www.lroc.asu.edu/atlases/pits">lroc.asu.edu/atlases/pits</a>.</li>
-          <li><strong>ESSA Model:</strong> Daniel Le Corre, <a href="https://github.com/dlecorre387/Entrances-to-Sub-Surface-Areas">Entrances-to-Sub-Surface-Areas</a> (Apache-2.0), checkpoint <a href="https://doi.org/10.5281/zenodo.15438463">Zenodo DOI</a>.</li>
+          <li><strong>NASA / GSFC / ASU / Intuitive Machines:</strong> LROC NAC/WAC imagery, WMS service, Spacecraft Coordinates 2016 Update (Wagner et al., 2016, <em>Icarus</em>, <a href="https://dx.doi.org/10.1016/j.icarus.2016.05.011">DOI</a>).</li>
+          <li><strong>Lunar Pit Atlas:</strong> R. V. Wagner &amp; M. S. Robinson (2021, 2022), <a href="https://lroc.im-ldi.com/atlases/pits/list">lroc.im-ldi.com/atlases/pits/list</a>.</li>
+          <li><strong>ESSA Model:</strong> Daniel Le Corre, <a href="https://github.com/dlecorre387/Entrances-to-Sub-Surface-Areas">Entrances-to-Sub-Surface-Areas</a> (Apache-2.0), checkpoint <a href="https://doi.org/10.5281/zenodo.15438463">Zenodo DOI</a> (<code>cc-by-4.0</code>).</li>
         </ul>
       </div>
     </section>
 
     <footer>
-      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.0.0</span></span>
-      <span id="ftr-source">Source: data/manifest.json · zero hardcoded counts</span>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.1.0</span></span>
+      <span>Source: data/manifest.json · zero hardcoded counts</span>
     </footer>
   </div>
 
@@ -434,6 +253,7 @@
   </dialog>
 
   <script>
+    const PAGE_SIZE = 50;
     const state = {
       stats: null,
       manifest: null,
@@ -441,9 +261,11 @@
       bridges: null,
       blind: null,
       activeTab: 'Tier 0',
+      region: '',
       search: '',
       sortKey: 'id',
       sortDir: 1,
+      page: 1,
     };
 
     const TAB_ORDER = [
@@ -459,34 +281,30 @@
       return v === null || v === undefined || v === '' ? '—' : `${v}${suffix}`;
     }
 
-    function tierPill(tier) {
-      const cls = {
-        'Tier 0': 'pill-t0',
-        'Tier 1': 'pill-t1',
-        'Tier 2': 'pill-t2',
-        'Tier 3': 'pill-t3',
-        'Tier 4': 'pill-t4',
-      }[tier] || '';
-      return `<span class="pill ${cls}">${tier}</span>`;
-    }
-
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
 
+    function tierPill(tier) {
+      const cls = {
+        'Tier 0': 'pill-t0', 'Tier 1': 'pill-t1', 'Tier 2': 'pill-t2', 'Tier 3': 'pill-t3', 'Tier 4': 'pill-t4'
+      }[tier] || '';
+      return `<span class="pill ${cls}">${esc(tier)}</span>`;
+    }
+
     function renderKPIs() {
       const s = state.stats;
       const tc = s.tier_counts;
       const items = [
-        { label: 'Manifest Total', value: s.total_manifest_entries, sub: `${s.total_observations} LROC observations` },
-        { label: 'Tier 0 Known', value: tc['Tier 0'], sub: `${s.lpa_published_total ?? '—'} in published LPA` },
+        { label: 'Manifest Total', value: s.total_manifest_entries, sub: `${s.total_observations} observations` },
+        { label: 'Tier 0 Known', value: tc['Tier 0'], sub: `${s.lpa_published_total ?? '—'} published LPA` },
         { label: 'Tier 1 Confirmed', value: tc['Tier 1'], sub: 'Multi-illumination' },
         { label: 'Tier 2 Candidates', value: tc['Tier 2'], sub: 'Single-image / pending' },
         { label: 'Tier 3 Strange Lane', value: tc['Tier 3'], sub: 'Quarantined review' },
         { label: 'Tier 4 Rejected', value: tc['Tier 4'], sub: 'Logged kill reason' },
-        { label: 'Human Hardware', value: s.human_hardware_count, sub: 'Separate exclusion lane' },
+        { label: 'Human Hardware', value: s.human_hardware_count, sub: 'Exclusion lane' },
       ];
       document.getElementById('kpi-row').innerHTML = items.map(k => `
         <div class="kpi">
@@ -495,6 +313,14 @@
           <div class="kpi-sub">${esc(k.sub)}</div>
         </div>
       `).join('');
+    }
+
+    function populateRegions() {
+      const sel = document.getElementById('region-filter');
+      const regions = [...new Set((state.manifest.entries || []).map(e => e.region).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">All regions (${regions.length})</option>` +
+        regions.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+      sel.style.display = state.activeTab === 'Hardware' ? 'none' : '';
     }
 
     function renderTabs() {
@@ -509,6 +335,8 @@
           state.activeTab = btn.dataset.tab;
           state.sortKey = 'id';
           state.sortDir = 1;
+          state.page = 1;
+          document.getElementById('region-filter').style.display = state.activeTab === 'Hardware' ? 'none' : '';
           renderTabs();
           renderTable();
         });
@@ -519,10 +347,30 @@
       const aNull = a === null || a === undefined || a === '';
       const bNull = b === null || b === undefined || b === '';
       if (aNull && bNull) return 0;
-      if (aNull) return 1; // Always pin nulls to bottom
+      if (aNull) return 1;
       if (bNull) return -1;
       if (typeof a === 'number' && typeof b === 'number') return (a - b) * dir;
       return String(a).localeCompare(String(b)) * dir;
+    }
+
+    function renderPager(totalRows, totalPages) {
+      const pager = document.getElementById('pager');
+      if (totalRows <= PAGE_SIZE) {
+        pager.innerHTML = `<span>Showing ${totalRows} of ${totalRows}</span><span></span>`;
+        return;
+      }
+      const start = (state.page - 1) * PAGE_SIZE + 1;
+      const end = Math.min(state.page * PAGE_SIZE, totalRows);
+      pager.innerHTML = `
+        <span>Showing ${start}–${end} of ${totalRows}</span>
+        <span>
+          <button type="button" id="pg-prev" ${state.page <= 1 ? 'disabled' : ''}>Prev</button>
+          <span style="margin:0 8px;">${state.page} / ${totalPages}</span>
+          <button type="button" id="pg-next" ${state.page >= totalPages ? 'disabled' : ''}>Next</button>
+        </span>
+      `;
+      document.getElementById('pg-prev')?.addEventListener('click', () => { state.page--; renderTable(); });
+      document.getElementById('pg-next')?.addEventListener('click', () => { state.page++; renderTable(); });
     }
 
     function renderTable() {
@@ -546,10 +394,14 @@
         let rows = (state.hardware.sites || []).filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
         rows.sort((a, b) => compareNullable(a[state.sortKey], b[state.sortKey], state.sortDir));
 
-        if (!rows.length) {
+        const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+        state.page = Math.min(state.page, totalPages);
+        const pageRows = rows.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
+        if (!pageRows.length) {
           body.innerHTML = `<tr class="empty-row"><td colspan="${cols.length}">No matching hardware sites.</td></tr>`;
         } else {
-          body.innerHTML = rows.map(r => `
+          body.innerHTML = pageRows.map(r => `
             <tr data-hw="${esc(r.id)}">
               <td class="mono muted">${esc(r.id)}</td>
               <td>${esc(r.object)}</td>
@@ -569,42 +421,61 @@
             });
           });
         }
+        renderPager(rows.length, totalPages);
       } else {
         const cols = [
           { key: 'id', label: 'ID' },
           { key: 'name', label: 'Feature' },
-          { key: 'tier', label: 'Tier' },
           { key: 'region', label: 'Region' },
           { key: 'lat', label: 'Lat (°N)' },
           { key: 'lon', label: 'Lon (°E)' },
-          { key: 'lroc_product_id', label: 'Primary LROC ID' },
+          { key: 'diam_m', label: 'Diam (m)' },
+          { key: 'depth_m', label: 'Depth (m)' },
+          { key: 'pit_type', label: 'Type' },
           { key: 'obs_count', label: 'Obs' },
-          { key: 'red_team_status', label: 'Red-Team Status' },
+          { key: 'multi_illum', label: 'Multi-Illum' },
         ];
         head.innerHTML = `<tr>${cols.map(c => `<th data-sort="${c.key}">${c.label}</th>`).join('')}</tr>`;
         let rows = (state.manifest.entries || [])
           .filter(e => e.tier === state.activeTab)
-          .map(e => ({ ...e, obs_count: (e.observations || []).length }))
+          .filter(e => !state.region || e.region === state.region)
+          .map(e => {
+            const m = e.morphometrics || {};
+            const incCount = new Set((e.observations || []).map(o => o.sun_incidence_deg).filter(v => v !== null && v !== undefined)).size;
+            return {
+              ...e,
+              diam_m: m.diameter_m,
+              depth_m: m.depth_m,
+              pit_type: m.pit_type,
+              obs_count: (e.observations || []).length,
+              multi_illum: incCount >= 2 ? 'ready' : `${incCount}/2 inc`,
+            };
+          })
           .filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
         rows.sort((a, b) => compareNullable(a[state.sortKey], b[state.sortKey], state.sortDir));
 
-        if (!rows.length) {
-          const msg = q
+        const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+        state.page = Math.min(state.page, totalPages);
+        const pageRows = rows.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
+        if (!pageRows.length) {
+          const msg = (q || state.region)
             ? `No matching entries in ${state.activeTab}.`
             : `${state.activeTab} currently contains 0 entries in ${state.stats.release_version}.`;
           body.innerHTML = `<tr class="empty-row"><td colspan="${cols.length}">${esc(msg)}</td></tr>`;
         } else {
-          body.innerHTML = rows.map(r => `
+          body.innerHTML = pageRows.map(r => `
             <tr data-id="${esc(r.id)}">
               <td class="mono muted">${esc(r.id)}</td>
               <td>${esc(r.name)}</td>
-              <td>${tierPill(r.tier)}</td>
               <td class="dim">${esc(fmt(r.region))}</td>
               <td class="mono">${esc(r.lat)}</td>
               <td class="mono">${esc(r.lon)}</td>
-              <td class="mono">${esc(r.lroc_product_id)}</td>
+              <td class="mono">${esc(fmt(r.diam_m))}</td>
+              <td class="mono">${esc(fmt(r.depth_m))}</td>
+              <td class="mono dim">${esc(fmt(r.pit_type))}</td>
               <td class="mono">${esc(r.obs_count)}</td>
-              <td class="mono dim">${esc(r.red_team_status)}</td>
+              <td class="mono dim">${esc(r.multi_illum)}</td>
             </tr>
           `).join('');
           body.querySelectorAll('tr[data-id]').forEach(tr => {
@@ -614,6 +485,7 @@
             });
           });
         }
+        renderPager(rows.length, totalPages);
       }
 
       head.querySelectorAll('th[data-sort]').forEach(th => {
@@ -621,6 +493,7 @@
           const k = th.dataset.sort;
           if (state.sortKey === k) state.sortDir *= -1;
           else { state.sortKey = k; state.sortDir = 1; }
+          state.page = 1;
           renderTable();
         });
       });
@@ -641,7 +514,7 @@
           <div><div class="kv-k">Detector Version</div><div class="kv-v">${esc(e.detector_version)}</div></div>
           <div><div class="kv-k">Red-Team Status</div><div class="kv-v">${esc(e.red_team_status)}</div></div>
           <div><div class="kv-k">Dimensions / Depth</div><div class="kv-v">D=${esc(fmt(m.diameter_m, 'm'))} · W=${esc(fmt(m.width_m, 'm'))} · L=${esc(fmt(m.length_m, 'm'))} · Depth=${esc(fmt(m.depth_m, 'm'))}</div></div>
-          <div><div class="kv-k">Pit Type / Overhang</div><div class="kv-v">${esc(fmt(m.pit_type))} · overhang: ${esc(fmt(m.overhang_present))}</div></div>
+          <div><div class="kv-k">Circularity / Overhang</div><div class="kv-v">${esc(fmt(m.circularity))} · overhang: ${esc(fmt(m.overhang_present))}</div></div>
         </div>
         ${e.kill_reason ? `<p><strong>Kill Reason:</strong> ${esc(e.kill_reason)}</p>` : ''}
         <p style="margin-bottom:10px;"><strong>Notes:</strong> ${esc(fmt(e.notes))}</p>
@@ -670,24 +543,28 @@
 
     function renderPanels() {
       const b = state.blind;
+      document.getElementById('gates-body').innerHTML = (b.pre_sweep_gates || []).map(g => {
+        const cls = g.status === 'pass' ? 'pill-pass' : 'pill-pend';
+        return `<tr><td>${esc(g.gate)}</td><td><span class="pill ${cls}">${esc(g.status)}</span></td><td class="dim">${esc(g.detail)}</td></tr>`;
+      }).join('');
+
       document.getElementById('blind-panel').innerHTML = `
         <p><strong>Blind Control Status:</strong> <code>${esc(b.status)}</code></p>
-        <p><strong>Positive / Negative Tiles Tested:</strong> ${esc(b.positive_tiles_tested)} / ${esc(b.negative_tiles_tested)}</p>
-        <p><strong>Measured Recall / False-Alarm Rate:</strong> ${esc(fmt(b.recall))} / ${esc(fmt(b.false_alarm_rate))}</p>
+        <p><strong>Tested Tiles (pos / neg):</strong> ${esc(b.positive_tiles_tested)} / ${esc(b.negative_tiles_tested)} · <strong>Recall / FPR:</strong> ${esc(fmt(b.recall))} / ${esc(fmt(b.false_alarm_rate))}</p>
         <p class="dim">${esc(b.note)}</p>
       `;
 
       const es = b.essa_status || {};
       document.getElementById('essa-panel').innerHTML = `
-        <p style="margin-top:10px;"><strong>ESSA Status:</strong> <code>${esc(es.checkpoint_status)}</code> (${esc(es.license)})</p>
+        <p style="margin-top:8px;"><strong>ESSA Status:</strong> <code>${esc(es.checkpoint_status)}</code> (${esc(es.license)}, ${esc(es.checkpoint_size_mb)} MB)</p>
         <p class="dim">${esc(es.notes)}</p>
-        <p class="dim">LROC WMS: ${esc(b.lroc_endpoints?.wms_status ?? '—')}</p>
       `;
 
       document.getElementById('bridges-body').innerHTML = (state.bridges.bridges || []).map(br => `
         <tr>
           <td class="mono">${esc(br.version)}</td>
           <td class="mono dim">${esc(br.date)}</td>
+          <td class="mono dim">+${esc(br.deltas['Tier 0'])}</td>
           <td class="mono">${esc(br.totals_after['Tier 0'])}</td>
           <td class="mono">${esc(br.totals_after['Tier 1'])}</td>
           <td class="mono">${esc(br.totals_after['Tier 2'])}</td>
@@ -719,13 +596,20 @@
       document.getElementById('ftr-version').textContent = stats.release_version;
 
       renderKPIs();
+      populateRegions();
       renderTabs();
       renderTable();
       renderPanels();
     }
 
+    document.getElementById('region-filter').addEventListener('change', e => {
+      state.region = e.target.value;
+      state.page = 1;
+      renderTable();
+    });
     document.getElementById('search-input').addEventListener('input', e => {
       state.search = e.target.value;
+      state.page = 1;
       renderTable();
     });
     document.getElementById('modal-close').addEventListener('click', () => {
@@ -737,7 +621,7 @@
 
     init().catch(err => {
       document.getElementById('catalog-body').innerHTML =
-        `<tr class="empty-row"><td colspan="9">Failed to load catalog JSON: ${esc(err.message)}</td></tr>`;
+        `<tr class="empty-row"><td colspan="10">Failed to load catalog JSON: ${esc(err.message)}</td></tr>`;
     });
   </script>
 </body>

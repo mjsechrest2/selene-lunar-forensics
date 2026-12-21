@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "release_version": "v1.0.0",
+  "schema_version": "1.1.0",
+  "release_version": "v1.1.0",
   "bridges": [
     {
       "version": "v1.0.0",
@@ -21,7 +21,28 @@
         "Tier 4": 0,
         "total": 5
       },
-      "notes": "Zero silent count jumps. Tier 1-4 honestly 0 until live LROC NAC tile sweep is executed."
+      "notes": "Zero silent count jumps."
+    },
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-21",
+      "summary": "Pre-sweep hardening: imported full live ASU/LROC Lunar Pit Atlas list (278 deduplicated Tier 0 entries, 0 duplicate grid keys merged into observations[]), added LROC WMS streaming pipeline, hardened detector & red-team kills, multi-illumination gate, upgraded change detection, ESSA Colab GPU runner, and expanded tests.",
+      "deltas": {
+        "Tier 0": 273,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 278,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0,
+        "total": 278
+      },
+      "notes": "Dedup grid tightened to 0.0002\u00b0 / 10 m radius bucket to preserve distinct twin sub-pits (e.g., King 1a/1b). Tier 1-4 remain honestly 0 prior to pilot mare sweep."
     }
   ]
 }
