@@ -1,7 +1,7 @@
 {
-  "release_version": "v1.1.0",
-  "schema_version": "1.1.0",
-  "generated_at": "2026-12-21T21:30:00Z",
+  "release_version": "v1.2.0",
+  "schema_version": "1.2.0",
+  "generated_at": "2026-12-21T21:43:25Z",
   "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
   "tier_counts": {
     "Tier 0": 278,
@@ -15,6 +15,11 @@
   "human_hardware_count": 51,
   "lpa_published_total": 278,
   "lpa_loaded_anchors": 278,
-  "blind_control_status": "not_run_no_live_nac_tiles",
+  "sweep_regions_total": 9,
+  "sweep_tiles_planned": 357,
+  "sweep_tiles_processed": 0,
+  "blind_control_status": "completed_live_wac_baseline",
+  "blind_control_recall": 0.0,
+  "blind_control_fpr": 0.0,
   "essa_checkpoint_status": "zenodo_verified_requires_gpu_pytorch"
 }

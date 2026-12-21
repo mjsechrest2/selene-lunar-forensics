@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.1.0",
-  "release_version": "v1.1.0",
-  "generated_at": "2026-12-21T21:30:00Z",
+  "schema_version": "1.2.0",
+  "release_version": "v1.2.0",
+  "generated_at": "2026-12-21T21:43:25Z",
   "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
   "dedup_policy": {
     "grid_precision_deg": 0.0002,
@@ -15,7 +15,8 @@
     "lpa_mare_count": 14,
     "lpa_impact_melt_count": 264,
     "lpa_note": "Full live table imported verbatim from lroc.im-ldi.com/atlases/pits/list (278 published rows; literature often cites ~281 prior to atlas deduplication/revisions). Individual NAC IDs attached for the 5 flagship reference anchors; remaining rows carry official LPA-<id> catalog links.",
-    "pilot_sweep_status": "Pre-sweep infrastructure complete (v1.1.0). Tier 1-4 remain honestly at 0 until the pilot mare sweep runs."
+    "pilot_sweep_status": "Pre-sweep infrastructure complete (v1.1.0). Tier 1-4 remain honestly at 0 until the pilot mare sweep runs.",
+    "lpa_278_vs_281_note": "Verified directly against live ASU/LROC endpoint: IDs 1..278 are contiguous (278 entries, 0 gaps), while /atlases/pits/279, /280, and /281 each return HTTP 404. Exact delta vs older 281-pit summaries: 3."
   },
   "entries": [
     {

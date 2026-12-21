@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1.0",
-  "release_version": "v1.1.0",
+  "schema_version": "1.2.0",
+  "release_version": "v1.2.0",
   "bridges": [
     {
       "version": "v1.0.0",
@@ -43,6 +43,27 @@
         "total": 278
       },
       "notes": "Dedup grid tightened to 0.0002\u00b0 / 10 m radius bucket to preserve distinct twin sub-pits (e.g., King 1a/1b). Tier 1-4 remain honestly 0 prior to pilot mare sweep."
+    },
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-21",
+      "summary": "Native CLI & live WAC blind-control calibration: removed Colab notebook, added resumable scripts/run_sweep.py & data/sweep_queue.json (9 regions, 357 planned tiles), ran live blind controls on wms.im-ldi.com/lroc (0/5 pos recall, 0/5 neg FPR at ~100 m/px WAC scale), verified LPA 278 vs 281 delta (IDs 279-281 HTTP 404), and added inline SVG lunar map + portal integrity CI checks.",
+      "deltas": {
+        "Tier 0": 0,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 278,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0,
+        "total": 278
+      },
+      "notes": "Zero silent count jumps. No fabricated recall scores; real live WAC measurements recorded verbatim."
     }
   ]
 }

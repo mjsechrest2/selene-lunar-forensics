@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-SELENE — Manifest Validator, Audit Script & Portal Data Builder.
+SELENE — Manifest Validator, Link/UI Integrity CI Auditor & Portal Data Builder.
 
-Single source of truth enforcer:
-- Validates required fields, types, coordinate bounds, tier invariants, and dedup keys.
-- Enforces strict terminology rules ("candidates", never "discoveries"; Tier 3 strictly
+Enforces:
+- Single source of truth in data/manifest.json (dedup keys, bounds, tier invariants).
+- Strict terminology rules ("candidates", never "discoveries"; Tier 3 strictly
   "unexplained feature pending review").
-- Reconciles version_bridges.json delta arithmetic against manifest.json counts.
-- Generates docs/data/*.json (including stats.json) directly from data/ so zero hardcoded
-  counts exist anywhere on the portal.
+- Version bridge delta arithmetic reconciliation.
+- Portal & link integrity checks on docs/index.html:
+  * Every local `./data/*.json` fetch reference exists in docs/data/.
+  * Zero stale version strings (e.g. v1.0.0 / v1.1.0 when release is v1.2.0).
+  * Zero hardcoded manifest/hardware counts embedded in HTML markup.
+- Generates docs/data/*.json (including stats.json) directly from data/.
 """
 
 from __future__ import annotations
@@ -24,7 +27,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-DOCS_DATA_DIR = ROOT / "docs" / "data"
+DOCS_DIR = ROOT / "docs"
+DOCS_DATA_DIR = DOCS_DIR / "data"
 
 VALID_TIERS = ("Tier 0", "Tier 1", "Tier 2", "Tier 3", "Tier 4")
 TIER_TO_CLASSIFICATION = {
@@ -60,17 +64,16 @@ REQUIRED_ENTRY_FIELDS = (
     "kill_reason",
 )
 FORBIDDEN_DISCOVERY_RE = re.compile(r"\bdiscover(?:y|ies|ed)\b", re.IGNORECASE)
+VERSION_TOKEN_RE = re.compile(r"\bv\d+\.\d+\.\d+\b")
 
 
 def compute_dedup_key(
     lat: float,
     lon: float,
     radius_m: float | None,
-    grid_deg: float = 0.005,
-    radius_bucket_m: float = 50.0,
+    grid_deg: float = 0.0002,
+    radius_bucket_m: float = 10.0,
 ) -> str:
-    """Compute fixed-grid rounded (lat, lon) + feature radius bucket key."""
-    # Normalize longitude to [0, 360) for consistent grid hashing
     norm_lon = lon % 360.0
     g_lat = round(round(lat / grid_deg) * grid_deg, 4)
     g_lon = round(round(norm_lon / grid_deg) * grid_deg, 4)
@@ -80,7 +83,6 @@ def compute_dedup_key(
 
 
 def merge_observation(entry: dict[str, Any], obs: dict[str, Any]) -> bool:
-    """Merge an overlapping observation into an existing entry without duplicating."""
     existing_ids = {o.get("lroc_product_id") for o in entry.get("observations", [])}
     pid = obs.get("lroc_product_id")
     if pid in existing_ids:
@@ -90,9 +92,7 @@ def merge_observation(entry: dict[str, Any], obs: dict[str, Any]) -> bool:
 
 
 def validate_manifest(manifest: dict[str, Any]) -> list[str]:
-    """Return a list of validation error strings (empty if valid)."""
     errors: list[str] = []
-
     for top_key in (
         "schema_version",
         "release_version",
@@ -105,8 +105,8 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
             errors.append(f"Missing top-level field: {top_key}")
 
     policy = manifest.get("dedup_policy", {})
-    grid_deg = float(policy.get("grid_precision_deg", 0.005))
-    radius_bucket_m = float(policy.get("radius_bucket_m", 50.0))
+    grid_deg = float(policy.get("grid_precision_deg", 0.0002))
+    radius_bucket_m = float(policy.get("radius_bucket_m", 10.0))
 
     entries = manifest.get("entries", [])
     if not isinstance(entries, list):
@@ -183,7 +183,6 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
         if not isinstance(obs_list, list) or len(obs_list) == 0:
             errors.append(f"{prefix}: observations[] must be a non-empty list")
 
-        # Strict terminology check on unconfirmed entries
         if tier in ("Tier 2", "Tier 3"):
             for text_field in ("name", "notes"):
                 val = entry.get(text_field) or ""
@@ -243,21 +242,57 @@ def validate_version_bridges(
     return errors
 
 
+def validate_portal_integrity(release_version: str) -> list[str]:
+    """Verify docs/index.html internal JSON links, version consistency, and zero hardcoded counts."""
+    errors: list[str] = []
+    index_path = DOCS_DIR / "index.html"
+    if not index_path.exists():
+        return ["docs/index.html missing"]
+    html = index_path.read_text(encoding="utf-8")
+
+    # 1. Verify every ./data/*.json fetch link exists
+    for match in re.findall(r"fetch\(['\"](\./data/[^'\"]+\.json)['\"]\)", html):
+        target = DOCS_DIR / match.removeprefix("./")
+        if not target.exists():
+            errors.append(f"Broken internal JSON link in docs/index.html: {match}")
+
+    # 2. Verify consistent single version token across docs/index.html
+    found_versions = sorted(set(VERSION_TOKEN_RE.findall(html)))
+    for v in found_versions:
+        if v != release_version:
+            errors.append(f"Stale/mismatched version token in docs/index.html: {v} (expected {release_version})")
+
+    # 3. Verify zero hardcoded catalog count strings inside visible KPI/body markup
+    for forbidden_count in (r"\b278\s+pits\b", r"\b51\s+hardware\b", r"\b286\s+observations\b"):
+        if re.search(forbidden_count, html, re.IGNORECASE):
+            errors.append(f"Hardcoded count pattern in docs/index.html: {forbidden_count}")
+
+    return errors
+
+
 def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
     manifest = json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
     hardware = json.loads((DATA_DIR / "human_hardware_catalog.json").read_text(encoding="utf-8"))
     bridges = json.loads((DATA_DIR / "version_bridges.json").read_text(encoding="utf-8"))
     blind = json.loads((DATA_DIR / "blind_control_report.json").read_text(encoding="utf-8"))
+    blind_live = json.loads((DATA_DIR / "blind_controls.json").read_text(encoding="utf-8"))
+    sweep_queue = json.loads((DATA_DIR / "sweep_queue.json").read_text(encoding="utf-8"))
 
     errors = validate_manifest(manifest)
     counts = compute_counts(manifest.get("entries", []))
     errors.extend(validate_version_bridges(bridges, counts))
 
-    if errors:
-        print("VALIDATION FAILED:", file=sys.stderr)
-        for err in errors:
-            print(f"  - {err}", file=sys.stderr)
-        sys.exit(1)
+    if emit_docs:
+        DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        for fname in (
+            "manifest.json",
+            "human_hardware_catalog.json",
+            "version_bridges.json",
+            "blind_control_report.json",
+            "blind_controls.json",
+            "sweep_queue.json",
+        ):
+            shutil.copyfile(DATA_DIR / fname, DOCS_DATA_DIR / fname)
 
     stats = {
         "release_version": manifest["release_version"],
@@ -268,26 +303,27 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
         "total_manifest_entries": counts["total"],
         "total_observations": counts["total_observations"],
         "human_hardware_count": len(hardware.get("sites", [])),
-        "lpa_published_total": manifest.get("reference_catalog_notes", {}).get(
-            "lpa_total_published"
-        ),
+        "lpa_published_total": manifest.get("reference_catalog_notes", {}).get("lpa_total_published"),
         "lpa_loaded_anchors": counts["Tier 0"],
-        "blind_control_status": blind.get("status"),
+        "sweep_regions_total": len(sweep_queue.get("regions", [])),
+        "sweep_tiles_planned": sum(int(r.get("tiles_planned", 0)) for r in sweep_queue.get("regions", [])),
+        "sweep_tiles_processed": sum(int(r.get("tiles_processed", 0)) for r in sweep_queue.get("regions", [])),
+        "blind_control_status": blind_live.get("status"),
+        "blind_control_recall": blind_live.get("recall"),
+        "blind_control_fpr": blind_live.get("false_alarm_rate"),
         "essa_checkpoint_status": blind.get("essa_status", {}).get("checkpoint_status"),
     }
 
     if emit_docs:
-        DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
-        for fname in (
-            "manifest.json",
-            "human_hardware_catalog.json",
-            "version_bridges.json",
-            "blind_control_report.json",
-        ):
-            shutil.copyfile(DATA_DIR / fname, DOCS_DATA_DIR / fname)
-        (DOCS_DATA_DIR / "stats.json").write_text(
-            json.dumps(stats, indent=2) + "\n", encoding="utf-8"
-        )
+        (DOCS_DATA_DIR / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+
+    errors.extend(validate_portal_integrity(manifest["release_version"]))
+
+    if errors:
+        print("VALIDATION FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        sys.exit(1)
 
     print(
         f"SELENE AUDIT PASS ({manifest['release_version']}): "
@@ -295,13 +331,14 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
         f"(T0={counts['Tier 0']}, T1={counts['Tier 1']}, T2={counts['Tier 2']}, "
         f"T3={counts['Tier 3']}, T4={counts['Tier 4']}), "
         f"{counts['total_observations']} observations, "
-        f"{stats['human_hardware_count']} human hardware sites."
+        f"{stats['human_hardware_count']} hardware sites, "
+        f"{stats['sweep_regions_total']} sweep regions ({stats['sweep_tiles_planned']} planned tiles)."
     )
     return stats
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate SELENE manifest and emit portal JSON.")
+    parser = argparse.ArgumentParser(description="Validate SELENE manifest, portal integrity, and emit JSON.")
     parser.add_argument("--no-emit", action="store_true", help="Validate only; do not write docs/data.")
     args = parser.parse_args()
     build_portal_data(emit_docs=not args.no_emit)
