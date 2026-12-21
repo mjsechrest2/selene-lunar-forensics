@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "v1.0.0",
+  "bridges": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-21",
+      "summary": "Initial infrastructure release: canonical schema, validator, classical detector, ESSA harness, blind control harness, change detection pipeline, 5 verified Tier 0 Lunar Pit Atlas anchors, and 51 verified human hardware sites.",
+      "deltas": {
+        "Tier 0": 5,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 5,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0,
+        "total": 5
+      },
+      "notes": "Zero silent count jumps. Tier 1-4 honestly 0 until live LROC NAC tile sweep is executed."
+    }
+  ]
+}

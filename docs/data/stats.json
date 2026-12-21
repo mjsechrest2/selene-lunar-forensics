@@ -1,0 +1,20 @@
+{
+  "release_version": "v1.0.0",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21T21:10:00Z",
+  "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
+  "tier_counts": {
+    "Tier 0": 5,
+    "Tier 1": 0,
+    "Tier 2": 0,
+    "Tier 3": 0,
+    "Tier 4": 0
+  },
+  "total_manifest_entries": 5,
+  "total_observations": 8,
+  "human_hardware_count": 51,
+  "lpa_published_total": 281,
+  "lpa_loaded_anchors": 5,
+  "blind_control_status": "not_run_no_live_nac_tiles",
+  "essa_checkpoint_status": "blocked_missing_pytorch_and_zenodo_504"
+}

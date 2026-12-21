@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mjsechrest2.github.io/selene-lunar-forensics/schemas/manifest.schema.json",
+  "title": "SELENE Lunar Cave & Anomaly Forensics Manifest",
+  "description": "Single-source-of-truth canonical manifest for lunar pit candidates, known catalog references, quarantined anomalies, and rejected artifacts.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release_version",
+    "generated_at",
+    "coordinate_frame",
+    "dedup_policy",
+    "reference_catalog_notes",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "release_version": { "type": "string", "pattern": "^v\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "coordinate_frame": { "type": "string" },
+    "dedup_policy": {
+      "type": "object",
+      "required": ["grid_precision_deg", "radius_bucket_m"],
+      "properties": {
+        "grid_precision_deg": { "type": "number", "exclusiveMinimum": 0 },
+        "radius_bucket_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "reference_catalog_notes": { "type": "object" },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "required": [
+        "lroc_product_id",
+        "date_observed",
+        "resolution_m_px",
+        "sun_incidence_deg",
+        "source"
+      ],
+      "properties": {
+        "lroc_product_id": { "type": "string", "minLength": 1 },
+        "date_observed": { "type": ["string", "null"] },
+        "resolution_m_px": { "type": ["number", "null"], "minimum": 0 },
+        "sun_incidence_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 90 },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "morphometrics": {
+      "type": "object",
+      "properties": {
+        "diameter_m": { "type": ["number", "null"], "minimum": 0 },
+        "width_m": { "type": ["number", "null"], "minimum": 0 },
+        "length_m": { "type": ["number", "null"], "minimum": 0 },
+        "depth_m": { "type": ["number", "null"], "minimum": 0 },
+        "wall_slope_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 90 },
+        "overhang_present": { "type": ["boolean", "null"] },
+        "circularity": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "rim_to_floor_contrast": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "shadow_fraction": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "pit_type": { "type": ["string", "null"] }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "dedup_key",
+        "lroc_product_id",
+        "lat",
+        "lon",
+        "resolution_m_px",
+        "sun_incidence_deg",
+        "detector_version",
+        "date_observed",
+        "tier",
+        "classification",
+        "observations",
+        "morphometrics",
+        "red_team_status",
+        "kill_reason"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^SELENE-[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "dedup_key": { "type": "string", "minLength": 1 },
+        "lroc_product_id": { "type": "string", "minLength": 1 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 360 },
+        "resolution_m_px": { "type": ["number", "null"], "minimum": 0 },
+        "sun_incidence_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 90 },
+        "detector_version": { "type": "string", "minLength": 1 },
+        "date_observed": { "type": ["string", "null"] },
+        "tier": {
+          "type": "string",
+          "enum": ["Tier 0", "Tier 1", "Tier 2", "Tier 3", "Tier 4"]
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "known_catalog",
+            "confirmed_skylight",
+            "candidate_pit",
+            "unexplained feature pending review",
+            "artifact_rejected"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/observation" }
+        },
+        "morphometrics": { "$ref": "#/$defs/morphometrics" },
+        "red_team_status": {
+          "type": "string",
+          "enum": [
+            "known_reference",
+            "multi_illumination_confirmed",
+            "pending_multi_illumination",
+            "quarantined_review",
+            "killed"
+          ]
+        },
+        "kill_reason": { "type": ["string", "null"] },
+        "region": { "type": ["string", "null"] },
+        "citation_url": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

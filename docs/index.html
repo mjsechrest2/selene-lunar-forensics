@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.0.0</title>
+  <meta name="description" content="SELENE v1.0.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0c0d;
+      --surface: #131315;
+      --surface-hover: #19191d;
+      --line: #232327;
+      --line-strong: #3a3a42;
+      --ink: #eceae4;
+      --ink-dim: #9a968e;
+      --ink-muted: #6c6962;
+      --accent: #c9b896;
+      --t0: #7da6c9;
+      --t1: #7ec49a;
+      --t2: #d6b26f;
+      --t3: #d48a6a;
+      --t4: #8d8983;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .ver-badge {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 2px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      margin-top: 4px;
+    }
+
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      color: var(--ink-dim);
+      font-size: 13px;
+    }
+
+    .notice strong { color: var(--ink); font-weight: 600; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+    }
+
+    .tab:hover { border-color: var(--line-strong); color: var(--ink); }
+    .tab.active {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      width: 260px;
+      max-width: 100%;
+    }
+    .search:focus { outline: none; border-color: var(--accent); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--ink); }
+
+    tbody tr { cursor: pointer; transition: background 100ms ease; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .mono { font-family: var(--mono); }
+    .dim { color: var(--ink-dim); }
+    .muted { color: var(--ink-muted); }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--line-strong);
+      letter-spacing: 0.03em;
+    }
+    .pill-t0 { color: var(--t0); border-color: rgba(125,166,201,0.4); }
+    .pill-t1 { color: var(--t1); border-color: rgba(126,196,154,0.4); }
+    .pill-t2 { color: var(--t2); border-color: rgba(214,178,111,0.4); }
+    .pill-t3 { color: var(--t3); border-color: rgba(212,138,106,0.4); }
+    .pill-t4 { color: var(--t4); border-color: rgba(141,137,131,0.4); }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--ink-dim);
+      padding: 28px 16px;
+      cursor: default;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+    }
+
+    .panel h2 {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .panel p, .panel li {
+      color: var(--ink-dim);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .panel ul { padding-left: 18px; }
+    .panel strong { color: var(--ink); font-weight: 500; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    dialog {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      max-width: 680px;
+      width: calc(100% - 32px);
+      margin: auto;
+      padding: 0;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-body { padding: 16px 18px; max-height: 75vh; overflow-y: auto; }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .kv-k { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
+    .kv-v { font-family: var(--mono); color: var(--ink); word-break: break-word; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 14px 40px; }
+      .kv-grid { grid-template-columns: 1fr; }
+      .search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-group">
+        <span class="brand">SELENE</span>
+        <span class="subtitle">Lunar Cave &amp; Anomaly Forensics</span>
+      </div>
+      <div class="header-meta">
+        <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
+        <span>ME Frame (0–360°E)</span>
+        <span class="ver-badge" id="hdr-version">v1.0.0</span>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpi-row" aria-label="Catalog metrics"></section>
+
+    <div class="notice" id="terminology-notice">
+      <strong>Terminology &amp; Provenance Rule:</strong> Every row loads dynamically from <code>data/manifest.json</code> (single source of truth). Unconfirmed detections are strictly labeled <strong>candidates</strong> (never discoveries). Non-pit or unexplained multi-epoch changes are quarantined in Tier 3 as <strong>unexplained feature pending review</strong>.
+    </div>
+
+    <div class="controls">
+      <div class="tabs" id="tier-tabs" role="tablist"></div>
+      <input type="search" class="search" id="search-input" placeholder="Search id, name, region, LROC ID…" aria-label="Search catalog">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="catalog-head"></thead>
+        <tbody id="catalog-body"></tbody>
+      </table>
+    </div>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Methodology &amp; Blind Controls</h2>
+        <div id="blind-panel"></div>
+      </div>
+      <div class="panel">
+        <h2>Red-Team Kill Rules &amp; ESSA Status</h2>
+        <ul>
+          <li><strong>Missing sunlit opposite rim:</strong> shadow-only patch killed as <code>Tier 4</code>.</li>
+          <li><strong>Low rim-to-floor contrast:</strong> insufficient albedo step killed as <code>Tier 4</code>.</li>
+          <li><strong>Non-circular deep shadow:</strong> routed to <code>Tier 3</code> (<em>unexplained feature pending review</em>) for human inspection.</li>
+          <li><strong>Multi-illumination gate:</strong> <code>Tier 1</code> requires ≥2 LROC NAC observations at distinct sun incidence angles.</li>
+        </ul>
+        <div id="essa-panel"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Version Bridges Ledger</h2>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Date</th>
+                <th>T0</th>
+                <th>T1</th>
+                <th>T2</th>
+                <th>T3</th>
+                <th>T4</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="bridges-body"></tbody>
+          </table>
+        </div>
+        <p class="dim" style="margin-top:10px;" id="bridges-note"></p>
+      </div>
+      <div class="panel">
+        <h2>Credits &amp; Researcher-First Disclosure</h2>
+        <p><strong>Disclosure Policy:</strong> Any <code>Tier 1</code> skylight candidate or novel subsurface-access feature is reported first to the <strong>LROC Science Operations Center at Arizona State University</strong> prior to public promotion.</p>
+        <ul>
+          <li><strong>NASA / GSFC / ASU / Intuitive Machines:</strong> LROC NAC/WAC imagery, WMS service, and Spacecraft Coordinates 2016 Update (Wagner et al., 2016, <em>Icarus</em>, <a href="https://dx.doi.org/10.1016/j.icarus.2016.05.011">DOI</a>).</li>
+          <li><strong>Lunar Pit Atlas:</strong> R. V. Wagner &amp; M. S. Robinson (2021, 2022), <a href="https://www.lroc.asu.edu/atlases/pits">lroc.asu.edu/atlases/pits</a>.</li>
+          <li><strong>ESSA Model:</strong> Daniel Le Corre, <a href="https://github.com/dlecorre387/Entrances-to-Sub-Surface-Areas">Entrances-to-Sub-Surface-Areas</a> (Apache-2.0), checkpoint <a href="https://doi.org/10.5281/zenodo.15438463">Zenodo DOI</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.0.0</span></span>
+      <span id="ftr-source">Source: data/manifest.json · zero hardcoded counts</span>
+    </footer>
+  </div>
+
+  <dialog id="detail-modal">
+    <div class="modal-head">
+      <strong id="modal-title">Entry Detail</strong>
+      <button class="close-btn" id="modal-close" type="button">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+    const state = {
+      stats: null,
+      manifest: null,
+      hardware: null,
+      bridges: null,
+      blind: null,
+      activeTab: 'Tier 0',
+      search: '',
+      sortKey: 'id',
+      sortDir: 1,
+    };
+
+    const TAB_ORDER = [
+      { key: 'Tier 0', label: 'Tier 0 Known' },
+      { key: 'Tier 1', label: 'Tier 1 Confirmed' },
+      { key: 'Tier 2', label: 'Tier 2 Candidates' },
+      { key: 'Tier 3', label: 'Tier 3 Strange Lane' },
+      { key: 'Tier 4', label: 'Tier 4 Rejected' },
+      { key: 'Hardware', label: 'Human Hardware' },
+    ];
+
+    function fmt(v, suffix = '') {
+      return v === null || v === undefined || v === '' ? '—' : `${v}${suffix}`;
+    }
+
+    function tierPill(tier) {
+      const cls = {
+        'Tier 0': 'pill-t0',
+        'Tier 1': 'pill-t1',
+        'Tier 2': 'pill-t2',
+        'Tier 3': 'pill-t3',
+        'Tier 4': 'pill-t4',
+      }[tier] || '';
+      return `<span class="pill ${cls}">${tier}</span>`;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderKPIs() {
+      const s = state.stats;
+      const tc = s.tier_counts;
+      const items = [
+        { label: 'Manifest Total', value: s.total_manifest_entries, sub: `${s.total_observations} LROC observations` },
+        { label: 'Tier 0 Known', value: tc['Tier 0'], sub: `${s.lpa_published_total ?? '—'} in published LPA` },
+        { label: 'Tier 1 Confirmed', value: tc['Tier 1'], sub: 'Multi-illumination' },
+        { label: 'Tier 2 Candidates', value: tc['Tier 2'], sub: 'Single-image / pending' },
+        { label: 'Tier 3 Strange Lane', value: tc['Tier 3'], sub: 'Quarantined review' },
+        { label: 'Tier 4 Rejected', value: tc['Tier 4'], sub: 'Logged kill reason' },
+        { label: 'Human Hardware', value: s.human_hardware_count, sub: 'Separate exclusion lane' },
+      ];
+      document.getElementById('kpi-row').innerHTML = items.map(k => `
+        <div class="kpi">
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="kpi-value">${esc(k.value)}</div>
+          <div class="kpi-sub">${esc(k.sub)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTabs() {
+      const tc = state.stats.tier_counts;
+      document.getElementById('tier-tabs').innerHTML = TAB_ORDER.map(t => {
+        const count = t.key === 'Hardware' ? state.stats.human_hardware_count : (tc[t.key] ?? 0);
+        const active = state.activeTab === t.key ? 'active' : '';
+        return `<button class="tab ${active}" data-tab="${esc(t.key)}" type="button">${esc(t.label)} (${count})</button>`;
+      }).join('');
+      document.querySelectorAll('#tier-tabs .tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          state.sortKey = 'id';
+          state.sortDir = 1;
+          renderTabs();
+          renderTable();
+        });
+      });
+    }
+
+    function compareNullable(a, b, dir) {
+      const aNull = a === null || a === undefined || a === '';
+      const bNull = b === null || b === undefined || b === '';
+      if (aNull && bNull) return 0;
+      if (aNull) return 1; // Always pin nulls to bottom
+      if (bNull) return -1;
+      if (typeof a === 'number' && typeof b === 'number') return (a - b) * dir;
+      return String(a).localeCompare(String(b)) * dir;
+    }
+
+    function renderTable() {
+      const head = document.getElementById('catalog-head');
+      const body = document.getElementById('catalog-body');
+      const q = state.search.trim().toLowerCase();
+
+      if (state.activeTab === 'Hardware') {
+        const cols = [
+          { key: 'id', label: 'ID' },
+          { key: 'object', label: 'Object' },
+          { key: 'category', label: 'Category' },
+          { key: 'agency', label: 'Agency' },
+          { key: 'lat', label: 'Lat (°N)' },
+          { key: 'lon', label: 'Lon (°E)' },
+          { key: 'elevation_m', label: 'Elev (m)' },
+          { key: 'uncertainty_m', label: 'Unc (±m)' },
+          { key: 'lroc_product_id', label: 'LROC ID' },
+        ];
+        head.innerHTML = `<tr>${cols.map(c => `<th data-sort="${c.key}">${c.label}</th>`).join('')}</tr>`;
+        let rows = (state.hardware.sites || []).filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+        rows.sort((a, b) => compareNullable(a[state.sortKey], b[state.sortKey], state.sortDir));
+
+        if (!rows.length) {
+          body.innerHTML = `<tr class="empty-row"><td colspan="${cols.length}">No matching hardware sites.</td></tr>`;
+        } else {
+          body.innerHTML = rows.map(r => `
+            <tr data-hw="${esc(r.id)}">
+              <td class="mono muted">${esc(r.id)}</td>
+              <td>${esc(r.object)}</td>
+              <td class="dim">${esc(r.category)}</td>
+              <td class="dim">${esc(r.agency)}</td>
+              <td class="mono">${esc(r.lat)}</td>
+              <td class="mono">${esc(r.lon)}</td>
+              <td class="mono">${esc(fmt(r.elevation_m))}</td>
+              <td class="mono">${esc(fmt(r.uncertainty_m))}</td>
+              <td class="mono muted">${esc(fmt(r.lroc_product_id))}</td>
+            </tr>
+          `).join('');
+          body.querySelectorAll('tr[data-hw]').forEach(tr => {
+            tr.addEventListener('click', () => {
+              const item = state.hardware.sites.find(x => x.id === tr.dataset.hw);
+              if (item) openHardwareModal(item);
+            });
+          });
+        }
+      } else {
+        const cols = [
+          { key: 'id', label: 'ID' },
+          { key: 'name', label: 'Feature' },
+          { key: 'tier', label: 'Tier' },
+          { key: 'region', label: 'Region' },
+          { key: 'lat', label: 'Lat (°N)' },
+          { key: 'lon', label: 'Lon (°E)' },
+          { key: 'lroc_product_id', label: 'Primary LROC ID' },
+          { key: 'obs_count', label: 'Obs' },
+          { key: 'red_team_status', label: 'Red-Team Status' },
+        ];
+        head.innerHTML = `<tr>${cols.map(c => `<th data-sort="${c.key}">${c.label}</th>`).join('')}</tr>`;
+        let rows = (state.manifest.entries || [])
+          .filter(e => e.tier === state.activeTab)
+          .map(e => ({ ...e, obs_count: (e.observations || []).length }))
+          .filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+        rows.sort((a, b) => compareNullable(a[state.sortKey], b[state.sortKey], state.sortDir));
+
+        if (!rows.length) {
+          const msg = q
+            ? `No matching entries in ${state.activeTab}.`
+            : `${state.activeTab} currently contains 0 entries in ${state.stats.release_version}.`;
+          body.innerHTML = `<tr class="empty-row"><td colspan="${cols.length}">${esc(msg)}</td></tr>`;
+        } else {
+          body.innerHTML = rows.map(r => `
+            <tr data-id="${esc(r.id)}">
+              <td class="mono muted">${esc(r.id)}</td>
+              <td>${esc(r.name)}</td>
+              <td>${tierPill(r.tier)}</td>
+              <td class="dim">${esc(fmt(r.region))}</td>
+              <td class="mono">${esc(r.lat)}</td>
+              <td class="mono">${esc(r.lon)}</td>
+              <td class="mono">${esc(r.lroc_product_id)}</td>
+              <td class="mono">${esc(r.obs_count)}</td>
+              <td class="mono dim">${esc(r.red_team_status)}</td>
+            </tr>
+          `).join('');
+          body.querySelectorAll('tr[data-id]').forEach(tr => {
+            tr.addEventListener('click', () => {
+              const item = state.manifest.entries.find(x => x.id === tr.dataset.id);
+              if (item) openEntryModal(item);
+            });
+          });
+        }
+      }
+
+      head.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) state.sortDir *= -1;
+          else { state.sortKey = k; state.sortDir = 1; }
+          renderTable();
+        });
+      });
+    }
+
+    function openEntryModal(e) {
+      document.getElementById('modal-title').textContent = `${e.id} — ${e.name}`;
+      const m = e.morphometrics || {};
+      const obsHtml = (e.observations || []).map(o => `
+        <li><code>${esc(o.lroc_product_id)}</code> · res: ${esc(fmt(o.resolution_m_px, ' m/px'))} · inc: ${esc(fmt(o.sun_incidence_deg, '°'))} · date: ${esc(fmt(o.date_observed))} — <span class="dim">${esc(o.source)}</span></li>
+      `).join('');
+      document.getElementById('modal-body').innerHTML = `
+        <div class="kv-grid">
+          <div><div class="kv-k">Tier</div><div class="kv-v">${tierPill(e.tier)}</div></div>
+          <div><div class="kv-k">Classification</div><div class="kv-v">${esc(e.classification)}</div></div>
+          <div><div class="kv-k">Coordinates (ME)</div><div class="kv-v">${esc(e.lat)}°N, ${esc(e.lon)}°E</div></div>
+          <div><div class="kv-k">Dedup Key</div><div class="kv-v">${esc(e.dedup_key)}</div></div>
+          <div><div class="kv-k">Detector Version</div><div class="kv-v">${esc(e.detector_version)}</div></div>
+          <div><div class="kv-k">Red-Team Status</div><div class="kv-v">${esc(e.red_team_status)}</div></div>
+          <div><div class="kv-k">Dimensions / Depth</div><div class="kv-v">D=${esc(fmt(m.diameter_m, 'm'))} · W=${esc(fmt(m.width_m, 'm'))} · L=${esc(fmt(m.length_m, 'm'))} · Depth=${esc(fmt(m.depth_m, 'm'))}</div></div>
+          <div><div class="kv-k">Pit Type / Overhang</div><div class="kv-v">${esc(fmt(m.pit_type))} · overhang: ${esc(fmt(m.overhang_present))}</div></div>
+        </div>
+        ${e.kill_reason ? `<p><strong>Kill Reason:</strong> ${esc(e.kill_reason)}</p>` : ''}
+        <p style="margin-bottom:10px;"><strong>Notes:</strong> ${esc(fmt(e.notes))}</p>
+        <p style="margin-bottom:6px;"><strong>Observations (${(e.observations || []).length}):</strong></p>
+        <ul style="padding-left:18px;margin-bottom:12px;font-size:12px;color:var(--ink-dim);">${obsHtml}</ul>
+        ${e.citation_url ? `<p><a href="${esc(e.citation_url)}" target="_blank" rel="noopener">Primary Citation ↗</a></p>` : ''}
+      `;
+      document.getElementById('detail-modal').showModal();
+    }
+
+    function openHardwareModal(h) {
+      document.getElementById('modal-title').textContent = `${h.id} — ${h.object}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="kv-grid">
+          <div><div class="kv-k">Category</div><div class="kv-v">${esc(h.category)}</div></div>
+          <div><div class="kv-k">Agency</div><div class="kv-v">${esc(h.agency)}</div></div>
+          <div><div class="kv-k">Coordinates (ME)</div><div class="kv-v">${esc(h.lat)}°N, ${esc(h.lon)}°E</div></div>
+          <div><div class="kv-k">Elevation / Uncertainty</div><div class="kv-v">${esc(fmt(h.elevation_m, ' m'))} (±${esc(fmt(h.uncertainty_m, ' m'))})</div></div>
+          <div><div class="kv-k">LROC Product ID</div><div class="kv-v">${esc(fmt(h.lroc_product_id))}</div></div>
+          <div><div class="kv-k">Source</div><div class="kv-v">${esc(h.source)}</div></div>
+        </div>
+        ${h.citation_url ? `<p><a href="${esc(h.citation_url)}" target="_blank" rel="noopener">LROC Primary Source ↗</a></p>` : ''}
+      `;
+      document.getElementById('detail-modal').showModal();
+    }
+
+    function renderPanels() {
+      const b = state.blind;
+      document.getElementById('blind-panel').innerHTML = `
+        <p><strong>Blind Control Status:</strong> <code>${esc(b.status)}</code></p>
+        <p><strong>Positive / Negative Tiles Tested:</strong> ${esc(b.positive_tiles_tested)} / ${esc(b.negative_tiles_tested)}</p>
+        <p><strong>Measured Recall / False-Alarm Rate:</strong> ${esc(fmt(b.recall))} / ${esc(fmt(b.false_alarm_rate))}</p>
+        <p class="dim">${esc(b.note)}</p>
+      `;
+
+      const es = b.essa_status || {};
+      document.getElementById('essa-panel').innerHTML = `
+        <p style="margin-top:10px;"><strong>ESSA Status:</strong> <code>${esc(es.checkpoint_status)}</code> (${esc(es.license)})</p>
+        <p class="dim">${esc(es.notes)}</p>
+        <p class="dim">LROC WMS: ${esc(b.lroc_endpoints?.wms_status ?? '—')}</p>
+      `;
+
+      document.getElementById('bridges-body').innerHTML = (state.bridges.bridges || []).map(br => `
+        <tr>
+          <td class="mono">${esc(br.version)}</td>
+          <td class="mono dim">${esc(br.date)}</td>
+          <td class="mono">${esc(br.totals_after['Tier 0'])}</td>
+          <td class="mono">${esc(br.totals_after['Tier 1'])}</td>
+          <td class="mono">${esc(br.totals_after['Tier 2'])}</td>
+          <td class="mono">${esc(br.totals_after['Tier 3'])}</td>
+          <td class="mono">${esc(br.totals_after['Tier 4'])}</td>
+          <td class="mono"><strong>${esc(br.totals_after.total)}</strong></td>
+        </tr>
+      `).join('');
+      const latest = (state.bridges.bridges || []).slice(-1)[0];
+      document.getElementById('bridges-note').textContent = latest ? latest.summary : '';
+    }
+
+    async function init() {
+      const [stats, manifest, hardware, bridges, blind] = await Promise.all([
+        fetch('./data/stats.json').then(r => r.json()),
+        fetch('./data/manifest.json').then(r => r.json()),
+        fetch('./data/human_hardware_catalog.json').then(r => r.json()),
+        fetch('./data/version_bridges.json').then(r => r.json()),
+        fetch('./data/blind_control_report.json').then(r => r.json()),
+      ]);
+      state.stats = stats;
+      state.manifest = manifest;
+      state.hardware = hardware;
+      state.bridges = bridges;
+      state.blind = blind;
+
+      document.title = `SELENE — Lunar Cave & Anomaly Forensics ${stats.release_version}`;
+      document.getElementById('hdr-version').textContent = stats.release_version;
+      document.getElementById('ftr-version').textContent = stats.release_version;
+
+      renderKPIs();
+      renderTabs();
+      renderTable();
+      renderPanels();
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderTable();
+    });
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('detail-modal').close();
+    });
+    document.getElementById('detail-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) e.currentTarget.close();
+    });
+
+    init().catch(err => {
+      document.getElementById('catalog-body').innerHTML =
+        `<tr class="empty-row"><td colspan="9">Failed to load catalog JSON: ${esc(err.message)}</td></tr>`;
+    });
+  </script>
+</body>
+</html>

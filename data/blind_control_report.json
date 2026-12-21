@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "v1.0.0",
+  "status": "not_run_no_live_nac_tiles",
+  "detector_version": "classical-shadow-geom-v1.0.0",
+  "positive_tiles_tested": 0,
+  "positive_tiles_recovered": null,
+  "negative_tiles_tested": 0,
+  "negative_tiles_false_alarm": null,
+  "recall": null,
+  "false_alarm_rate": null,
+  "essa_status": {
+    "model": "ESSA (Mask R-CNN ResNet50-FPN)",
+    "repo_url": "https://github.com/dlecorre387/Entrances-to-Sub-Surface-Areas",
+    "license": "Apache-2.0",
+    "checkpoint_doi": "https://doi.org/10.5281/zenodo.15438463",
+    "checkpoint_filename": "ESSA_ResNet50FPN_best_version.pt",
+    "reported_literature_bbox_f1_pct": 82.4,
+    "reported_literature_mask_f1_pct": 93.7,
+    "checkpoint_status": "blocked_missing_pytorch_and_zenodo_504",
+    "notes": "Zenodo API returned HTTP 504 Gateway Time-out during v1.0.0 build and PyTorch is not installed in the build runtime. Literature F1 scores are cited verbatim from the ESSA repository README and are NOT SELENE local measurements."
+  },
+  "lroc_endpoints": {
+    "wms_capabilities": "https://wms.im-ldi.com/lroc?SERVICE=WMS&REQUEST=GetCapabilities",
+    "wms_status": "HTTP 200 (351 layers incl. luna_pits & Apollo high-res NAC mosaics)",
+    "nasa_trek_wmts": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/WMTSCapabilities.xml",
+    "nasa_trek_status": "HTTP 200"
+  },
+  "note": "No fabricated blind recall scores. Real recall and false-alarm rates will populate only after running blind_control_harness.py on withheld LROC NAC positive/negative GeoTIFF tile stacks."
+}

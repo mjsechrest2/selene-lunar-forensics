@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "release_version": "v1.0.0",
+  "generated_at": "2026-12-21T21:10:00Z",
+  "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
+  "dedup_policy": {
+    "grid_precision_deg": 0.005,
+    "radius_bucket_m": 50.0
+  },
+  "reference_catalog_notes": {
+    "lpa_url": "https://www.lroc.asu.edu/atlases/pits",
+    "lpa_total_published": 281,
+    "lpa_loaded_anchors": 5,
+    "lpa_mare_non_melt_note": "16 mare pits cited by ESSA README (Wagner & Robinson 2021); 21 non-impact-melt pits analyzed in Wagner & Robinson (2022, JGR Planets).",
+    "pilot_sweep_status": "Live LROC WMS GetCapabilities reachable (351 layers including luna_pits & Apollo high-res NAC mosaics). Full 0.5-2.0 m/px NAC mare sweep pending tile-stack ingestion; Tier 1-4 remain honestly at 0 in v1.0.0."
+  },
+  "entries": [
+    {
+      "id": "SELENE-LPA-001",
+      "name": "Mare Tranquillitatis Pit (MTP)",
+      "dedup_key": "g+8.3350_33.2200_r50m",
+      "lroc_product_id": "M126710873R",
+      "lat": 8.334,
+      "lon": 33.221,
+      "resolution_m_px": null,
+      "sun_incidence_deg": null,
+      "detector_version": "lpa-seed-v1.0.0",
+      "date_observed": null,
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M126710873R",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "NASA/GSFC/ASU LROC Featured Image #230 & Diviner study"
+        },
+        {
+          "lroc_product_id": "M155016845R",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "ESSA Figure 1 LROC NAC reference frame"
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": 100.0,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": true,
+        "circularity": null,
+        "rim_to_floor_contrast": null,
+        "shadow_fraction": null,
+        "pit_type": "mare_skylight"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Mare Tranquillitatis",
+      "citation_url": "https://lroc.im-ldi.com/images/230",
+      "notes": "Known mare pit crater with boulder-strewn floor and Diviner midnight thermal anomaly (~17\u00b0C shaded floor environment reported by Horvath et al. 2022). Used as positive reference anchor."
+    },
+    {
+      "id": "SELENE-LPA-002",
+      "name": "Mare Ingenii Pit (MIP)",
+      "dedup_key": "g-35.9500_166.0550_r0m",
+      "lroc_product_id": "M171835900L",
+      "lat": -35.95,
+      "lon": 166.055,
+      "resolution_m_px": null,
+      "sun_incidence_deg": null,
+      "detector_version": "lpa-seed-v1.0.0",
+      "date_observed": null,
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M171835900L",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "Diviner thermal study (Horvath et al. 2022) LROC NAC inset"
+        },
+        {
+          "lroc_product_id": "M138819477R",
+          "date_observed": null,
+          "resolution_m_px": 1.5,
+          "sun_incidence_deg": null,
+          "source": "ESSA Figure 2a training/reference sample (LPA)"
+        },
+        {
+          "lroc_product_id": "M128202846L",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "Lunar pit crater comparative study reference frame"
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": null,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": true,
+        "circularity": null,
+        "rim_to_floor_contrast": null,
+        "shadow_fraction": null,
+        "pit_type": "mare_skylight"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Mare Ingenii",
+      "citation_url": "https://www.researchgate.net/publication/361867071_Thermal_and_Illumination_Environments_of_Lunar_Pits_and_Caves_Models_and_Observations_from_the_Diviner_Lunar_Radiometer_Experiment",
+      "notes": "Known far-side mare pit exhibiting strong Diviner nighttime anisothermality signal."
+    },
+    {
+      "id": "SELENE-LPA-003",
+      "name": "Marius Hills Pit (MHP)",
+      "dedup_key": "g+14.0900_303.3000_r50m",
+      "lroc_product_id": "M137929856R",
+      "lat": 14.09,
+      "lon": 303.3,
+      "resolution_m_px": null,
+      "sun_incidence_deg": 25.0,
+      "detector_version": "lpa-seed-v1.0.0",
+      "date_observed": null,
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M137929856R",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": 25.0,
+          "source": "NASA/GSFC/ASU LROC Featured Image #230 & comparative pit table"
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": 77.5,
+        "width_m": 65.0,
+        "length_m": 90.0,
+        "depth_m": 34.0,
+        "wall_slope_deg": null,
+        "overhang_present": true,
+        "circularity": null,
+        "rim_to_floor_contrast": null,
+        "shadow_fraction": null,
+        "pit_type": "mare_skylight"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Oceanus Procellarum (Marius Hills)",
+      "citation_url": "https://lroc.im-ldi.com/images/230",
+      "notes": "Approximately 65 by 90 m wide and 34 m deep; center view incidence 25\u00b0 illuminates roughly three-quarters of the floor (LROC #230)."
+    },
+    {
+      "id": "SELENE-LPA-004",
+      "name": "Lacus Mortis Pit (LMP)",
+      "dedup_key": "g+44.9600_25.6100_r0m",
+      "lroc_product_id": "M126759036L",
+      "lat": 44.96,
+      "lon": 25.61,
+      "resolution_m_px": 0.5,
+      "sun_incidence_deg": 49.4,
+      "detector_version": "lpa-seed-v1.0.0",
+      "date_observed": "2010-04-24",
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M126759036L",
+          "date_observed": "2010-04-24",
+          "resolution_m_px": 0.5,
+          "sun_incidence_deg": 49.4,
+          "source": "LROC NAC orbit 3814 (Lunar Pioneer citation) & LNEM CVPR 2026 Table 3"
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": null,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": null,
+        "circularity": null,
+        "rim_to_floor_contrast": null,
+        "shadow_fraction": null,
+        "pit_type": "mare_pit"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Lacus Mortis",
+      "citation_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Lee_LNEM_Lunar_Neural_Elevation_Model_CVPR_2026_paper.pdf",
+      "notes": "Known mare pit crater with partially collapsed eastern wall ramp (0.5 m/px NAC observation M126759036L)."
+    },
+    {
+      "id": "SELENE-LPA-005",
+      "name": "King Crater Impact Melt Pit (Natural Bridge)",
+      "dedup_key": "g+6.2400_119.7350_r0m",
+      "lroc_product_id": "M113168034R",
+      "lat": 6.241,
+      "lon": 119.735,
+      "resolution_m_px": null,
+      "sun_incidence_deg": null,
+      "detector_version": "lpa-seed-v1.0.0",
+      "date_observed": null,
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M113168034R",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "NASA/GSFC/ASU LROC Exhibit Gallery #32"
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": null,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": true,
+        "circularity": null,
+        "rim_to_floor_contrast": null,
+        "shadow_fraction": null,
+        "pit_type": "impact_melt_bridge"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "King Crater (Far Side)",
+      "citation_url": "https://lroc.im-ldi.com/visit/exhibits/1/gallery/32",
+      "notes": "Impact melt collapse pit spanned by a natural rock bridge with sunlight illuminating the pit floor beneath the arch."
+    }
+  ]
+}
