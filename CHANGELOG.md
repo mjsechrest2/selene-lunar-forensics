@@ -2,6 +2,13 @@
 
 Every release delta sums cleanly into `data/manifest.json` with zero silent count jumps. Canonical machine-readable ledger: `data/version_bridges.json`.
 
+## v1.4.0 — 2026-12-21
+- **Swarm-ready sharding & atomic merge engine**: Added `scripts/swarm_merge.py` (reads `data/shards/*.json`, deduplicates via `0.0002°` grid / `10 m` radius merging `observations[]`, protects immutable Tier 0 and quarantined Tier 3 entries, enforces Tier 4 `kill_reason`, caps single-image Tier 1 claims at Tier 2 until multi-illumination agrees, reconciles `data/version_bridges.json`, validates before atomic write).
+- **Region/shard leasing**: Added `--shard <worker_id>` support to `scripts/run_sweep.py` and published `SWARM_RUNBOOK.md` defining 5 worker roles.
+- **Full 9-region PDS ODE `CDRNAC4` index**: Expanded `data/nac_catalog_index.json` across all 9 sweep regions (`36` probe boxes, `288` products, `199` daylight strips, `7/9` multi-illumination ready; both Polar/PSR regions honestly `0` daylight `< 85°`).
+- **Portal & tests**: Rendered the full 9-region `CDRNAC4` coverage table dynamically in `docs/index.html` and expanded `tests/test_selene.py` with swarm merge & governance tests.
+- **Reconciled counts**: `Tier 0 = 278`, `Tier 1–4 = 0` (`Δ = 0`, zero fabricated finds).
+
 ## v1.3.0 — 2026-12-21
 - **Delta**: `Tier 0–4: +0` (total `278` manifest entries, zero fabricated finds).
 - **Native PDS ODE `CDRNAC4` Fetcher (`scripts/lroc_stream.py`)**: Added `query_ode_nac_products()`, `parse_ode_nac_response()`, and `probe_http_status()` against `https://oderest.rsl.wustl.edu/live2/?pt=CDRNAC4` (**HTTP 200**).

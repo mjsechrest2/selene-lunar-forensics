@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SELENE — Resumable Native Sweep Orchestrator (v1.2.0).
+SELENE — Resumable Native Sweep Orchestrator (v1.4.0, swarm shard-ready).
 
 Reads priority-ordered bounding-box regions from `data/sweep_queue.json`,
 streams tiles through `scripts/lroc_stream.py` (deleting every temporary tile
@@ -42,6 +42,8 @@ def run_sweep(
     width_px: int = 256,
     height_px: int = 256,
     dry_run: bool = True,
+    shard_worker: str | None = None,
+    shards_dir: Path = DATA_DIR / "shards",
 ) -> dict[str, Any]:
     queue = json.loads(queue_path.read_text(encoding="utf-8"))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -59,6 +61,8 @@ def run_sweep(
         "detections_t3": 0,
         "detections_t4": 0,
         "regions_touched": [],
+        "shard_worker": shard_worker,
+        "shard_path": None,
     }
 
     existing_by_key = {e["dedup_key"]: e for e in manifest.get("entries", [])}
@@ -125,7 +129,7 @@ def run_sweep(
                     summary["detections_t4"] += 1
                     region["yield_t4"] = int(region.get("yield_t4", 0)) + 1
 
-                if not dry_run:
+                if (not dry_run) or shard_worker:
                     rad_m = d.diameter_m / 2.0 if d.diameter_m > 0 else None
                     dkey = compute_dedup_key(mid_lat, mid_lon, rad_m, grid_deg, radius_bucket)
                     obs = {
@@ -178,7 +182,20 @@ def run_sweep(
             summary["regions_touched"].append(region["id"])
             region["status"] = "complete" if region["tiles_processed"] >= len(tiles) else "in_progress"
 
-    if not dry_run:
+    if shard_worker:
+        shards_dir.mkdir(parents=True, exist_ok=True)
+        shard_file = shards_dir / f"{shard_worker}.json"
+        payload = {
+            "worker_id": shard_worker,
+            "generated_at": summary["timestamp"],
+            "detector_version": DETECTOR_VERSION,
+            "region_filter": region_filter,
+            "tiles_processed": summary["tiles_processed"],
+            "entries": new_entries,
+        }
+        shard_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        summary["shard_path"] = str(shard_file)
+    elif not dry_run:
         queue_path.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
         if new_entries:
             manifest["entries"].extend(new_entries)
@@ -193,7 +210,8 @@ def main() -> None:
     parser.add_argument("--max-tiles", type=int, default=4, help="Max tiles to stream per invocation")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=256)
-    parser.add_argument("--commit", action="store_true", help="Write results (default is --dry-run)")
+    parser.add_argument("--shard", type=str, default=None, help="Worker ID to lease and emit isolated data/shards/<worker_id>.json without mutating manifest.json")
+    parser.add_argument("--commit", action="store_true", help="Write results directly to manifest.json (ignored when --shard is set)")
     args = parser.parse_args()
 
     res = run_sweep(
@@ -202,6 +220,7 @@ def main() -> None:
         width_px=args.width,
         height_px=args.height,
         dry_run=not args.commit,
+        shard_worker=args.shard,
     )
     print(json.dumps(res, indent=2))
 

@@ -32,6 +32,7 @@ from lroc_stream import (
     stream_and_process_tile,
 )
 from multi_illumination import evaluate_multi_illumination
+from swarm_merge import merge_shards_into_manifest
 from validate_manifest import (
     compute_counts,
     compute_dedup_key,
@@ -55,7 +56,7 @@ class TestManifestAndBridges(unittest.TestCase):
     def test_real_version_bridges_reconcile(self) -> None:
         counts = compute_counts(self.manifest["entries"])
         self.assertEqual(validate_version_bridges(self.bridges, counts), [])
-        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.3.0")
+        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.4.0")
 
     def test_portal_link_version_and_count_integrity(self) -> None:
         self.assertEqual(validate_portal_integrity(self.manifest["release_version"]), [])
@@ -223,8 +224,159 @@ class TestMorphometricsMultiIllumAndRedTeam(unittest.TestCase):
         self.assertEqual(parsed[0].product_id, "M175057326RC")
         self.assertAlmostEqual(parsed[0].map_resolution_m_px, 0.428, places=3)
         idx = json.loads((ROOT / "data" / "nac_catalog_index.json").read_text(encoding="utf-8"))
-        self.assertEqual(idx["pilot_tiles_indexed"], 4)
+        self.assertEqual(idx["regions_indexed"], 9)
+        self.assertEqual(idx["pilot_tiles_indexed"], 36)
+        self.assertEqual(idx["total_ode_products_found"], 288)
+        self.assertEqual(idx["multi_illumination_ready_regions"], 7)
         self.assertGreater(idx["total_daylight_products"], 0)
+
+
+
+class TestSwarmMergeGovernance(unittest.TestCase):
+    def _base_manifest(self):
+        return {
+            "schema_version": "1.4.0",
+            "release_version": "v1.4.0",
+            "generated_at": "2026-12-21T00:00:00Z",
+            "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360°)",
+            "dedup_policy": {"grid_precision_deg": 0.0002, "radius_bucket_m": 10.0},
+            "entries": [
+                {
+                    "id": "LPA-0001",
+                    "name": "Known Pit",
+                    "dedup_key": compute_dedup_key(8.3355, 33.2220, 48.0, 0.0002, 10.0),
+                    "lroc_product_id": "M100001LC",
+                    "lat": 8.3355,
+                    "lon": 33.2220,
+                    "resolution_m_px": 0.5,
+                    "sun_incidence_deg": 40.0,
+                    "detector_version": "catalog-lpa-v1.1.0",
+                    "date_observed": "2020-01-01",
+                    "tier": "Tier 0",
+                    "classification": "known_pit",
+                    "observations": [{
+                        "lroc_product_id": "M100001LC",
+                        "date_observed": "2020-01-01",
+                        "resolution_m_px": 0.5,
+                        "sun_incidence_deg": 40.0,
+                        "source": "LPA",
+                    }],
+                    "morphometrics": {"diameter_m": 96.0},
+                    "red_team_status": "not_applicable",
+                    "kill_reason": None,
+                },
+                {
+                    "id": "ANOM-0001",
+                    "name": "Quarantined Anomaly",
+                    "dedup_key": compute_dedup_key(9.0, 30.0, 20.0, 0.0002, 10.0),
+                    "lroc_product_id": "M200001LC",
+                    "lat": 9.0,
+                    "lon": 30.0,
+                    "resolution_m_px": 0.8,
+                    "sun_incidence_deg": 35.0,
+                    "detector_version": "classical-v1.1.0",
+                    "date_observed": "2022-01-01",
+                    "tier": "Tier 3",
+                    "classification": "unexplained feature pending review",
+                    "observations": [{
+                        "lroc_product_id": "M200001LC",
+                        "date_observed": "2022-01-01",
+                        "resolution_m_px": 0.8,
+                        "sun_incidence_deg": 35.0,
+                        "source": "SELENE",
+                    }],
+                    "morphometrics": {"diameter_m": 40.0},
+                    "red_team_status": "quarantined",
+                    "kill_reason": None,
+                },
+            ],
+        }
+
+    def _base_bridges(self):
+        return {
+            "release_version": "v1.4.0",
+            "bridges": [{
+                "version": "v1.4.0",
+                "date": "2026-12-21",
+                "summary": "Base",
+                "deltas": {"Tier 0": 1, "Tier 1": 0, "Tier 2": 0, "Tier 3": 1, "Tier 4": 0},
+                "totals_after": {"Tier 0": 1, "Tier 1": 0, "Tier 2": 0, "Tier 3": 1, "Tier 4": 0, "total": 2},
+                "notes": "Base fixture",
+            }],
+        }
+
+    def _cand(self, eid, lat, lon, pid, inc, tier="Tier 2", kill_reason=None, diam=40.0):
+        return {
+            "id": eid,
+            "name": f"Candidate {eid}",
+            "lroc_product_id": pid,
+            "lat": lat,
+            "lon": lon,
+            "resolution_m_px": 0.8,
+            "sun_incidence_deg": inc,
+            "detector_version": "classical-v1.1.0",
+            "date_observed": "2026-12-21",
+            "tier": tier,
+            "classification": "candidate_pit" if tier in ("Tier 1", "Tier 2") else ("unexplained feature pending review" if tier == "Tier 3" else "artifact"),
+            "observations": [{
+                "lroc_product_id": pid,
+                "date_observed": "2026-12-21",
+                "resolution_m_px": 0.8,
+                "sun_incidence_deg": inc,
+                "diameter_m": diam,
+                "source": "shard_test",
+            }],
+            "morphometrics": {"diameter_m": diam},
+            "red_team_status": "rejected" if tier == "Tier 4" else "pending",
+            "kill_reason": kill_reason,
+        }
+
+    def test_multi_shard_dedup_and_bridge_math(self) -> None:
+        m = self._base_manifest()
+        b = self._base_bridges()
+        shard_a = {"worker_id": "w_a", "entries": [self._cand("C1", 10.0001, 20.0001, "M_A1", 25.0, tier="Tier 1")]}
+        shard_b = {"worker_id": "w_b", "entries": [
+            self._cand("C1_dup", 10.0001, 20.0001, "M_B1", 55.0, tier="Tier 2"),
+            self._cand("K1", 11.0, 21.0, "M_K1", 40.0, tier="Tier 4", kill_reason="impact crater shadow"),
+        ]}
+        merged, ub, rep = merge_shards_into_manifest(
+            m, [shard_a, shard_b], bridges=b, next_version="v1.4.1", note="Test merge", validate=False
+        )
+        # Single-image Tier 1 capped to Tier 2, then second shard merges obs with Δ30° -> promoted to Tier 1!
+        self.assertEqual(rep["tier1_capped_to_tier2"], 1)
+        self.assertEqual(rep["tier1_promoted_multi_illum"], 1)
+        self.assertEqual(rep["new_entries_added"], 2)
+        self.assertEqual(rep["observations_merged"], 1)
+        self.assertEqual(len(merged["entries"]), 4)
+        latest = ub["bridges"][-1]
+        self.assertEqual(latest["version"], "v1.4.1")
+        self.assertEqual(latest["deltas"]["Tier 1"], 1)
+        self.assertEqual(latest["deltas"]["Tier 4"], 1)
+        self.assertEqual(latest["totals_after"]["total"], 4)
+
+    def test_tier0_immutable_and_tier3_quarantined(self) -> None:
+        m = self._base_manifest()
+        shard = {"worker_id": "w_q", "entries": [
+            self._cand("T0_attack", 8.3355, 33.2220, "M_NEW0", 60.0, tier="Tier 4", kill_reason="false alarm", diam=96.0),
+            self._cand("T3_attack", 9.0, 30.0, "M_NEW3", 60.0, tier="Tier 2", diam=40.0),
+        ]}
+        merged, _, rep = merge_shards_into_manifest(m, [shard], validate=False)
+        by_id = {e["id"]: e for e in merged["entries"]}
+        self.assertEqual(by_id["LPA-0001"]["tier"], "Tier 0")
+        self.assertEqual(len(by_id["LPA-0001"]["observations"]), 2)
+        self.assertEqual(by_id["ANOM-0001"]["tier"], "Tier 3")
+        self.assertEqual(len(by_id["ANOM-0001"]["observations"]), 2)
+        self.assertEqual(rep["tier0_immutable_protected"], 1)
+        self.assertEqual(rep["tier3_quarantine_protected"], 1)
+
+    def test_tier4_requires_kill_reason(self) -> None:
+        m = self._base_manifest()
+        bad_shard = {"worker_id": "w_bad", "entries": [
+            self._cand("BAD_KILL", 12.0, 22.0, "M_BAD", 40.0, tier="Tier 4", kill_reason=None)
+        ]}
+        with self.assertRaises(ValueError):
+            merge_shards_into_manifest(m, [bad_shard], validate=False)
+
 
 if __name__ == "__main__":
     unittest.main()

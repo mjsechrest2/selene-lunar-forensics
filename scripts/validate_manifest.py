@@ -314,6 +314,9 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
         "blind_control_recall": blind_live.get("recall"),
         "blind_control_fpr": blind_live.get("false_alarm_rate"),
         "essa_checkpoint_status": blind.get("essa_status", {}).get("checkpoint_status"),
+        "nac_regions_indexed": nac_idx.get("regions_indexed"),
+        "nac_multi_illum_ready_regions": nac_idx.get("multi_illumination_ready_regions"),
+        "nac_total_ode_products": nac_idx.get("total_ode_products_found"),
         "nac_pilot_daylight_strips": nac_idx.get("total_daylight_products"),
         "nac_binary_http_status": nac_idx.get("binary_img_http_status"),
     }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.3.0</title>
-  <meta name="description" content="SELENE v1.3.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.4.0</title>
+  <meta name="description" content="SELENE v1.4.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
   <style>
     :root {
       color-scheme: dark;
@@ -166,7 +166,7 @@
       <div class="header-meta">
         <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
         <span>ME Frame (0–360°E)</span>
-        <span class="ver-badge" id="hdr-version">v1.3.0</span>
+        <span class="ver-badge" id="hdr-version">v1.4.0</span>
       </div>
     </header>
 
@@ -232,6 +232,28 @@
       </div>
     </section>
 
+    <section class="panel" style="margin-bottom:18px;">
+      <h2>CDRNAC4 Metadata &amp; Multi-Illumination Readiness</h2>
+      <p class="dim" id="nac-summary" style="margin-bottom:10px;"></p>
+      <div class="table-wrap" style="margin-bottom:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Class</th>
+              <th>Products</th>
+              <th>Daylight (&lt;85°)</th>
+              <th>Resolution (m/px)</th>
+              <th>Incidence Spread</th>
+              <th>Multi-Illum</th>
+              <th>Binary Status</th>
+            </tr>
+          </thead>
+          <tbody id="nac-body"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="grid-2">
       <div class="panel">
         <h2>Pre-Sweep Gate Checklist</h2>
@@ -281,7 +303,7 @@
     </section>
 
     <footer>
-      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.3.0</span></span>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.4.0</span></span>
       <span>Source: data/manifest.json · zero hardcoded counts</span>
     </footer>
   </div>
@@ -585,8 +607,38 @@
       document.getElementById('bridges-note').textContent = latest ? latest.summary : '';
     }
 
+    function renderNacCatalog() {
+      const idx = state.nacCatalog;
+      const sumEl = document.getElementById('nac-summary');
+      const bodyEl = document.getElementById('nac-body');
+      if (!idx || !sumEl || !bodyEl) return;
+      sumEl.textContent = `${idx.regions_indexed} regions indexed · ${idx.pilot_tiles_indexed} probe boxes · ${idx.total_ode_products_found} ODE products · ${idx.total_daylight_products} daylight strips (<85°) · ${idx.multi_illumination_ready_regions}/${idx.regions_indexed} multi-illumination ready (binary .IMG HTTP ${idx.binary_img_http_status})`;
+      bodyEl.innerHTML = (idx.regions || []).map(r => {
+        const resTxt = (r.resolution_min_m_px != null && r.resolution_max_m_px != null)
+          ? `${r.resolution_min_m_px}–${r.resolution_max_m_px}`
+          : '—';
+        const incTxt = (r.incidence_min_deg != null && r.incidence_max_deg != null)
+          ? `${r.incidence_min_deg}°–${r.incidence_max_deg}° (Δ${r.incidence_spread_deg}°)`
+          : '—';
+        const readyLabel = r.multi_illumination_ready
+          ? `READY (${r.multi_illumination_ready_tiles}/${r.probe_boxes_indexed})`
+          : `NOT READY (${r.multi_illumination_ready_tiles}/${r.probe_boxes_indexed})`;
+        const statusTxt = r.binary_fetch_status === 'blocked_http_403' ? 'HTTP 403 blocked' : r.binary_fetch_status;
+        return `<tr>
+          <td><span class="mono muted">${esc(r.region_id)}</span> ${esc(r.region_name)}</td>
+          <td class="dim">${esc(r.terrain_class)}</td>
+          <td class="mono">${esc(r.ode_products_found)}</td>
+          <td class="mono">${esc(r.daylight_products)}</td>
+          <td class="mono">${esc(resTxt)}</td>
+          <td class="mono dim">${esc(incTxt)}</td>
+          <td class="mono">${esc(readyLabel)}</td>
+          <td class="mono dim">${esc(statusTxt)}</td>
+        </tr>`;
+      }).join('');
+    }
+
     async function init() {
-      const [stats, manifest, hardware, bridges, blind, blindLive, queue] = await Promise.all([
+      const [stats, manifest, hardware, bridges, blind, blindLive, queue, nacCatalog] = await Promise.all([
         fetch('./data/stats.json').then(r => r.json()),
         fetch('./data/manifest.json').then(r => r.json()),
         fetch('./data/human_hardware_catalog.json').then(r => r.json()),
@@ -594,15 +646,17 @@
         fetch('./data/blind_control_report.json').then(r => r.json()),
         fetch('./data/blind_controls.json').then(r => r.json()),
         fetch('./data/sweep_queue.json').then(r => r.json()),
+        fetch('./data/nac_catalog_index.json').then(r => r.json()),
       ]);
       state.stats = stats; state.manifest = manifest; state.hardware = hardware;
       state.bridges = bridges; state.blind = blind; state.blindLive = blindLive; state.queue = queue;
+      state.nacCatalog = nacCatalog;
 
       document.title = `SELENE — Lunar Cave & Anomaly Forensics ${stats.release_version}`;
       document.getElementById('hdr-version').textContent = stats.release_version;
       document.getElementById('ftr-version').textContent = stats.release_version;
 
-      renderKPIs(); renderLunarMap(); populateRegions(); renderTabs(); renderTable(); renderPanels();
+      renderKPIs(); renderLunarMap(); populateRegions(); renderTabs(); renderTable(); renderPanels(); renderNacCatalog();
     }
 
     document.getElementById('region-filter').addEventListener('change', e => { state.region = e.target.value; state.page = 1; renderTable(); });
