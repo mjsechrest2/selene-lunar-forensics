@@ -1,13 +1,13 @@
 {
   "schema_version": "1.6.0",
   "release_version": "v1.6.0",
-  "generated_at": "2026-12-22T16:15:09Z",
-  "submeter_tiles_ok": 192,
-  "bytes_streamed_total": 54177454,
-  "mb_streamed_total": 54.18,
+  "generated_at": "2026-12-22T16:46:30Z",
+  "submeter_tiles_ok": 200,
+  "bytes_streamed_total": 56432750,
+  "mb_streamed_total": 56.43,
   "all_temp_tiles_deleted": true,
-  "tier4_kills_total": 12092,
-  "raw_alerts_cleared_multi_sun": 185,
+  "tier4_kills_total": 13867,
+  "raw_alerts_cleared_multi_sun": 191,
   "raw_alerts_pending_multi_sun": 1,
   "promoted_tier1_or_tier2": 0,
   "batches": [
@@ -33,7 +33,8 @@
     "WMS-NAC-BATCH-20-APOLLO16-DESCARTES",
     "WMS-NAC-BATCH-21-HADLEY-FLANKS-ULTRATIGHT",
     "WMS-NAC-BATCH-22-HADLEY-WEST-BRACKET",
-    "WMS-NAC-BATCH-23-HADLEY-CORRIDOR-BRIDGE"
+    "WMS-NAC-BATCH-23-HADLEY-CORRIDOR-BRIDGE",
+    "WMS-NAC-BATCH-24-HADLEY-SOUTH-CENTRAL"
   ],
   "multi_sun_persistent_tier3": 3
 }
