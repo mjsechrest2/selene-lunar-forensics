@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="SELENE — Lunar Cave &amp; Anomaly Forensics v1.6.0">
-  <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 118 live tiles screened, 3,484 red-team kills, 3 Hadley Rille Tier 3 features.">
+  <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 139 live tiles screened, 6,530 red-team kills, 1 Tier 1 &amp; 2 Tier 3 Hadley Rille features.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/hadley_context.jpg">
@@ -187,8 +187,54 @@
   .ev-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
   .ev-card figcaption { padding: 8px 10px; font-size: 11.5px; color: #cbd5e1; line-height: 1.45; border-top: 1px solid rgba(148,163,184,0.14); }
   .ev-card figcaption span { display: block; color: #94a3b8; font-size: 11px; margin-top: 2px; }
-  @media (max-width: 780px) { .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 480px) { .ev-grid { grid-template-columns: 1fr; } }
+  /* Mobile-first responsive fixes & lightbox */
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .panel { min-width: 0; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .table-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .notice { overflow-wrap: break-word; }
+  .ev-hero img, .ev-card img { cursor: zoom-in; transition: transform 160ms ease; }
+  .ev-hero img:hover, .ev-card img:hover { transform: scale(1.015); }
+  #img-lightbox {
+    background: rgba(5, 7, 12, 0.96); color: var(--ink); border: 1px solid var(--line-strong);
+    max-width: min(96vw, 980px); width: auto; max-height: 92vh; padding: 0; margin: auto;
+    border-radius: 10px; overflow: hidden;
+  }
+  #img-lightbox::backdrop { background: rgba(0, 0, 0, 0.86); }
+  .lb-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px;
+  }
+  .lb-head span { color: var(--ink-dim); overflow-wrap: anywhere; }
+  .lb-body { padding: 10px; display: flex; justify-content: center; align-items: center; background: #000; }
+  .lb-body img { max-width: 100%; max-height: 78vh; width: auto; height: auto; display: block; object-fit: contain; }
+  @media (max-width: 780px) {
+    .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 12px 44px; }
+    header { flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 12px; margin-bottom: 16px; }
+    .brand-group { flex-wrap: wrap; gap: 6px 10px; }
+    .header-meta { flex-wrap: wrap; gap: 8px 12px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpi { padding: 11px 12px; }
+    .kpi-value { font-size: 20px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; padding-bottom: 4px; }
+    .tab { flex: 0 0 auto; min-height: 38px; padding: 8px 12px; font-size: 12px; }
+    .filters { width: 100%; }
+    .search, .select { width: 100%; max-width: 100%; min-height: 40px; font-size: 16px; }
+    .pager { flex-wrap: wrap; gap: 8px; }
+    .pager button, .close-btn { min-height: 36px; padding: 6px 12px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .panel { padding: 14px; }
+    .ev-card figcaption { padding: 8px 10px; }
+    #hadley-rille-gallery h2 span { float: none !important; display: block; margin-top: 4px; }
+    dialog { width: calc(100% - 16px); }
+    .modal-body { max-height: 78vh; padding: 14px; }
+  }
+  @media (max-width: 480px) {
+    .ev-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -204,6 +250,37 @@
         <span class="ver-badge" id="hdr-version">v1.6.0</span>
       </div>
     </header>
+
+    <section class="panel" id="hadley-rille-gallery" style="margin-bottom:18px;">
+      <h2>Hadley Rille Sub-Meter Orbital Imagery (LROC NAC) <span style="float:right;color:var(--accent);font-size:10px;font-weight:400;letter-spacing:0.04em;">TAP IMAGE TO ZOOM</span></h2>
+      <figure class="ev-hero">
+        <img src="./assets/hadley_context.jpg" alt="Hadley Rille LROC NAC mosaic overview centered on SELENE-HR-001 cluster" loading="eager">
+        <figcaption>Context view · LROC Apollo 15 High-Resolution NAC Mosaic · Hadley Rille sinuous canyon bend (26.06°–26.08°N, 3.59°E). Zero Tier 0 Lunar Pit Atlas entries within ±1°.</figcaption>
+      </figure>
+      <div class="ev-grid">
+        <figure class="ev-card">
+          <img src="./assets/hr16_high_res.jpg" alt="SELENE-HR-001 high-resolution NAC 56 degree view" loading="eager">
+          <figcaption><strong>SELENE-HR-001 · High-Res (56°)</strong><span class="mono">26.07764°N, 3.59297°E · Tier 1</span><span>contrast 0.969 · overhang 0.756</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr16_high_sun.jpg" alt="SELENE-HR-001 high-sun NAC 36 degree view" loading="eager">
+          <figcaption><strong>SELENE-HR-001 · High-Sun (36°)</strong><span class="mono">3.25 m wide · 5.84 m shadow depth</span><span>circ 0.648 · dark core persists (min 0.0)</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr16_low_sun.jpg" alt="SELENE-HR-001 low-sun NAC 74 degree view" loading="eager">
+          <figcaption><strong>SELENE-HR-001 · Low-Sun (74°)</strong><span class="mono">238 px dark-core overlap (0.29 m/px)</span><span>slope mean 0.602 · shift 4.75 m</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr05_high_res.jpg" alt="SELENE-HR-002 Hadley Rille HR-05 NAC view" loading="eager">
+          <figcaption><strong>SELENE-HR-002 · HR-05 (56°)</strong><span class="mono">26.07378°N, 3.58697°E · Tier 3</span><span>7.56 m wide · slope 0.729 · pending .IMG</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr17_high_res.jpg" alt="SELENE-HR-003 Hadley Rille HR-17 NAC view" loading="eager">
+          <figcaption><strong>SELENE-HR-003 · HR-17 (56°)</strong><span class="mono">26.05959°N, 3.59091°E · Tier 3</span><span>6.24 m wide · slope 0.800 · pending .IMG</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
 
     <section class="kpis" id="kpi-row" aria-label="Catalog metrics"></section>
 
@@ -264,37 +341,6 @@
             <tbody id="queue-body"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    
-    <section class="panel" id="hadley-rille-gallery" style="margin-bottom:18px;">
-      <h2>Hadley Rille Sub-Meter Orbital Imagery (LROC NAC)</h2>
-      <figure class="ev-hero">
-        <img src="./assets/hadley_context.jpg" alt="Hadley Rille LROC NAC mosaic overview centered on SELENE-HR-001 cluster" loading="eager">
-        <figcaption>Context view · LROC Apollo 15 High-Resolution NAC Mosaic · Hadley Rille sinuous canyon bend (26.06°–26.08°N, 3.59°E). Zero Tier 0 Lunar Pit Atlas entries within ±1°.</figcaption>
-      </figure>
-      <div class="ev-grid">
-        <figure class="ev-card">
-          <img src="./assets/hr16_high_res.jpg" alt="SELENE-HR-001 high-resolution NAC 56 degree view" loading="lazy">
-          <figcaption><strong>SELENE-HR-001 · High-Res (56°)</strong><span class="mono">26.07764°N, 3.59297°E · Tier 1</span><span>contrast 0.969 · overhang 0.756</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <img src="./assets/hr16_high_sun.jpg" alt="SELENE-HR-001 high-sun NAC 36 degree view" loading="lazy">
-          <figcaption><strong>SELENE-HR-001 · High-Sun (36°)</strong><span class="mono">3.25 m wide · 5.84 m shadow depth</span><span>circ 0.648 · dark core persists (min 0.0)</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <img src="./assets/hr16_low_sun.jpg" alt="SELENE-HR-001 low-sun NAC 74 degree view" loading="lazy">
-          <figcaption><strong>SELENE-HR-001 · Low-Sun (74°)</strong><span class="mono">238 px dark-core overlap (0.29 m/px)</span><span>slope mean 0.602 · shift 4.75 m</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <img src="./assets/hr05_high_res.jpg" alt="SELENE-HR-002 Hadley Rille HR-05 NAC view" loading="lazy">
-          <figcaption><strong>SELENE-HR-002 · HR-05 (56°)</strong><span class="mono">26.07378°N, 3.58697°E · Tier 3</span><span>7.56 m wide · slope 0.729 · pending .IMG</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <img src="./assets/hr17_high_res.jpg" alt="SELENE-HR-003 Hadley Rille HR-17 NAC view" loading="lazy">
-          <figcaption><strong>SELENE-HR-003 · HR-17 (56°)</strong><span class="mono">26.05959°N, 3.59091°E · Tier 3</span><span>6.24 m wide · slope 0.800 · pending .IMG</span></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -380,6 +426,16 @@
       <button class="close-btn" id="modal-close" type="button">Close</button>
     </div>
     <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <dialog id="img-lightbox" aria-label="Zoomed orbital evidence image">
+    <div class="lb-head">
+      <span id="lb-caption">LROC NAC Evidence Plate</span>
+      <button class="close-btn" id="lb-close" type="button">Close</button>
+    </div>
+    <div class="lb-body">
+      <img id="lb-img" src="" alt="Zoomed LROC NAC evidence plate">
+    </div>
   </dialog>
 
   <script>
@@ -729,6 +785,21 @@
     document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; state.page = 1; renderTable(); });
     document.getElementById('modal-close').addEventListener('click', () => { document.getElementById('detail-modal').close(); });
     document.getElementById('detail-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+    const lb = document.getElementById('img-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption');
+    document.querySelectorAll('#hadley-rille-gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || 'LROC NAC evidence plate';
+        const cap = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+        lbCap.textContent = cap || img.alt || 'LROC NAC Evidence Plate';
+        lb.showModal();
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', () => { lb.close(); });
+    lb.addEventListener('click', e => { if (e.target === e.currentTarget) lb.close(); });
 
     init().catch(err => {
       document.getElementById('catalog-body').innerHTML =
