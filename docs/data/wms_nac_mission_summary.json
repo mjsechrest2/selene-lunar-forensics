@@ -1,12 +1,12 @@
 {
   "schema_version": "1.6.0",
   "release_version": "v1.6.0",
-  "generated_at": "2026-12-22T13:06:38Z",
-  "submeter_tiles_ok": 155,
-  "bytes_streamed_total": 41235383,
-  "mb_streamed_total": 41.24,
+  "generated_at": "2026-12-22T14:03:51Z",
+  "submeter_tiles_ok": 163,
+  "bytes_streamed_total": 43016793,
+  "mb_streamed_total": 43.02,
   "all_temp_tiles_deleted": true,
-  "tier4_kills_total": 8439,
+  "tier4_kills_total": 8495,
   "raw_alerts_cleared_multi_sun": 159,
   "raw_alerts_pending_multi_sun": 1,
   "promoted_tier1_or_tier2": 0,
@@ -28,7 +28,8 @@
     "WMS-NAC-BATCH-15-TIER1-CAMPAIGN",
     "WMS-NAC-BATCH-16-CORE-HUNT",
     "WMS-NAC-BATCH-17-HADLEY-SOUTH-EXT",
-    "WMS-NAC-BATCH-18-APOLLO17-TAURUS-LITTROW"
+    "WMS-NAC-BATCH-18-APOLLO17-TAURUS-LITTROW",
+    "WMS-NAC-BATCH-19-HADLEY-NORTH-EXT"
   ],
   "multi_sun_persistent_tier3": 3
 }
