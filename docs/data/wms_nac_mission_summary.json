@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.5.0",
-  "release_version": "v1.5.0",
-  "generated_at": "2026-12-22T03:22:33Z",
-  "submeter_tiles_ok": 118,
-  "bytes_streamed_total": 29873647,
-  "mb_streamed_total": 29.87,
+  "schema_version": "1.6.0",
+  "release_version": "v1.6.0",
+  "generated_at": "2026-12-22T04:33:13Z",
+  "submeter_tiles_ok": 131,
+  "bytes_streamed_total": 34008135,
+  "mb_streamed_total": 34.01,
   "all_temp_tiles_deleted": true,
-  "tier4_kills_total": 3484,
-  "raw_alerts_cleared_multi_sun": 83,
+  "tier4_kills_total": 5041,
+  "raw_alerts_cleared_multi_sun": 103,
   "raw_alerts_pending_multi_sun": 1,
   "promoted_tier1_or_tier2": 0,
   "batches": [
@@ -23,7 +23,9 @@
     "WMS-NAC-BATCH-10-HADLEY-RILLE",
     "WMS-NAC-BATCH-11-HADLEY-SOUTH",
     "WMS-NAC-BATCH-12-HADLEY-VET-SOUTH",
-    "WMS-NAC-BATCH-13-HADLEY-NORTH"
+    "WMS-NAC-BATCH-13-HADLEY-NORTH",
+    "WMS-NAC-BATCH-14-HADLEY-FLANKS",
+    "WMS-NAC-BATCH-15-TIER1-CAMPAIGN"
   ],
   "multi_sun_persistent_tier3": 3
 }

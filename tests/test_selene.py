@@ -50,13 +50,16 @@ class TestManifestAndBridges(unittest.TestCase):
         self.policy = self.manifest["dedup_policy"]
 
     def test_real_manifest_passes_all_278_lpa_entries(self) -> None:
-        self.assertEqual(len(self.manifest["entries"]), 278)
+        self.assertEqual(len(self.manifest["entries"]), 281)
+        self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 0"), 278)
+        self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 1"), 1)
+        self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 3"), 2)
         self.assertEqual(validate_manifest(self.manifest), [])
 
     def test_real_version_bridges_reconcile(self) -> None:
         counts = compute_counts(self.manifest["entries"])
         self.assertEqual(validate_version_bridges(self.bridges, counts), [])
-        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.5.0")
+        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.6.0")
 
     def test_portal_link_version_and_count_integrity(self) -> None:
         self.assertEqual(validate_portal_integrity(self.manifest["release_version"]), [])
@@ -407,10 +410,10 @@ class TestV150Upgrades(unittest.TestCase):
     def test_cross_file_parity_catches_drift(self):
         from validate_manifest import validate_cross_file_parity
         errs = validate_cross_file_parity(
-            "v1.5.0",
+            "v1.6.0",
             357,
             {"release_version": "v1.3.0"},
-            {"release_version": "v1.5.0"},
-            {"release_version": "v1.5.0"},
+            {"release_version": "v1.6.0"},
+            {"release_version": "v1.6.0"},
         )
         self.assertTrue(any("blind_control_report.json" in e for e in errs))

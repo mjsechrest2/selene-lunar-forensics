@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T04:23:43Z",
+  "batch": "WMS-NAC-BATCH-14-HADLEY-FLANKS",
+  "tiles_ok": 8,
+  "tiles_attempted": 9,
+  "bytes_streamed": 2377302,
+  "tier_counts": {
+    "Tier 4": 300,
+    "Tier 2": 15,
+    "Tier 3": 5
+  },
+  "cleared_by_high_sun": 20,
+  "multi_sun_persistent": [],
+  "tiles": [
+    {
+      "id": "HR-26-retry",
+      "lat": 26.2,
+      "lon": 3.624,
+      "bbox": [
+        3.616,
+        26.192,
+        3.632,
+        26.208
+      ],
+      "status": "ok",
+      "bytes": 251791,
+      "dark_frac": 0.0,
+      "tier_counts": {
+        "Tier 4": 2
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-01",
+      "lat": 26.077,
+      "lon": 3.575,
+      "bbox": [
+        3.567,
+        26.069,
+        3.583,
+        26.085
+      ],
+      "status": "ok",
+      "bytes": 321727,
+      "dark_frac": 0.0256,
+      "tier_counts": {
+        "Tier 4": 131,
+        "Tier 2": 10,
+        "Tier 3": 3
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0029,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 23,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-02",
+      "lat": 26.077,
+      "lon": 3.61,
+      "bbox": [
+        3.602,
+        26.069,
+        3.618,
+        26.085
+      ],
+      "status": "ok",
+      "bytes": 249450,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-03",
+      "lat": 26.068,
+      "lon": 3.572,
+      "bbox": [
+        3.564,
+        26.06,
+        3.58,
+        26.076
+      ],
+      "status": "ok",
+      "bytes": 314559,
+      "dark_frac": 0.0048,
+      "tier_counts": {
+        "Tier 4": 26,
+        "Tier 2": 5,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0076,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 112,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-04",
+      "lat": 26.068,
+      "lon": 3.606,
+      "bbox": [
+        3.598,
+        26.06,
+        3.614,
+        26.076
+      ],
+      "status": "ok",
+      "bytes": 327121,
+      "dark_frac": 0.0207,
+      "tier_counts": {
+        "Tier 4": 49,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0002,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 27,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-05",
+      "lat": 26.058,
+      "lon": 3.57,
+      "status": "error",
+      "error": "IncompleteRead(288750 bytes read, 17556 more expected)"
+    },
+    {
+      "id": "HR-FLANK-06",
+      "lat": 26.058,
+      "lon": 3.608,
+      "bbox": [
+        3.6,
+        26.05,
+        3.616,
+        26.066
+      ],
+      "status": "ok",
+      "bytes": 315451,
+      "dark_frac": 0.0172,
+      "tier_counts": {
+        "Tier 4": 34
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-07",
+      "lat": 26.048,
+      "lon": 3.568,
+      "bbox": [
+        3.56,
+        26.04,
+        3.576,
+        26.056
+      ],
+      "status": "ok",
+      "bytes": 284067,
+      "dark_frac": 0.0002,
+      "tier_counts": {
+        "Tier 4": 4
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-FLANK-08",
+      "lat": 26.048,
+      "lon": 3.604,
+      "bbox": [
+        3.596,
+        26.04,
+        3.612,
+        26.056
+      ],
+      "status": "ok",
+      "bytes": 313136,
+      "dark_frac": 0.0154,
+      "tier_counts": {
+        "Tier 4": 54
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.5.0",
-  "release_version": "v1.5.0",
+  "schema_version": "1.6.0",
+  "release_version": "v1.6.0",
   "status": "completed_live_wac_baseline",
   "detector_version": "classical-shadow-geom-v1.1.0",
   "positive_tiles_tested": 5,

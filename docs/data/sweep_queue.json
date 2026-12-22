@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.5.0",
-  "release_version": "v1.5.0",
+  "schema_version": "1.6.0",
+  "release_version": "v1.6.0",
   "policy": "Priority-ordered non-overlapping bounding-box tile queue: (1) Mare, (2) Highlands, (3) Polar / PSR margins.",
   "regions": [
     {

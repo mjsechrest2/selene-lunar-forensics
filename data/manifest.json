@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.5.0",
-  "release_version": "v1.5.0",
-  "generated_at": "2026-12-21T23:55:48Z",
+  "schema_version": "1.6.0",
+  "release_version": "v1.6.0",
+  "generated_at": "2026-12-22T04:33:48Z",
   "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
   "dedup_policy": {
     "grid_precision_deg": 0.0002,
@@ -11194,6 +11194,137 @@
       "region": "Wood T",
       "citation_url": "https://lroc.im-ldi.com/atlases/pits/278",
       "notes": "Host feature: Wood T. Axis azimuth 30\u00b0. Inner diam 17\u00d714 m."
+    },
+    {
+      "id": "SELENE-HR-001",
+      "name": "Hadley Rille HR-16/CORE-A",
+      "dedup_key": "g+26.0776_3.5930_r0m",
+      "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic",
+      "lat": 26.07764,
+      "lon": 3.59297,
+      "resolution_m_px": 0.474,
+      "sun_incidence_deg": 36.0,
+      "detector_version": "classical-shadow-geom-v1.1.0",
+      "date_observed": "2026-12-22",
+      "tier": "Tier 1",
+      "classification": "confirmed_skylight",
+      "observations": [
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic:HR-16",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.948,
+          "sun_incidence_deg": 56.0,
+          "notes": "Batch 11 detection (26.07750N, 3.59288E): contrast=0.969, overhang=0.756, dark_frac=0.2103 at 0.59m/px."
+        },
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_sun_nac_mosaic:HR-CORE-A",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.474,
+          "sun_incidence_deg": 36.0,
+          "notes": "Batch 15 independent detection (26.07764N, 3.59297E): diam=3.25m, depth=5.84m, circ=0.648, contrast=0.840, overhang=0.688, rille_align=1.0, sunlit_rim=0.348."
+        },
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_low_sun_nac_mosaic:HR-16",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.29,
+          "sun_incidence_deg": 74.0,
+          "notes": "Batch 15 ultra-tight check: min=0.0, dark_frac=0.6135; 238 overlapping pure-black px between 56deg and 36deg (centroid shift 4.75m)."
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": 3.25,
+        "estimated_depth_m": 5.84,
+        "circularity": 0.648,
+        "rim_to_floor_contrast": 0.84,
+        "overhang_evidence": 0.688,
+        "rille_alignment_score": 1.0,
+        "slope_mean_norm": 0.602
+      },
+      "red_team_status": "multi_illumination_confirmed",
+      "kill_reason": null,
+      "notes": "3-angle WMS NAC mosaic confirmation (36, 56, 74 deg) with 238 overlapping dark-core px at 0.29 m/px. Scientific caveat: raw LROC NAC .IMG stereo/DTM and radar check required to confirm subsurface void vs. steep rille-wall pit/boulder recess."
+    },
+    {
+      "id": "SELENE-HR-002",
+      "name": "Hadley Rille HR-05",
+      "dedup_key": "g+26.0738_3.5870_r0m",
+      "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic",
+      "lat": 26.07378,
+      "lon": 3.58697,
+      "resolution_m_px": 0.59,
+      "sun_incidence_deg": 56.0,
+      "detector_version": "classical-shadow-geom-v1.1.0",
+      "date_observed": "2026-12-22",
+      "tier": "Tier 3",
+      "classification": "unexplained feature pending review",
+      "observations": [
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic:HR-05",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.948,
+          "sun_incidence_deg": 56.0,
+          "notes": "diam=7.56m, depth=17.94m, contrast=0.968, overhang=0.765."
+        },
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_sun_nac_mosaic:HR-05",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.59,
+          "sun_incidence_deg": 36.0,
+          "notes": "min=0.0, dark_frac=0.0073; 231 overlapping dark px (shift 6.96m), slope mean=0.729."
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": 7.56,
+        "estimated_depth_m": 17.94,
+        "circularity": 0.337,
+        "rim_to_floor_contrast": 0.968,
+        "overhang_evidence": 0.765,
+        "slope_mean_norm": 0.729
+      },
+      "red_team_status": "quarantined_review",
+      "kill_reason": null,
+      "notes": "Multi-sun persistent shadow on steep Hadley Rille wall (slope mean=0.729). Held pending raw NAC .IMG stereo/DTM."
+    },
+    {
+      "id": "SELENE-HR-003",
+      "name": "Hadley Rille HR-17",
+      "dedup_key": "g+26.0596_3.5910_r0m",
+      "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic",
+      "lat": 26.05959,
+      "lon": 3.59091,
+      "resolution_m_px": 0.59,
+      "sun_incidence_deg": 56.0,
+      "detector_version": "classical-shadow-geom-v1.1.0",
+      "date_observed": "2026-12-22",
+      "tier": "Tier 3",
+      "classification": "unexplained feature pending review",
+      "observations": [
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_resolution_nac_mosaic:HR-17",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.948,
+          "sun_incidence_deg": 56.0,
+          "notes": "diam=6.24m, depth=17.40m, contrast=0.832, overhang=0.634."
+        },
+        {
+          "lroc_product_id": "WMS:luna_apollo_15_high_sun_nac_mosaic:HR-17",
+          "date_observed": "2026-12-22",
+          "resolution_m_px": 0.59,
+          "sun_incidence_deg": 36.0,
+          "notes": "min=0.0, dark_frac=0.0052; 228 overlapping dark px (shift 11.06m), slope mean=0.800."
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": 6.24,
+        "estimated_depth_m": 17.4,
+        "circularity": 0.294,
+        "rim_to_floor_contrast": 0.832,
+        "overhang_evidence": 0.634,
+        "slope_mean_norm": 0.8
+      },
+      "red_team_status": "quarantined_review",
+      "kill_reason": null,
+      "notes": "Multi-sun persistent shadow on very steep Hadley Rille wall (slope mean=0.800). Held pending raw NAC .IMG stereo/DTM."
     }
   ]
 }

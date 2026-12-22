@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T04:33:13Z",
+  "batch": "WMS-NAC-BATCH-15-TIER1-CAMPAIGN",
+  "prong_a_ultra_tight": [
+    {
+      "id": "HR-16",
+      "lat": 26.0775,
+      "lon": 3.59288,
+      "bbox": "3.591680,26.076300,3.594080,26.078700",
+      "res_m_px": 0.29,
+      "high_res": {
+        "status": "ok",
+        "bytes": 85354,
+        "mean": 0.317,
+        "min": 0.004,
+        "dark_frac": 0.306
+      },
+      "high_sun": {
+        "status": "ok",
+        "bytes": 51131,
+        "mean": 0.657,
+        "min": 0.0,
+        "dark_frac": 0.0113
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 43911,
+        "mean": 0.132,
+        "min": 0.0,
+        "dark_frac": 0.6214
+      },
+      "dtm": {
+        "status": "blank",
+        "bytes": 1352
+      },
+      "slope": {
+        "status": "blank",
+        "bytes": 2180
+      },
+      "core_persistence": {
+        "hr_dark_px": 20054,
+        "hs_dark_px": 743,
+        "overlap_px": 238,
+        "iou": 0.0116,
+        "centroid_shift_m": 4.75,
+        "pearson_r_hr_hs": 0.1027
+      }
+    },
+    {
+      "id": "HR-05",
+      "lat": 26.07378,
+      "lon": 3.58697,
+      "bbox": "3.585770,26.072580,3.588170,26.074980",
+      "res_m_px": 0.29,
+      "high_res": {
+        "status": "ok",
+        "bytes": 37511,
+        "mean": 0.2,
+        "min": 0.004,
+        "dark_frac": 0.212
+      },
+      "high_sun": {
+        "status": "ok",
+        "bytes": 41627,
+        "mean": 0.495,
+        "min": 0.0,
+        "dark_frac": 0.0085
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 40940,
+        "mean": 0.185,
+        "min": 0.0,
+        "dark_frac": 0.1882
+      },
+      "dtm": {
+        "status": "blank",
+        "bytes": 1305
+      },
+      "slope": {
+        "status": "blank",
+        "bytes": 2283
+      },
+      "core_persistence": {
+        "hr_dark_px": 13895,
+        "hs_dark_px": 556,
+        "overlap_px": 231,
+        "iou": 0.0162,
+        "centroid_shift_m": 6.96,
+        "pearson_r_hr_hs": 0.1715
+      }
+    },
+    {
+      "id": "HR-17",
+      "lat": 26.05959,
+      "lon": 3.59091,
+      "bbox": "3.589710,26.058390,3.592110,26.060790",
+      "res_m_px": 0.29,
+      "high_res": {
+        "status": "ok",
+        "bytes": 68656,
+        "mean": 0.255,
+        "min": 0.004,
+        "dark_frac": 0.1891
+      },
+      "high_sun": {
+        "status": "ok",
+        "bytes": 42251,
+        "mean": 0.451,
+        "min": 0.0,
+        "dark_frac": 0.0152
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 37726,
+        "mean": 0.107,
+        "min": 0.0,
+        "dark_frac": 0.5591
+      },
+      "dtm": {
+        "status": "blank",
+        "bytes": 1225
+      },
+      "slope": {
+        "status": "blank",
+        "bytes": 2088
+      },
+      "core_persistence": {
+        "hr_dark_px": 12391,
+        "hs_dark_px": 996,
+        "overlap_px": 228,
+        "iou": 0.0173,
+        "centroid_shift_m": 11.06,
+        "pearson_r_hr_hs": 0.2336
+      }
+    }
+  ],
+  "prong_b_core_bend": [
+    {
+      "id": "HR-FLANK-05-retry",
+      "lat": 26.058,
+      "lon": 3.57,
+      "res_m_px": 0.948,
+      "bytes": 306306,
+      "dark_frac": 0.0002,
+      "tier_counts": {},
+      "high_circ_alerts": 0,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-CORE-A",
+      "lat": 26.076,
+      "lon": 3.591,
+      "res_m_px": 0.474,
+      "bytes": 428277,
+      "dark_frac": 0.2086,
+      "tier_counts": {
+        "Tier 4": 308,
+        "Tier 3": 16,
+        "Tier 2": 1
+      },
+      "high_circ_alerts": 1,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-CORE-B",
+      "lat": 26.072,
+      "lon": 3.589,
+      "res_m_px": 0.474,
+      "bytes": 371519,
+      "dark_frac": 0.1579,
+      "tier_counts": {
+        "Tier 4": 278,
+        "Tier 3": 5
+      },
+      "high_circ_alerts": 0,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-CORE-C",
+      "lat": 26.066,
+      "lon": 3.588,
+      "res_m_px": 0.474,
+      "bytes": 326575,
+      "dark_frac": 0.1085,
+      "tier_counts": {
+        "Tier 4": 264,
+        "Tier 3": 1
+      },
+      "high_circ_alerts": 0,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-CORE-D",
+      "lat": 26.062,
+      "lon": 3.59,
+      "res_m_px": 0.474,
+      "bytes": 324509,
+      "dark_frac": 0.121,
+      "tier_counts": {
+        "Tier 4": 245,
+        "Tier 2": 1
+      },
+      "high_circ_alerts": 1,
+      "temp_deleted": true
+    }
+  ],
+  "tier1_high_circ_multi_sun_candidates": [
+    {
+      "id": "HR-CORE-A",
+      "lat": 26.07764,
+      "lon": 3.59297,
+      "row": 151,
+      "col": 382,
+      "diameter_px": 6.86,
+      "diameter_m": 3.25,
+      "shadow_length_m": 2.86,
+      "estimated_depth_m": 5.84,
+      "circularity": 0.648,
+      "shadow_fraction": 0.514,
+      "rim_to_floor_contrast": 0.84,
+      "sunlit_rim_ratio": 0.348,
+      "rille_alignment_score": 1.0,
+      "overhang_evidence": 0.688,
+      "nearest_known_pit_km": null,
+      "tier": "Tier 2",
+      "classification": "candidate_pit",
+      "red_team_status": "pending_multi_illumination",
+      "kill_reason": null
+    }
+  ]
+}
