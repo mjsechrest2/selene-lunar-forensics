@@ -7,10 +7,10 @@
   <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 216 live tiles screened, 14,238 red-team kills, 1 Tier 1, 2 Tier 3 &amp; Batch 21-26 multi-sun candidates.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/hadley_context.jpg">
-  <meta property="og:image:width" content="960">
-  <meta property="og:image:height" content="540">
-  <meta name="twitter:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/hadley_context.jpg">
+  <meta property="og:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/plate_apollo12_intrepid_control.jpg">
+  <meta property="og:image:width" content="1064">
+  <meta property="og:image:height" content="472">
+  <meta name="twitter:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/plate_apollo12_intrepid_control.jpg">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23cbd5e1'/%3E%3Ccircle cx='40' cy='28' r='17' fill='%230b1120'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,6 +246,19 @@
   .ev-badge-t1 { border-color: rgba(126,196,154,0.75); color: #7ec49a; }
   .ev-badge-t3 { border-color: rgba(212,138,106,0.75); color: #d48a6a; }
   .ev-badge-ctx { border-color: rgba(201,184,150,0.65); color: #c9b896; }
+  .tri-stack { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+  .tri-card { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,0.28); background: #080a0e; }
+  .tri-card img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  .tri-card figcaption { padding: 10px 14px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; border-top: 1px solid rgba(148,163,184,0.16); }
+  .tri-card figcaption strong { color: #f8fafc; }
+  .tri-card figcaption span { display: block; color: #94a3b8; font-size: 11.5px; margin-top: 3px; }
+  details.plate-drawer { margin-top: 14px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; background: rgba(10,12,18,0.65); }
+  details.plate-drawer summary { cursor: pointer; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--accent); letter-spacing: 0.04em; list-style: none; padding: 4px 0; }
+  details.plate-drawer summary::-webkit-details-marker { display: none; }
+  details.plate-drawer[open] summary { margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  @media (max-width: 640px) {
+    .tri-card figcaption { padding: 10px 12px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -263,7 +276,22 @@
     </header>
 
     <section class="panel" id="hadley-rille-gallery" style="margin-bottom:18px;">
-      <h2>Hadley Rille Sub-Meter Orbital Imagery (LROC NAC) <span style="float:right;color:var(--accent);font-size:10px;font-weight:400;letter-spacing:0.04em;">TAP IMAGE TO ZOOM</span></h2>
+      <h2>Side-by-Side Multi-Sun Evidence Showcase <span style="float:right;color:var(--accent);font-size:10px;font-weight:400;letter-spacing:0.04em;">TAP ANY PLATE TO ZOOM</span></h2>
+      <div class="tri-stack">
+        <figure class="tri-card">
+          <img src="./assets/plate_apollo12_intrepid_control.jpg" alt="Side-by-side 3-sun LROC NAC zoom of Apollo 12 LM Intrepid descent stage" loading="eager">
+          <figcaption><strong>Blind Positive Control · Apollo 12 LM <em>Intrepid</em> Descent Stage</strong><span class="mono">-3.01280°S, -23.42184°W · 7.12 m detected (~1.8 m offset) · 35° / 58° / 75° sun</span><span>Independent Batch 26 blind sweep locked directly onto real human hardware on the Moon from 380,000 km away — you can watch the lander shadow sweep across the surface as the sun moves.</span></figcaption>
+        </figure>
+        <figure class="tri-card">
+          <img src="./assets/plate_hr001_tripanel.jpg" alt="Side-by-side 3-sun LROC NAC zoom of SELENE-HR-001 at Hadley Rille bend" loading="eager">
+          <figcaption><strong>Tier 1 · SELENE-HR-001 — Hadley Rille Bend</strong><span class="mono">26.07764°N, 3.59297°E · 3.25 m wide · 5.84 m shadow depth · 36° / 56° / 74° sun</span><span>Fractured basalt canyon bend depression with dark-core persistence across all three sun angles (238 px overlap at 0.29 m/px). Pending raw .IMG stereo/DTM &amp; radar check to confirm subsurface void vs. wall recess.</span></figcaption>
+        </figure>
+        <figure class="tri-card">
+          <img src="./assets/plate_b22_w22_06_tripanel.jpg" alt="Side-by-side 3-sun LROC NAC zoom of B22-HR-W22-06 on Hadley West Flank" loading="eager">
+          <figcaption><strong>3-Sun Candidate · B22-HR-W22-06 — Hadley West Flank</strong><span class="mono">26.09218°N, 3.55776°E · 7.08 m wide · 4.80 m depth · circ 0.731 · 234.8 km from nearest Atlas pit</span><span>Visual audit note: shows a crisp ~7–8 m impact crater whose bright sunlit rim shifts across the three passes (~8–10 m WMS co-registration offset). Held transparently pending raw .IMG inspection rather than promoted as a cave.</span></figcaption>
+        </figure>
+      </div>
+
       <figure class="ev-hero">
         <div class="ev-img-wrap">
           <span class="ev-badge ev-badge-ctx">CONTEXT · APOLLO 15 NAC</span>
@@ -271,85 +299,89 @@
         </div>
         <figcaption><strong>Hadley Rille Sinuous Canyon Bend · Overview</strong><span class="mono">26.06°–26.08°N, 3.59°E · 0 Tier 0 Atlas pits within ±1°</span><span>LROC Apollo 15 High-Resolution NAC Mosaic · Screened through Batch 26 (216 sub-meter tiles OK, 14,238 Tier 4 kills).</span></figcaption>
       </figure>
-      <div class="ev-grid">
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
-            <img src="./assets/hr16_high_res.jpg" alt="SELENE-HR-001 high-resolution NAC 56 degree view" loading="eager">
-          </div>
-          <figcaption><strong>SELENE-HR-001 · High-Res (56° sun)</strong><span class="mono">26.07764°N, 3.59297°E · 0.948 m/px</span><span>Contrast 0.969 · overhang 0.756 · cyan reticle marks target. Needs raw .IMG stereo/radar to confirm void.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
-            <img src="./assets/hr16_high_sun.jpg" alt="SELENE-HR-001 high-sun NAC 36 degree view" loading="eager">
-          </div>
-          <figcaption><strong>SELENE-HR-001 · High-Sun (36° sun)</strong><span class="mono">3.25 m wide · 5.84 m shadow depth · 0.474 m/px</span><span>Circularity 0.648 · dark core persists (min 0.0) under higher illumination.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
-            <img src="./assets/hr16_low_sun.jpg" alt="SELENE-HR-001 low-sun NAC 74 degree view" loading="eager">
-          </div>
-          <figcaption><strong>SELENE-HR-001 · Low-Sun (74° sun)</strong><span class="mono">238 px dark-core overlap · 0.29 m/px</span><span>Slope mean 0.602 · centroid shift 4.75 m across sun angles.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t3">TIER 3 · SELENE-HR-002</span>
-            <img src="./assets/hr05_high_res.jpg" alt="SELENE-HR-002 Hadley Rille HR-05 NAC view" loading="eager">
-          </div>
-          <figcaption><strong>SELENE-HR-002 · HR-05 (56° sun)</strong><span class="mono">26.07378°N, 3.58697°E · unexplained feature</span><span>7.56 m wide · 17.94 m shadow · slope 0.729 · pending review / raw .IMG.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t3">TIER 3 · SELENE-HR-003</span>
-            <img src="./assets/hr17_high_res.jpg" alt="SELENE-HR-003 Hadley Rille HR-17 NAC view" loading="eager">
-          </div>
-          <figcaption><strong>SELENE-HR-003 · HR-17 (56° sun)</strong><span class="mono">26.05959°N, 3.59091°E · unexplained feature</span><span>6.24 m wide · 17.40 m shadow · slope 0.800 · pending review / raw .IMG.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-02</span>
-            <img src="./assets/b21_w21_02_hr.jpg" alt="Batch 21 west-flank candidate at 26.07506N 3.55360E high-res NAC" loading="eager">
-          </div>
-          <figcaption><strong>B21-HR-W21-02 · High-Res (56° sun)</strong><span class="mono">26.07506°N, 3.55360°E · 4.18 m wide</span><span>Circ 0.660 · contrast 0.910 · HS dark 14.9% · pending .IMG/DTM check.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-03</span>
-            <img src="./assets/b21_w21_03_hr.jpg" alt="Batch 21 west-flank candidate at 26.08896N 3.56101E high-res NAC" loading="eager">
-          </div>
-          <figcaption><strong>B21-HR-W21-03 · High-Res (56° sun)</strong><span class="mono">26.08896°N, 3.56101°E · 3.55 m wide</span><span>Depth 3.20 m · contrast 0.907 · 3-angle dark core persists.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-03</span>
-            <img src="./assets/b21_w21_03_hs.jpg" alt="Batch 21 west-flank candidate at 26.08896N 3.56101E high-sun NAC" loading="eager">
-          </div>
-          <figcaption><strong>B21-HR-W21-03 · High-Sun (36° sun)</strong><span class="mono">HS min 0.0 (6.8%) · LS min 0.016 (8.5%)</span><span>Held pending raw .IMG stereo/radar to distinguish void vs. rim recess.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
-            <img src="./assets/b22_w22_06_hr.jpg" alt="B22-HR-W22-06 high-res 56 degree NAC view" loading="eager">
-          </div>
-          <figcaption><strong>B22-HR-W22-06 · High-Res (56° sun)</strong><span class="mono">26.09218°N, 3.55776°E · 7.08 m wide</span><span>Depth 4.80 m · circ 0.731 · contrast 0.928 · sunlit rim 0.617.</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
-            <img src="./assets/b22_w22_06_hs.jpg" alt="B22-HR-W22-06 high-sun 36 degree NAC view" loading="eager">
-          </div>
-          <figcaption><strong>B22-HR-W22-06 · High-Sun (36° sun)</strong><span class="mono">HS min 0.0 · 3.32% dark core</span><span>Passed strict 3-angle gate (234.8 km from nearest Tier 0 pit).</span></figcaption>
-        </figure>
-        <figure class="ev-card">
-          <div class="ev-img-wrap">
-            <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
-            <img src="./assets/b22_w22_06_ls.jpg" alt="B22-HR-W22-06 low-sun 74 degree NAC view" loading="eager">
-          </div>
-          <figcaption><strong>B22-HR-W22-06 · Low-Sun (74° sun)</strong><span class="mono">LS min 0.0157 · 7.47% dark core</span><span>Pending raw .IMG stereo/DTM &amp; radar check before promotion.</span></figcaption>
-        </figure>
-      </div>
+
+      <details class="plate-drawer">
+        <summary>▸ View All 11 Individual Single-Angle Evidence Plates (HR-001, HR-002, HR-003, B21, B22)</summary>
+        <div class="ev-grid">
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
+              <img src="./assets/hr16_high_res.jpg" alt="SELENE-HR-001 high-resolution NAC 56 degree view" loading="lazy">
+            </div>
+            <figcaption><strong>SELENE-HR-001 · High-Res (56° sun)</strong><span class="mono">26.07764°N, 3.59297°E · 0.948 m/px</span><span>Contrast 0.969 · overhang 0.756</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
+              <img src="./assets/hr16_high_sun.jpg" alt="SELENE-HR-001 high-sun NAC 36 degree view" loading="lazy">
+            </div>
+            <figcaption><strong>SELENE-HR-001 · High-Sun (36° sun)</strong><span class="mono">3.25 m wide · 5.84 m shadow depth</span><span>Circularity 0.648 · min 0.0</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">TIER 1 · SELENE-HR-001</span>
+              <img src="./assets/hr16_low_sun.jpg" alt="SELENE-HR-001 low-sun NAC 74 degree view" loading="lazy">
+            </div>
+            <figcaption><strong>SELENE-HR-001 · Low-Sun (74° sun)</strong><span class="mono">238 px dark-core overlap · 0.29 m/px</span><span>Slope mean 0.602 · shift 4.75 m</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t3">TIER 3 · SELENE-HR-002</span>
+              <img src="./assets/hr05_high_res.jpg" alt="SELENE-HR-002 Hadley Rille HR-05 NAC view" loading="lazy">
+            </div>
+            <figcaption><strong>SELENE-HR-002 · HR-05 (56° sun)</strong><span class="mono">26.07378°N, 3.58697°E · unexplained</span><span>7.56 m wide · 17.94 m shadow · slope 0.729</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t3">TIER 3 · SELENE-HR-003</span>
+              <img src="./assets/hr17_high_res.jpg" alt="SELENE-HR-003 Hadley Rille HR-17 NAC view" loading="lazy">
+            </div>
+            <figcaption><strong>SELENE-HR-003 · HR-17 (56° sun)</strong><span class="mono">26.05959°N, 3.59091°E · unexplained</span><span>6.24 m wide · 17.40 m shadow · slope 0.800</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-02</span>
+              <img src="./assets/b21_w21_02_hr.jpg" alt="Batch 21 west-flank candidate at 26.07506N 3.55360E high-res NAC" loading="lazy">
+            </div>
+            <figcaption><strong>B21-HR-W21-02 · High-Res (56° sun)</strong><span class="mono">26.07506°N, 3.55360°E · 4.18 m wide</span><span>Circ 0.660 · contrast 0.910 · HS 14.9%</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-03</span>
+              <img src="./assets/b21_w21_03_hr.jpg" alt="Batch 21 west-flank candidate at 26.08896N 3.56101E high-res NAC" loading="lazy">
+            </div>
+            <figcaption><strong>B21-HR-W21-03 · High-Res (56° sun)</strong><span class="mono">26.08896°N, 3.56101°E · 3.55 m wide</span><span>Depth 3.20 m · contrast 0.907</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t3">CANDIDATE · B21-HR-W21-03</span>
+              <img src="./assets/b21_w21_03_hs.jpg" alt="Batch 21 west-flank candidate at 26.08896N 3.56101E high-sun NAC" loading="lazy">
+            </div>
+            <figcaption><strong>B21-HR-W21-03 · High-Sun (36° sun)</strong><span class="mono">HS min 0.0 (6.8%) · LS 0.016 (8.5%)</span><span>Pending raw .IMG stereo/radar check</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
+              <img src="./assets/b22_w22_06_hr.jpg" alt="B22-HR-W22-06 high-res 56 degree NAC view" loading="lazy">
+            </div>
+            <figcaption><strong>B22-HR-W22-06 · High-Res (56° sun)</strong><span class="mono">26.09218°N, 3.55776°E · 7.08 m wide</span><span>Depth 4.80 m · circ 0.731 · contrast 0.928</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
+              <img src="./assets/b22_w22_06_hs.jpg" alt="B22-HR-W22-06 high-sun 36 degree NAC view" loading="lazy">
+            </div>
+            <figcaption><strong>B22-HR-W22-06 · High-Sun (36° sun)</strong><span class="mono">HS min 0.0 · 3.32% dark core</span><span>Note: ~8–10 m WMS registration offset</span></figcaption>
+          </figure>
+          <figure class="ev-card">
+            <div class="ev-img-wrap">
+              <span class="ev-badge ev-badge-t1">3-SUN CANDIDATE · B22-HR-W22-06</span>
+              <img src="./assets/b22_w22_06_ls.jpg" alt="B22-HR-W22-06 low-sun 74 degree NAC view" loading="lazy">
+            </div>
+            <figcaption><strong>B22-HR-W22-06 · Low-Sun (74° sun)</strong><span class="mono">LS min 0.0157 · 7.47% dark core</span><span>Pending raw .IMG stereo/DTM check</span></figcaption>
+          </figure>
+        </div>
+      </details>
     </section>
 
 
