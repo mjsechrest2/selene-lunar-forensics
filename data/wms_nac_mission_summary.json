@@ -1,12 +1,12 @@
 {
   "schema_version": "1.6.0",
   "release_version": "v1.6.0",
-  "generated_at": "2026-12-22T16:46:30Z",
-  "submeter_tiles_ok": 200,
-  "bytes_streamed_total": 56432750,
-  "mb_streamed_total": 56.43,
+  "generated_at": "2026-12-22T17:57:52Z",
+  "submeter_tiles_ok": 208,
+  "bytes_streamed_total": 58393413,
+  "mb_streamed_total": 58.39,
   "all_temp_tiles_deleted": true,
-  "tier4_kills_total": 13867,
+  "tier4_kills_total": 13938,
   "raw_alerts_cleared_multi_sun": 191,
   "raw_alerts_pending_multi_sun": 1,
   "promoted_tier1_or_tier2": 0,
@@ -34,7 +34,8 @@
     "WMS-NAC-BATCH-21-HADLEY-FLANKS-ULTRATIGHT",
     "WMS-NAC-BATCH-22-HADLEY-WEST-BRACKET",
     "WMS-NAC-BATCH-23-HADLEY-CORRIDOR-BRIDGE",
-    "WMS-NAC-BATCH-24-HADLEY-SOUTH-CENTRAL"
+    "WMS-NAC-BATCH-24-HADLEY-SOUTH-CENTRAL",
+    "WMS-NAC-BATCH-25-MONS-HADLEY-DELTA"
   ],
   "multi_sun_persistent_tier3": 3
 }
