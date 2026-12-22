@@ -6,7 +6,12 @@
   <meta property="og:title" content="SELENE — Lunar Cave &amp; Anomaly Forensics v1.6.0">
   <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 118 live tiles screened, 3,484 red-team kills, 3 Hadley Rille Tier 3 features.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/hadley_context.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta name="twitter:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/hadley_context.jpg">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23cbd5e1'/%3E%3Ccircle cx='40' cy='28' r='17' fill='%230b1120'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,6 +178,17 @@
     h1 { font-size: 1.45rem !important; }
     .panel { padding: 14px !important; }
   }
+
+  .ev-hero { width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,0.22); margin-bottom: 14px; background: #05070c; }
+  .ev-hero img { width: 100%; height: auto; display: block; object-fit: cover; }
+  .ev-hero figcaption { padding: 8px 12px; font-size: 12px; color: #94a3b8; border-top: 1px solid rgba(148,163,184,0.14); }
+  .ev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ev-card { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,0.22); background: #05070c; }
+  .ev-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .ev-card figcaption { padding: 8px 10px; font-size: 11.5px; color: #cbd5e1; line-height: 1.45; border-top: 1px solid rgba(148,163,184,0.14); }
+  .ev-card figcaption span { display: block; color: #94a3b8; font-size: 11px; margin-top: 2px; }
+  @media (max-width: 780px) { .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .ev-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -251,7 +267,38 @@
       </div>
     </section>
 
-    <section class="panel" style="margin-bottom:18px;">
+    
+    <section class="panel" id="hadley-rille-gallery" style="margin-bottom:18px;">
+      <h2>Hadley Rille Sub-Meter Orbital Imagery (LROC NAC)</h2>
+      <figure class="ev-hero">
+        <img src="./assets/hadley_context.jpg" alt="Hadley Rille LROC NAC mosaic overview centered on SELENE-HR-001 cluster" loading="eager">
+        <figcaption>Context view · LROC Apollo 15 High-Resolution NAC Mosaic · Hadley Rille sinuous canyon bend (26.06°–26.08°N, 3.59°E). Zero Tier 0 Lunar Pit Atlas entries within ±1°.</figcaption>
+      </figure>
+      <div class="ev-grid">
+        <figure class="ev-card">
+          <img src="./assets/hr16_high_res.jpg" alt="SELENE-HR-001 high-resolution NAC 56 degree view" loading="lazy">
+          <figcaption><strong>SELENE-HR-001 · High-Res (56°)</strong><span class="mono">26.07764°N, 3.59297°E · Tier 1</span><span>contrast 0.969 · overhang 0.756</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr16_high_sun.jpg" alt="SELENE-HR-001 high-sun NAC 36 degree view" loading="lazy">
+          <figcaption><strong>SELENE-HR-001 · High-Sun (36°)</strong><span class="mono">3.25 m wide · 5.84 m shadow depth</span><span>circ 0.648 · dark core persists (min 0.0)</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr16_low_sun.jpg" alt="SELENE-HR-001 low-sun NAC 74 degree view" loading="lazy">
+          <figcaption><strong>SELENE-HR-001 · Low-Sun (74°)</strong><span class="mono">238 px dark-core overlap (0.29 m/px)</span><span>slope mean 0.602 · shift 4.75 m</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr05_high_res.jpg" alt="SELENE-HR-002 Hadley Rille HR-05 NAC view" loading="lazy">
+          <figcaption><strong>SELENE-HR-002 · HR-05 (56°)</strong><span class="mono">26.07378°N, 3.58697°E · Tier 3</span><span>7.56 m wide · slope 0.729 · pending .IMG</span></figcaption>
+        </figure>
+        <figure class="ev-card">
+          <img src="./assets/hr17_high_res.jpg" alt="SELENE-HR-003 Hadley Rille HR-17 NAC view" loading="lazy">
+          <figcaption><strong>SELENE-HR-003 · HR-17 (56°)</strong><span class="mono">26.05959°N, 3.59091°E · Tier 3</span><span>6.24 m wide · slope 0.800 · pending .IMG</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+<section class="panel" style="margin-bottom:18px;">
       <h2>CDRNAC4 Metadata &amp; Multi-Illumination Readiness</h2>
       <p class="dim" id="nac-summary" style="margin-bottom:10px;"></p>
       <div class="table-wrap" style="margin-bottom:0;">
