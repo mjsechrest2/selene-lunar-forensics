@@ -1,0 +1,30 @@
+name: SELENE Endpoint Health & Shard Dry-Run
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+jobs:
+  health-and-shards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal dependencies
+        run: python -m pip install --upgrade pip && pip install numpy pillow
+      - name: Probe LROC WMS, PDS ODE, and PDS Raw IMG endpoints
+        run: |
+          python3 - << 'EOF'
+          import sys, json
+          sys.path.insert(0, "scripts")
+          from lroc_stream import probe_all_endpoints
+          health = probe_all_endpoints(timeout_s=15)
+          print(json.dumps(health, indent=2))
+          if health.get("wms_nac_mosaic") != 200 or health.get("ode_rest_api") != 200:
+              raise SystemExit("Core WMS/ODE endpoint check failed")
+          EOF
+      - name: Dry-run shard merge validation
+        run: python3 scripts/swarm_merge.py --dry-run

@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-21T23:48:54Z",
+  "source": "wms.im-ldi.com/lroc (sub-meter Apollo NAC mosaics; bypasses CloudFront HTTP 403)",
+  "detector_version": "classical-shadow-geom-v1.1.0",
+  "endpoint_health": {
+    "wms_nac_mosaic": 200,
+    "ode_rest_api": 200,
+    "pds_raw_img": 403
+  },
+  "tiles_attempted": 14,
+  "tiles_processed_ok": 12,
+  "total_bytes_streamed": 3104191,
+  "all_temp_tiles_deleted": true,
+  "resolution_range_m_px": [
+    0.948,
+    0.948
+  ],
+  "tier_counts": {
+    "Tier 1": 0,
+    "Tier 2": 4,
+    "Tier 3": 12,
+    "Tier 4": 173
+  },
+  "kill_reason_counts": {
+    "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 60,
+    "Missing sunlit opposite rim (ratio=0.10 < 0.25)": 1,
+    "Secondary crater chain (collinear cluster of small shadows)": 89,
+    "Boulder shadow artifact (small elongated patch, area=26 px)": 1,
+    "Boulder shadow artifact (small elongated patch, area=27 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.14 < 0.25)": 3,
+    "Missing sunlit opposite rim (ratio=0.05 < 0.25)": 2,
+    "Missing sunlit opposite rim (ratio=0.06 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.24 < 0.25)": 2,
+    "Missing sunlit opposite rim (ratio=0.02 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.03 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.09 < 0.25)": 1,
+    "Boulder shadow artifact (small elongated patch, area=39 px)": 1,
+    "Impact crater morphology (symmetric raised bright rim)": 1,
+    "Missing sunlit opposite rim (ratio=0.08 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.12 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.16 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.23 < 0.25)": 1,
+    "Boulder shadow artifact (small elongated patch, area=29 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.20 < 0.25)": 1,
+    "Boulder shadow artifact (small elongated patch, area=25 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.13 < 0.25)": 1
+  },
+  "apollo_11_multi_sun_check": null,
+  "tiles": [
+    {
+      "site_id": "APOLLO-11",
+      "site_name": "Apollo 11 (Mare Tranquillitatis)",
+      "mode": "high_res",
+      "layer": "luna_apollo_11_high_resolution_nac_mosaic",
+      "bbox": [
+        23.4651,
+        0.6661,
+        23.4811,
+        0.6821
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 60.0,
+      "fetched_bytes": 275410,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.3916,
+        "std_dn": 0.0795,
+        "p05_dn": 0.2745,
+        "p95_dn": 0.5255,
+        "dark_shadow_frac": 0.0021
+      },
+      "total_detections": 22,
+      "tier_counts": {
+        "Tier 4": 19,
+        "Tier 3": 2,
+        "Tier 2": 1
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 12,
+        "Missing sunlit opposite rim (ratio=0.10 < 0.25)": 1,
+        "Secondary crater chain (collinear cluster of small shadows)": 2,
+        "Boulder shadow artifact (small elongated patch, area=26 px)": 1,
+        "Boulder shadow artifact (small elongated patch, area=27 px)": 1,
+        "Missing sunlit opposite rim (ratio=0.14 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.05 < 0.25)": 1
+      },
+      "survivor_count": 3,
+      "survivors": [
+        {
+          "row": 174,
+          "col": 368,
+          "diameter_px": 9.77,
+          "diameter_m": 9.26,
+          "shadow_length_m": 6.64,
+          "estimated_depth_m": 3.83,
+          "circularity": 0.448,
+          "shadow_fraction": 0.625,
+          "rim_to_floor_contrast": 0.452,
+          "sunlit_rim_ratio": 0.538,
+          "rille_alignment_score": 0.289,
+          "overhang_evidence": 0.352,
+          "nearest_known_pit_km": 111.451,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 247,
+          "col": 322,
+          "diameter_px": 11.4,
+          "diameter_m": 10.8,
+          "shadow_length_m": 9.48,
+          "estimated_depth_m": 5.47,
+          "circularity": 0.492,
+          "shadow_fraction": 0.545,
+          "rim_to_floor_contrast": 0.557,
+          "sunlit_rim_ratio": 0.63,
+          "rille_alignment_score": 0.447,
+          "overhang_evidence": 0.439,
+          "nearest_known_pit_km": 111.451,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 254,
+          "col": 264,
+          "diameter_px": 7.82,
+          "diameter_m": 7.41,
+          "shadow_length_m": 7.58,
+          "estimated_depth_m": 4.38,
+          "circularity": 0.76,
+          "shadow_fraction": 0.762,
+          "rim_to_floor_contrast": 0.53,
+          "sunlit_rim_ratio": 0.259,
+          "rille_alignment_score": 0.244,
+          "overhang_evidence": 0.423,
+          "nearest_known_pit_km": 111.451,
+          "tier": "Tier 2",
+          "classification": "candidate_pit",
+          "red_team_status": "pending_multi_illumination",
+          "kill_reason": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-11",
+      "site_name": "Apollo 11 (Mare Tranquillitatis)",
+      "mode": "low_sun",
+      "layer": "luna_apollo_11_low_sun_nac_mosaic",
+      "bbox": [
+        23.4651,
+        0.6661,
+        23.4811,
+        0.6821
+      ],
+      "status": "error",
+      "error": "Failed after 3 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_11_low_sun_nac_mosaic&STYLES=&SRS=EPSG%3A4326&BBOX=23.465100%2C0.666100%2C23.481100%2C0.682100&WIDTH=512&HEIGHT=512&FORMAT=image%2Fpng: The read operation timed out"
+    },
+    {
+      "site_id": "APOLLO-11",
+      "site_name": "Apollo 11 (Mare Tranquillitatis)",
+      "mode": "high_sun",
+      "layer": "luna_apollo_11_high_sun_nac_mosaic",
+      "bbox": [
+        23.4651,
+        0.6661,
+        23.4811,
+        0.6821
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 35.0,
+      "fetched_bytes": 252119,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.3884,
+        "std_dn": 0.0748,
+        "p05_dn": 0.298,
+        "p95_dn": 0.5333,
+        "dark_shadow_frac": 0.0002
+      },
+      "total_detections": 1,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 1
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-12",
+      "site_name": "Apollo 12 (Oceanus Procellarum)",
+      "mode": "high_res",
+      "layer": "luna_apollo_12_high_resolution_nac_mosaic",
+      "bbox": [
+        -23.4299,
+        -3.0208,
+        -23.4139,
+        -3.0048
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 58.0,
+      "fetched_bytes": 270178,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.436,
+        "std_dn": 0.1253,
+        "p05_dn": 0.2784,
+        "p95_dn": 0.6941,
+        "dark_shadow_frac": 0.0019
+      },
+      "total_detections": 9,
+      "tier_counts": {
+        "Tier 4": 9
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 6,
+        "Missing sunlit opposite rim (ratio=0.06 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.24 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.02 < 0.25)": 1
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-12",
+      "site_name": "Apollo 12 (Oceanus Procellarum)",
+      "mode": "low_sun",
+      "layer": "luna_apollo_12_low_sun_nac_mosaic",
+      "bbox": [
+        -23.4299,
+        -3.0208,
+        -23.4139,
+        -3.0048
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 75.0,
+      "fetched_bytes": 314333,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.5054,
+        "std_dn": 0.1138,
+        "p05_dn": 0.3569,
+        "p95_dn": 0.7294,
+        "dark_shadow_frac": 0.0005
+      },
+      "total_detections": 3,
+      "tier_counts": {
+        "Tier 4": 3
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.03 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 2
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-12",
+      "site_name": "Apollo 12 (Oceanus Procellarum)",
+      "mode": "high_sun",
+      "layer": "luna_apollo_12_high_sun_nac_mosaic",
+      "bbox": [
+        -23.4299,
+        -3.0208,
+        -23.4139,
+        -3.0048
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 35.0,
+      "fetched_bytes": 250935,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.5138,
+        "std_dn": 0.0683,
+        "p05_dn": 0.4353,
+        "p95_dn": 0.6353,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 0,
+      "tier_counts": {},
+      "kill_reasons": {},
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-14",
+      "site_name": "Apollo 14 (Fra Mauro)",
+      "mode": "high_res",
+      "layer": "luna_apollo_14_high_resolution_nac_mosaic",
+      "bbox": [
+        -17.4794,
+        -3.6534,
+        -17.4634,
+        -3.6374
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 58.0,
+      "fetched_bytes": 237020,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.4336,
+        "std_dn": 0.0668,
+        "p05_dn": 0.349,
+        "p95_dn": 0.5608,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 1,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 1
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-14",
+      "site_name": "Apollo 14 (Fra Mauro)",
+      "mode": "low_sun",
+      "layer": "luna_apollo_14_low_sun_nac_mosaic",
+      "bbox": [
+        -17.4794,
+        -3.6534,
+        -17.4634,
+        -3.6374
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 75.0,
+      "fetched_bytes": 304083,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.3205,
+        "std_dn": 0.1041,
+        "p05_dn": 0.149,
+        "p95_dn": 0.4863,
+        "dark_shadow_frac": 0.0259
+      },
+      "total_detections": 92,
+      "tier_counts": {
+        "Tier 4": 79,
+        "Tier 3": 10,
+        "Tier 2": 3
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 11,
+        "Secondary crater chain (collinear cluster of small shadows)": 59,
+        "Missing sunlit opposite rim (ratio=0.09 < 0.25)": 1,
+        "Boulder shadow artifact (small elongated patch, area=39 px)": 1,
+        "Impact crater morphology (symmetric raised bright rim)": 1,
+        "Missing sunlit opposite rim (ratio=0.08 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.12 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.16 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.23 < 0.25)": 1,
+        "Boulder shadow artifact (small elongated patch, area=29 px)": 1,
+        "Missing sunlit opposite rim (ratio=0.14 < 0.25)": 1
+      },
+      "survivor_count": 13,
+      "survivors": [
+        {
+          "row": 163,
+          "col": 196,
+          "diameter_px": 9.3,
+          "diameter_m": 8.82,
+          "shadow_length_m": 6.64,
+          "estimated_depth_m": 1.78,
+          "circularity": 0.534,
+          "shadow_fraction": 0.654,
+          "rim_to_floor_contrast": 0.401,
+          "sunlit_rim_ratio": 0.303,
+          "rille_alignment_score": 0.073,
+          "overhang_evidence": 0.324,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 163,
+          "col": 411,
+          "diameter_px": 7.23,
+          "diameter_m": 6.85,
+          "shadow_length_m": 5.69,
+          "estimated_depth_m": 1.52,
+          "circularity": 0.828,
+          "shadow_fraction": 0.732,
+          "rim_to_floor_contrast": 0.423,
+          "sunlit_rim_ratio": 0.269,
+          "rille_alignment_score": 0.269,
+          "overhang_evidence": 0.341,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 2",
+          "classification": "candidate_pit",
+          "red_team_status": "pending_multi_illumination",
+          "kill_reason": null
+        },
+        {
+          "row": 190,
+          "col": 255,
+          "diameter_px": 6.58,
+          "diameter_m": 6.24,
+          "shadow_length_m": 4.74,
+          "estimated_depth_m": 1.27,
+          "circularity": 0.692,
+          "shadow_fraction": 0.708,
+          "rim_to_floor_contrast": 0.495,
+          "sunlit_rim_ratio": 0.435,
+          "rille_alignment_score": 0.245,
+          "overhang_evidence": 0.4,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 2",
+          "classification": "candidate_pit",
+          "red_team_status": "pending_multi_illumination",
+          "kill_reason": null
+        },
+        {
+          "row": 239,
+          "col": 382,
+          "diameter_px": 8.52,
+          "diameter_m": 8.08,
+          "shadow_length_m": 6.64,
+          "estimated_depth_m": 1.78,
+          "circularity": 0.539,
+          "shadow_fraction": 0.594,
+          "rim_to_floor_contrast": 0.436,
+          "sunlit_rim_ratio": 0.367,
+          "rille_alignment_score": 0.195,
+          "overhang_evidence": 0.361,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 262,
+          "col": 97,
+          "diameter_px": 7.65,
+          "diameter_m": 7.26,
+          "shadow_length_m": 5.69,
+          "estimated_depth_m": 1.52,
+          "circularity": 0.735,
+          "shadow_fraction": 0.73,
+          "rim_to_floor_contrast": 0.592,
+          "sunlit_rim_ratio": 0.444,
+          "rille_alignment_score": 0.205,
+          "overhang_evidence": 0.467,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 2",
+          "classification": "candidate_pit",
+          "red_team_status": "pending_multi_illumination",
+          "kill_reason": null
+        },
+        {
+          "row": 265,
+          "col": 282,
+          "diameter_px": 7.9,
+          "diameter_m": 7.49,
+          "shadow_length_m": 5.69,
+          "estimated_depth_m": 1.52,
+          "circularity": 0.405,
+          "shadow_fraction": 0.538,
+          "rim_to_floor_contrast": 0.424,
+          "sunlit_rim_ratio": 0.385,
+          "rille_alignment_score": 0.193,
+          "overhang_evidence": 0.346,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 269,
+          "col": 111,
+          "diameter_px": 6.58,
+          "diameter_m": 6.24,
+          "shadow_length_m": 3.79,
+          "estimated_depth_m": 1.02,
+          "circularity": 0.539,
+          "shadow_fraction": 0.756,
+          "rim_to_floor_contrast": 0.464,
+          "sunlit_rim_ratio": 0.636,
+          "rille_alignment_score": 0.298,
+          "overhang_evidence": 0.377,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 369,
+          "col": 403,
+          "diameter_px": 81.94,
+          "diameter_m": 77.68,
+          "shadow_length_m": 66.36,
+          "estimated_depth_m": 17.78,
+          "circularity": 0.283,
+          "shadow_fraction": 0.447,
+          "rim_to_floor_contrast": 0.567,
+          "sunlit_rim_ratio": 0.494,
+          "rille_alignment_score": 0.42,
+          "overhang_evidence": 0.461,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 442,
+          "col": 498,
+          "diameter_px": 8.21,
+          "diameter_m": 7.79,
+          "shadow_length_m": 5.69,
+          "estimated_depth_m": 1.52,
+          "circularity": 0.575,
+          "shadow_fraction": 0.688,
+          "rim_to_floor_contrast": 0.466,
+          "sunlit_rim_ratio": 0.393,
+          "rille_alignment_score": 0.214,
+          "overhang_evidence": 0.383,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        },
+        {
+          "row": 455,
+          "col": 194,
+          "diameter_px": 6.86,
+          "diameter_m": 6.51,
+          "shadow_length_m": 3.79,
+          "estimated_depth_m": 1.02,
+          "circularity": 0.535,
+          "shadow_fraction": 0.822,
+          "rim_to_floor_contrast": 0.458,
+          "sunlit_rim_ratio": 0.409,
+          "rille_alignment_score": 0.202,
+          "overhang_evidence": 0.371,
+          "nearest_known_pit_km": 266.366,
+          "tier": "Tier 3",
+          "classification": "unexplained feature pending review",
+          "red_team_status": "quarantined_review",
+          "kill_reason": null
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-14",
+      "site_name": "Apollo 14 (Fra Mauro)",
+      "mode": "high_sun",
+      "layer": "luna_apollo_14_high_sun_nac_mosaic",
+      "bbox": [
+        -17.4794,
+        -3.6534,
+        -17.4634,
+        -3.6374
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 35.0,
+      "fetched_bytes": 226853,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.4433,
+        "std_dn": 0.1104,
+        "p05_dn": 0.3294,
+        "p95_dn": 0.6706,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 1,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 1
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-15",
+      "site_name": "Apollo 15 (Hadley-Apennine)",
+      "mode": "high_res",
+      "layer": "luna_apollo_15_high_resolution_nac_mosaic",
+      "bbox": [
+        3.6259,
+        26.1242,
+        3.6419,
+        26.1402
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 56.0,
+      "fetched_bytes": 258321,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.4381,
+        "std_dn": 0.0571,
+        "p05_dn": 0.3647,
+        "p95_dn": 0.5412,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 2,
+      "tier_counts": {
+        "Tier 4": 2
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 2
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-15",
+      "site_name": "Apollo 15 (Hadley-Apennine)",
+      "mode": "low_sun",
+      "layer": "luna_apollo_15_low_sun_nac_mosaic",
+      "bbox": [
+        3.6259,
+        26.1242,
+        3.6419,
+        26.1402
+      ],
+      "status": "error",
+      "error": "Failed after 3 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_15_low_sun_nac_mosaic&STYLES=&SRS=EPSG%3A4326&BBOX=3.625900%2C26.124200%2C3.641900%2C26.140200&WIDTH=512&HEIGHT=512&FORMAT=image%2Fpng: The read operation timed out"
+    },
+    {
+      "site_id": "APOLLO-15",
+      "site_name": "Apollo 15 (Hadley-Apennine)",
+      "mode": "high_sun",
+      "layer": "luna_apollo_15_high_sun_nac_mosaic",
+      "bbox": [
+        3.6259,
+        26.1242,
+        3.6419,
+        26.1402
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 36.0,
+      "fetched_bytes": 216947,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.2541,
+        "std_dn": 0.0486,
+        "p05_dn": 0.1922,
+        "p95_dn": 0.3451,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 36,
+      "tier_counts": {
+        "Tier 4": 36
+      },
+      "kill_reasons": {
+        "Secondary crater chain (collinear cluster of small shadows)": 19,
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 17
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "site_name": "Apollo 16 (Descartes Highlands)",
+      "mode": "high_res",
+      "layer": "luna_apollo_16_high_resolution_nac_mosaic",
+      "bbox": [
+        15.4922,
+        -8.981,
+        15.5082,
+        -8.965
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 55.0,
+      "fetched_bytes": 251115,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.3864,
+        "std_dn": 0.0519,
+        "p05_dn": 0.3176,
+        "p95_dn": 0.4824,
+        "dark_shadow_frac": 0.0001
+      },
+      "total_detections": 2,
+      "tier_counts": {
+        "Tier 4": 2
+      },
+      "kill_reasons": {
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 2
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "site_name": "Apollo 17 (Taurus-Littrow)",
+      "mode": "high_res",
+      "layer": "luna_apollo_17_high_resolution_nac_mosaic",
+      "bbox": [
+        30.7637,
+        20.1828,
+        30.7797,
+        20.1988
+      ],
+      "width_px": 512,
+      "height_px": 512,
+      "resolution_m_px": 0.948,
+      "sun_incidence_deg": 55.0,
+      "fetched_bytes": 246877,
+      "temp_deleted": true,
+      "image_stats": {
+        "mean_dn": 0.3624,
+        "std_dn": 0.0772,
+        "p05_dn": 0.2353,
+        "p95_dn": 0.4902,
+        "dark_shadow_frac": 0.0014
+      },
+      "total_detections": 20,
+      "tier_counts": {
+        "Tier 4": 20
+      },
+      "kill_reasons": {
+        "Secondary crater chain (collinear cluster of small shadows)": 9,
+        "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 5,
+        "Missing sunlit opposite rim (ratio=0.24 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.20 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.14 < 0.25)": 1,
+        "Boulder shadow artifact (small elongated patch, area=25 px)": 1,
+        "Missing sunlit opposite rim (ratio=0.13 < 0.25)": 1,
+        "Missing sunlit opposite rim (ratio=0.05 < 0.25)": 1
+      },
+      "survivor_count": 0,
+      "survivors": [],
+      "status": "ok"
+    }
+  ],
+  "scientific_note": "Pixel-level sub-meter sweep across verified Apollo landing-site NAC mosaics. No Apollo hardware shadows or craters are promoted to Tier 1/2 lunar pit candidates."
+}

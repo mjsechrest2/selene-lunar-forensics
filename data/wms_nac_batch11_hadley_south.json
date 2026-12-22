@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T01:52:48Z",
+  "batch": "WMS-NAC-BATCH-11-HADLEY-SOUTH",
+  "tiles_ok": 8,
+  "tiles_attempted": 10,
+  "bytes_streamed": 2648163,
+  "tier_counts": {
+    "Tier 4": 1249,
+    "Tier 2": 3,
+    "Tier 3": 7
+  },
+  "cleared_by_high_sun": 4,
+  "multi_sun_persistent": [
+    {
+      "id": "HR-16",
+      "lat": 26.0775,
+      "lon": 3.59288,
+      "tier": "Tier 3",
+      "diam_m": 5.35,
+      "depth_m": 6.13,
+      "contrast": 0.969,
+      "overhang": 0.756,
+      "circ": 0.465
+    },
+    {
+      "id": "HR-17",
+      "lat": 26.05959,
+      "lon": 3.59091,
+      "tier": "Tier 3",
+      "diam_m": 6.24,
+      "depth_m": 17.4,
+      "contrast": 0.832,
+      "overhang": 0.634,
+      "circ": 0.294
+    }
+  ],
+  "tiles": [
+    {
+      "id": "HR-11",
+      "lat": 26.065,
+      "lon": 3.582,
+      "bbox": [
+        3.574,
+        26.057,
+        3.59,
+        26.073
+      ],
+      "status": "ok",
+      "bytes": 317583,
+      "dark_frac": 0.0432,
+      "tier_counts": {
+        "Tier 4": 166,
+        "Tier 2": 2,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.001,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 3,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-12",
+      "lat": 26.055,
+      "lon": 3.58,
+      "bbox": [
+        3.572,
+        26.047,
+        3.588,
+        26.063
+      ],
+      "status": "ok",
+      "bytes": 280498,
+      "dark_frac": 0.022,
+      "tier_counts": {
+        "Tier 4": 90
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-13",
+      "lat": 26.045,
+      "lon": 3.578,
+      "bbox": [
+        3.57,
+        26.037,
+        3.586,
+        26.053
+      ],
+      "status": "ok",
+      "bytes": 269232,
+      "dark_frac": 0.0179,
+      "tier_counts": {
+        "Tier 4": 120,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0001,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 0,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-14",
+      "lat": 26.035,
+      "lon": 3.576,
+      "bbox": [
+        3.568,
+        26.027,
+        3.584,
+        26.043
+      ],
+      "status": "ok",
+      "bytes": 275165,
+      "dark_frac": 0.0095,
+      "tier_counts": {
+        "Tier 4": 137
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-15",
+      "lat": 26.025,
+      "lon": 3.574,
+      "bbox": [
+        3.566,
+        26.017,
+        3.582,
+        26.033
+      ],
+      "status": "ok",
+      "bytes": 290375,
+      "dark_frac": 0.0024,
+      "tier_counts": {
+        "Tier 4": 52
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-16",
+      "lat": 26.07,
+      "lon": 3.595,
+      "bbox": [
+        3.587,
+        26.062,
+        3.603,
+        26.078
+      ],
+      "status": "ok",
+      "bytes": 470597,
+      "dark_frac": 0.1409,
+      "tier_counts": {
+        "Tier 4": 264,
+        "Tier 3": 4
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0017,
+        "high_sun_alerts": 1,
+        "high_sun_t4_kills": 3,
+        "cleared": false
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-17",
+      "lat": 26.06,
+      "lon": 3.592,
+      "bbox": [
+        3.584,
+        26.052,
+        3.6,
+        26.068
+      ],
+      "status": "ok",
+      "bytes": 388230,
+      "dark_frac": 0.0938,
+      "tier_counts": {
+        "Tier 4": 253,
+        "Tier 2": 1,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0009,
+        "high_sun_alerts": 1,
+        "high_sun_t4_kills": 2,
+        "cleared": false
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-18",
+      "lat": 26.05,
+      "lon": 3.59,
+      "bbox": [
+        3.582,
+        26.042,
+        3.598,
+        26.058
+      ],
+      "status": "ok",
+      "bytes": 356483,
+      "dark_frac": 0.0982,
+      "tier_counts": {
+        "Tier 4": 167
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-19",
+      "lat": 26.04,
+      "lon": 3.588,
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_15_h"
+    },
+    {
+      "id": "HR-20",
+      "lat": 26.03,
+      "lon": 3.586,
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_15_h"
+    }
+  ]
+}

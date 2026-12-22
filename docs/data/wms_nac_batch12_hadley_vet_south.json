@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T03:08:20Z",
+  "batch": "WMS-NAC-BATCH-12-HADLEY-VET-SOUTH",
+  "hr16_hr17_tight_verification": [
+    {
+      "id": "HR-16",
+      "lat": 26.0775,
+      "lon": 3.59288,
+      "resolution_m_px": 0.59,
+      "bbox": [
+        3.59038,
+        26.075,
+        3.59538,
+        26.08
+      ],
+      "high_res": {
+        "status": "ok",
+        "bytes": 123714,
+        "mean": 0.326,
+        "min": 0.004,
+        "dark_frac": 0.2103,
+        "p05": 0.004
+      },
+      "high_sun": {
+        "status": "ok",
+        "bytes": 99122,
+        "mean": 0.63,
+        "min": 0.0,
+        "dark_frac": 0.0053,
+        "p05": 0.447
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 85671,
+        "mean": 0.119,
+        "min": 0.0,
+        "dark_frac": 0.6135,
+        "p05": 0.016
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 5148,
+        "mean": 0.602,
+        "min": 0.133,
+        "dark_frac": 0.0,
+        "p05": 0.314
+      }
+    },
+    {
+      "id": "HR-17",
+      "lat": 26.05959,
+      "lon": 3.59091,
+      "resolution_m_px": 0.59,
+      "bbox": [
+        3.58841,
+        26.05709,
+        3.59341,
+        26.06209
+      ],
+      "high_res": {
+        "status": "ok",
+        "bytes": 89577,
+        "mean": 0.236,
+        "min": 0.004,
+        "dark_frac": 0.1191,
+        "p05": 0.004
+      },
+      "high_sun": {
+        "status": "ok",
+        "bytes": 74669,
+        "mean": 0.419,
+        "min": 0.0,
+        "dark_frac": 0.0052,
+        "p05": 0.333
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 69791,
+        "mean": 0.102,
+        "min": 0.0,
+        "dark_frac": 0.5101,
+        "p05": 0.016
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4436,
+        "mean": 0.8,
+        "min": 0.447,
+        "dark_frac": 0.0,
+        "p05": 0.698
+      }
+    }
+  ],
+  "tiles_ok": 5,
+  "tiles_attempted": 6,
+  "bytes_streamed": 1460575,
+  "tier_counts": {
+    "Tier 4": 280,
+    "Tier 3": 2
+  },
+  "cleared_by_high_sun": 2,
+  "multi_sun_persistent": [],
+  "tiles": [
+    {
+      "id": "HR-19-retry",
+      "lat": 26.04,
+      "lon": 3.588,
+      "bbox": [
+        3.58,
+        26.032,
+        3.596,
+        26.048
+      ],
+      "status": "ok",
+      "bytes": 311445,
+      "dark_frac": 0.1206,
+      "tier_counts": {
+        "Tier 4": 110
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-20-retry",
+      "lat": 26.03,
+      "lon": 3.586,
+      "bbox": [
+        3.578,
+        26.022,
+        3.594,
+        26.038
+      ],
+      "status": "ok",
+      "bytes": 299934,
+      "dark_frac": 0.0438,
+      "tier_counts": {
+        "Tier 4": 127,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 0,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-21",
+      "lat": 26.02,
+      "lon": 3.584,
+      "bbox": [
+        3.576,
+        26.012,
+        3.592,
+        26.028
+      ],
+      "status": "ok",
+      "bytes": 288141,
+      "dark_frac": 0.0035,
+      "tier_counts": {
+        "Tier 4": 40,
+        "Tier 3": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 0,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-22",
+      "lat": 26.01,
+      "lon": 3.582,
+      "bbox": [
+        3.574,
+        26.002,
+        3.59,
+        26.018
+      ],
+      "status": "ok",
+      "bytes": 283654,
+      "dark_frac": 0.0002,
+      "tier_counts": {
+        "Tier 4": 3
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-23",
+      "lat": 26.0,
+      "lon": 3.58,
+      "bbox": [
+        3.572,
+        25.992,
+        3.588,
+        26.008
+      ],
+      "status": "ok",
+      "bytes": 277401,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-24",
+      "lat": 26.058,
+      "lon": 3.602,
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_15_h"
+    }
+  ]
+}

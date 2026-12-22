@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T01:25:43Z",
+  "batch": "WMS-NAC-BATCH-10-HADLEY-RILLE",
+  "tiles_ok": 8,
+  "bytes_streamed": 2336855,
+  "tier_counts": {
+    "Tier 3": 11,
+    "Tier 4": 388,
+    "Tier 2": 1
+  },
+  "multi_sun_persistent": [
+    {
+      "id": "HR-05",
+      "lat": 26.08,
+      "lon": 3.585,
+      "bbox": [
+        3.577,
+        26.072,
+        3.593,
+        26.088
+      ],
+      "hi_alerts": 8,
+      "hs_alerts": 1,
+      "sample": {
+        "row": 455,
+        "col": 319,
+        "diameter_px": 7.98,
+        "diameter_m": 7.56,
+        "shadow_length_m": 8.78,
+        "estimated_depth_m": 17.94,
+        "circularity": 0.337,
+        "shadow_fraction": 0.417,
+        "rim_to_floor_contrast": 0.968,
+        "sunlit_rim_ratio": 0.269,
+        "rille_alignment_score": 0.518,
+        "overhang_evidence": 0.765,
+        "nearest_known_pit_km": null,
+        "tier": "Tier 3",
+        "classification": "unexplained feature pending review",
+        "red_team_status": "quarantined_review",
+        "kill_reason": null
+      }
+    }
+  ],
+  "tiles": [
+    {
+      "id": "HR-01",
+      "lat": 26.14,
+      "lon": 3.6,
+      "bbox": [
+        3.592,
+        26.132,
+        3.608,
+        26.148
+      ],
+      "status": "ok",
+      "bytes": 251782,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-02",
+      "lat": 26.125,
+      "lon": 3.595,
+      "bbox": [
+        3.587,
+        26.117,
+        3.603,
+        26.133
+      ],
+      "status": "ok",
+      "bytes": 246461,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-03",
+      "lat": 26.11,
+      "lon": 3.59,
+      "bbox": [
+        3.582,
+        26.102,
+        3.598,
+        26.118
+      ],
+      "status": "ok",
+      "bytes": 245534,
+      "dark_frac": 0.0005,
+      "tier_counts": {
+        "Tier 3": 1,
+        "Tier 4": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0002,
+        "high_sun_alerts": 0,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-04",
+      "lat": 26.095,
+      "lon": 3.588,
+      "bbox": [
+        3.58,
+        26.087,
+        3.596,
+        26.103
+      ],
+      "status": "ok",
+      "bytes": 381450,
+      "dark_frac": 0.1124,
+      "tier_counts": {
+        "Tier 3": 3,
+        "Tier 4": 81
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0008,
+        "high_sun_alerts": 0,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-05",
+      "lat": 26.08,
+      "lon": 3.585,
+      "bbox": [
+        3.577,
+        26.072,
+        3.593,
+        26.088
+      ],
+      "status": "ok",
+      "bytes": 452693,
+      "dark_frac": 0.1569,
+      "tier_counts": {
+        "Tier 4": 306,
+        "Tier 3": 7,
+        "Tier 2": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0019,
+        "high_sun_alerts": 1,
+        "cleared": false
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-06",
+      "lat": 26.155,
+      "lon": 3.605,
+      "bbox": [
+        3.597,
+        26.147,
+        3.613,
+        26.163
+      ],
+      "status": "ok",
+      "bytes": 256750,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-07",
+      "lat": 26.17,
+      "lon": 3.612,
+      "bbox": [
+        3.604,
+        26.162,
+        3.62,
+        26.178
+      ],
+      "status": "ok",
+      "bytes": 252123,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-08",
+      "lat": 26.118,
+      "lon": 3.608,
+      "bbox": [
+        3.6,
+        26.11,
+        3.616,
+        26.126
+      ],
+      "status": "ok",
+      "bytes": 250062,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-09",
+      "lat": 26.102,
+      "lon": 3.604,
+      "status": "error",
+      "error": "IncompleteRead(228523 bytes read, 20138 more expected)"
+    },
+    {
+      "id": "HR-10",
+      "lat": 26.088,
+      "lon": 3.598,
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_15_h"
+    }
+  ],
+  "hr05_tight_verification": {
+    "lat": 26.07378,
+    "lon": 3.58697,
+    "resolution_m_px": 0.59,
+    "bbox": [
+      3.58447,
+      26.07128,
+      3.58947,
+      26.07628
+    ],
+    "classification": "unexplained feature pending review",
+    "tier": "Tier 3",
+    "diameter_m": 7.56,
+    "estimated_depth_m": 17.94,
+    "circularity": 0.337,
+    "rim_ratio": 0.269,
+    "rim_to_floor_contrast": 0.968,
+    "overhang_evidence": 0.765,
+    "high_sun": {
+      "status": "ok",
+      "bytes": 81046,
+      "mean": 0.481,
+      "min": 0.0,
+      "max": 1.0,
+      "dark_frac": 0.0073,
+      "p05": 0.365
+    },
+    "low_sun": {
+      "status": "ok",
+      "bytes": 81148,
+      "mean": 0.198,
+      "min": 0.0,
+      "max": 1.0,
+      "dark_frac": 0.1899,
+      "p05": 0.031
+    },
+    "slope": {
+      "status": "ok",
+      "bytes": 5055,
+      "mean": 0.729,
+      "min": 0.29,
+      "max": 0.867,
+      "dark_frac": 0.0,
+      "p05": 0.573
+    },
+    "caveat": "Located on steep Hadley Rille canyon terrain (slope mean=0.729); steep rille wall/overhang/boulder shadow must be ruled out with raw NAC .IMG stereo/DTM before any Tier 1/2 promotion."
+  }
+}

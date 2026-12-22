@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T00:32:30Z",
+  "detector_version": "classical-shadow-geom-v1.1.0",
+  "batch": "WMS-NAC-BATCH-4",
+  "tiles_attempted": 16,
+  "tiles_ok": 14,
+  "bytes_streamed": 3415817,
+  "all_temp_tiles_deleted": true,
+  "tier_counts": {
+    "Tier 1": 0,
+    "Tier 2": 2,
+    "Tier 3": 3,
+    "Tier 4": 164
+  },
+  "kill_reasons": {
+    "Missing sunlit opposite rim (ratio=0.05 < 0.25)": 2,
+    "Missing sunlit opposite rim (ratio=0.00 < 0.25)": 89,
+    "Boulder shadow artifact (small elongated patch, area=25 px)": 3,
+    "Boulder shadow artifact (small elongated patch, area=28 px)": 2,
+    "Boulder shadow artifact (small elongated patch, area=30 px)": 1,
+    "Secondary crater chain (collinear cluster of small shadows)": 52,
+    "Missing sunlit opposite rim (ratio=0.08 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.02 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.04 < 0.25)": 2,
+    "Boulder shadow artifact (small elongated patch, area=38 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.19 < 0.25)": 2,
+    "Boulder shadow artifact (small elongated patch, area=34 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.01 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.09 < 0.25)": 1,
+    "Boulder shadow artifact (small elongated patch, area=27 px)": 1,
+    "Boulder shadow artifact (small elongated patch, area=29 px)": 1,
+    "Boulder shadow artifact (small elongated patch, area=31 px)": 1,
+    "Missing sunlit opposite rim (ratio=0.12 < 0.25)": 1,
+    "Missing sunlit opposite rim (ratio=0.11 < 0.25)": 1
+  },
+  "raw_survivors_pending_multi_sun": [
+    {
+      "site_id": "APOLLO-17",
+      "offset": "N-018",
+      "bbox": [
+        30.7637,
+        20.2008,
+        30.7797,
+        20.2168
+      ],
+      "row": 180,
+      "col": 498,
+      "diameter_px": 5.75,
+      "diameter_m": 5.45,
+      "shadow_length_m": 3.79,
+      "estimated_depth_m": 2.65,
+      "circularity": 0.684,
+      "shadow_fraction": 0.743,
+      "rim_to_floor_contrast": 0.407,
+      "sunlit_rim_ratio": 0.4,
+      "rille_alignment_score": 0.129,
+      "overhang_evidence": 0.356,
+      "nearest_known_pit_km": 367.138,
+      "tier": "Tier 2",
+      "classification": "candidate_pit",
+      "red_team_status": "pending_multi_illumination",
+      "kill_reason": null
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "S-018",
+      "bbox": [
+        30.7637,
+        20.1648,
+        30.7797,
+        20.1808
+      ],
+      "row": 187,
+      "col": 49,
+      "diameter_px": 8.52,
+      "diameter_m": 8.08,
+      "shadow_length_m": 6.64,
+      "estimated_depth_m": 4.65,
+      "circularity": 0.469,
+      "shadow_fraction": 0.548,
+      "rim_to_floor_contrast": 0.402,
+      "sunlit_rim_ratio": 0.31,
+      "rille_alignment_score": 0.098,
+      "overhang_evidence": 0.329,
+      "nearest_known_pit_km": 366.069,
+      "tier": "Tier 3",
+      "classification": "unexplained feature pending review",
+      "red_team_status": "quarantined_review",
+      "kill_reason": null
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "E-018",
+      "bbox": [
+        30.7817,
+        20.1828,
+        30.7977,
+        20.1988
+      ],
+      "row": 54,
+      "col": 442,
+      "diameter_px": 7.23,
+      "diameter_m": 6.85,
+      "shadow_length_m": 4.74,
+      "estimated_depth_m": 3.32,
+      "circularity": 0.649,
+      "shadow_fraction": 0.759,
+      "rim_to_floor_contrast": 0.39,
+      "sunlit_rim_ratio": 0.28,
+      "rille_alignment_score": 0.136,
+      "overhang_evidence": 0.324,
+      "nearest_known_pit_km": 366.501,
+      "tier": "Tier 2",
+      "classification": "candidate_pit",
+      "red_team_status": "pending_multi_illumination",
+      "kill_reason": null
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "E-018",
+      "bbox": [
+        30.7817,
+        20.1828,
+        30.7977,
+        20.1988
+      ],
+      "row": 207,
+      "col": 482,
+      "diameter_px": 23.75,
+      "diameter_m": 22.51,
+      "shadow_length_m": 21.8,
+      "estimated_depth_m": 15.26,
+      "circularity": 0.594,
+      "shadow_fraction": 0.577,
+      "rim_to_floor_contrast": 0.385,
+      "sunlit_rim_ratio": 0.296,
+      "rille_alignment_score": 0.222,
+      "overhang_evidence": 0.313,
+      "nearest_known_pit_km": 366.501,
+      "tier": "Tier 3",
+      "classification": "unexplained feature pending review",
+      "red_team_status": "quarantined_review",
+      "kill_reason": null
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "S-036",
+      "bbox": [
+        30.7637,
+        20.1468,
+        30.7797,
+        20.1628
+      ],
+      "row": 127,
+      "col": 254,
+      "diameter_px": 8.37,
+      "diameter_m": 7.93,
+      "shadow_length_m": 5.69,
+      "estimated_depth_m": 3.98,
+      "circularity": 0.388,
+      "shadow_fraction": 0.561,
+      "rim_to_floor_contrast": 0.46,
+      "sunlit_rim_ratio": 0.607,
+      "rille_alignment_score": 0.262,
+      "overhang_evidence": 0.381,
+      "nearest_known_pit_km": 365.535,
+      "tier": "Tier 3",
+      "classification": "unexplained feature pending review",
+      "red_team_status": "quarantined_review",
+      "kill_reason": null
+    }
+  ],
+  "tiles": [
+    {
+      "site_id": "APOLLO-16",
+      "offset": "N-018",
+      "bbox": [
+        15.4922,
+        -8.963,
+        15.5082,
+        -8.947
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 240402,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 0,
+      "tier_counts": {},
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "S-018",
+      "bbox": [
+        15.4922,
+        -8.999,
+        15.5082,
+        -8.983
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 243647,
+      "temp_deleted": true,
+      "dark_frac": 0.0002,
+      "total_detections": 1,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "E-018",
+      "bbox": [
+        15.5102,
+        -8.981,
+        15.5262,
+        -8.965
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 237642,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 0,
+      "tier_counts": {},
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "W-018",
+      "bbox": [
+        15.4742,
+        -8.981,
+        15.4902,
+        -8.965
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 250904,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 0,
+      "tier_counts": {},
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "N-036",
+      "bbox": [
+        15.4922,
+        -8.945,
+        15.5082,
+        -8.929
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 246025,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 0,
+      "tier_counts": {},
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "S-036",
+      "bbox": [
+        15.4922,
+        -9.017,
+        15.5082,
+        -9.001
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 242855,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 3,
+      "tier_counts": {
+        "Tier 4": 3
+      },
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "E-036",
+      "bbox": [
+        15.5282,
+        -8.981,
+        15.5442,
+        -8.965
+      ],
+      "status": "error",
+      "error": "IncompleteRead(116148 bytes read, 23296 more expected)"
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "W-036",
+      "bbox": [
+        15.4562,
+        -8.981,
+        15.4722,
+        -8.965
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 238969,
+      "temp_deleted": true,
+      "dark_frac": 0.0,
+      "total_detections": 0,
+      "tier_counts": {},
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "N-018",
+      "bbox": [
+        30.7637,
+        20.2008,
+        30.7797,
+        20.2168
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 237031,
+      "temp_deleted": true,
+      "dark_frac": 0.001,
+      "total_detections": 20,
+      "tier_counts": {
+        "Tier 4": 19,
+        "Tier 2": 1
+      },
+      "survivor_count": 1,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "S-018",
+      "bbox": [
+        30.7637,
+        20.1648,
+        30.7797,
+        20.1808
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 250818,
+      "temp_deleted": true,
+      "dark_frac": 0.0139,
+      "total_detections": 22,
+      "tier_counts": {
+        "Tier 4": 21,
+        "Tier 3": 1
+      },
+      "survivor_count": 1,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "E-018",
+      "bbox": [
+        30.7817,
+        20.1828,
+        30.7977,
+        20.1988
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 245037,
+      "temp_deleted": true,
+      "dark_frac": 0.0034,
+      "total_detections": 18,
+      "tier_counts": {
+        "Tier 2": 1,
+        "Tier 4": 16,
+        "Tier 3": 1
+      },
+      "survivor_count": 2,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "W-018",
+      "bbox": [
+        30.7457,
+        20.1828,
+        30.7617,
+        20.1988
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 239441,
+      "temp_deleted": true,
+      "dark_frac": 0.002,
+      "total_detections": 21,
+      "tier_counts": {
+        "Tier 4": 21
+      },
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "N-036",
+      "bbox": [
+        30.7637,
+        20.2188,
+        30.7797,
+        20.2348
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 235236,
+      "temp_deleted": true,
+      "dark_frac": 0.0013,
+      "total_detections": 28,
+      "tier_counts": {
+        "Tier 4": 28
+      },
+      "survivor_count": 0,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "S-036",
+      "bbox": [
+        30.7637,
+        20.1468,
+        30.7797,
+        20.1628
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 251090,
+      "temp_deleted": true,
+      "dark_frac": 0.0018,
+      "total_detections": 17,
+      "tier_counts": {
+        "Tier 4": 16,
+        "Tier 3": 1
+      },
+      "survivor_count": 1,
+      "status": "ok"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "E-036",
+      "bbox": [
+        30.7997,
+        20.1828,
+        30.8157,
+        20.1988
+      ],
+      "status": "error",
+      "error": "IncompleteRead(228523 bytes read, 31203 more expected)"
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "W-036",
+      "bbox": [
+        30.7277,
+        20.1828,
+        30.7437,
+        20.1988
+      ],
+      "resolution_m_px": 0.948,
+      "fetched_bytes": 256720,
+      "temp_deleted": true,
+      "dark_frac": 0.0026,
+      "total_detections": 39,
+      "tier_counts": {
+        "Tier 4": 39
+      },
+      "survivor_count": 0,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "release_version": "v1.4.0",
-  "schema_version": "1.4.0",
-  "generated_at": "2026-12-21T22:21:02Z",
+  "release_version": "v1.5.0",
+  "schema_version": "1.5.0",
+  "generated_at": "2026-12-21T23:55:48Z",
   "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
   "tier_counts": {
     "Tier 0": 278,
@@ -26,5 +26,15 @@
   "nac_multi_illum_ready_regions": 7,
   "nac_total_ode_products": 288,
   "nac_pilot_daylight_strips": 199,
-  "nac_binary_http_status": 403
+  "nac_binary_http_status": 403,
+  "wms_nac_tiles_processed": 12,
+  "wms_nac_tiles_attempted": 14,
+  "wms_nac_bytes_streamed": 3104191,
+  "wms_nac_tier4_kills": 173,
+  "wms_nac_raw_multi_sun_cleared": 16,
+  "endpoint_health": {
+    "wms_nac_mosaic": 200,
+    "ode_rest_api": 200,
+    "pds_raw_img": 403
+  }
 }

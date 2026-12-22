@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T00:36:32Z",
+  "batch": "WMS-NAC-BATCH-5",
+  "e036_retries": [
+    {
+      "site_id": "APOLLO-16",
+      "offset": "E-036",
+      "status": "ok",
+      "bytes": 139444,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "E-036",
+      "status": "ok",
+      "bytes": 259726,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0622,
+      "tier_counts": {
+        "Tier 4": 25,
+        "Tier 3": 1
+      },
+      "temp_deleted": true
+    }
+  ],
+  "apollo_17_alert_vetting": [
+    {
+      "offset": "N-018",
+      "orig_tier": "Tier 2",
+      "lat": 20.21118,
+      "lon": 30.77926,
+      "diam_m": 5.45,
+      "depth_m": 2.65,
+      "high_sun": {
+        "status": "ok",
+        "bytes": 45498,
+        "mean_dn": 0.31,
+        "min_dn": 0.247,
+        "dark_frac": 0.0,
+        "alerts_t1_t3": 0,
+        "kills_t4": 0
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 54749,
+        "mean_dn": 0.231,
+        "min_dn": 0.043,
+        "dark_frac": 0.0023,
+        "alerts_t1_t3": 0,
+        "kills_t4": 31
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4175,
+        "mean_dn": 0.364,
+        "min_dn": 0.271,
+        "dark_frac": 0.0
+      }
+    },
+    {
+      "offset": "S-018",
+      "orig_tier": "Tier 3",
+      "lat": 20.17496,
+      "lon": 30.76523,
+      "diam_m": 8.08,
+      "depth_m": 4.65,
+      "high_sun": {
+        "status": "ok",
+        "bytes": 44925,
+        "mean_dn": 0.294,
+        "min_dn": 0.22,
+        "dark_frac": 0.0,
+        "alerts_t1_t3": 0,
+        "kills_t4": 0
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 54851,
+        "mean_dn": 0.219,
+        "min_dn": 0.024,
+        "dark_frac": 0.0191,
+        "alerts_t1_t3": 0,
+        "kills_t4": 16
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4394,
+        "mean_dn": 0.622,
+        "min_dn": 0.282,
+        "dark_frac": 0.0
+      }
+    },
+    {
+      "offset": "E-018",
+      "orig_tier": "Tier 2",
+      "lat": 20.19711,
+      "lon": 30.79551,
+      "diam_m": 6.85,
+      "depth_m": 3.32,
+      "high_sun": {
+        "status": "ok",
+        "bytes": 46774,
+        "mean_dn": 0.306,
+        "min_dn": 0.075,
+        "dark_frac": 0.0,
+        "alerts_t1_t3": 0,
+        "kills_t4": 0
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 55780,
+        "mean_dn": 0.23,
+        "min_dn": 0.039,
+        "dark_frac": 0.0065,
+        "alerts_t1_t3": 0,
+        "kills_t4": 25
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4133,
+        "mean_dn": 0.376,
+        "min_dn": 0.271,
+        "dark_frac": 0.0
+      }
+    },
+    {
+      "offset": "E-018",
+      "orig_tier": "Tier 3",
+      "lat": 20.19233,
+      "lon": 30.79676,
+      "diam_m": 22.51,
+      "depth_m": 15.26,
+      "high_sun": {
+        "status": "ok",
+        "bytes": 47154,
+        "mean_dn": 0.322,
+        "min_dn": 0.192,
+        "dark_frac": 0.0,
+        "alerts_t1_t3": 0,
+        "kills_t4": 0
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 56748,
+        "mean_dn": 0.252,
+        "min_dn": 0.035,
+        "dark_frac": 0.0131,
+        "alerts_t1_t3": 0,
+        "kills_t4": 20
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4493,
+        "mean_dn": 0.439,
+        "min_dn": 0.275,
+        "dark_frac": 0.0
+      }
+    },
+    {
+      "offset": "S-036",
+      "orig_tier": "Tier 3",
+      "lat": 20.15883,
+      "lon": 30.77164,
+      "diam_m": 7.93,
+      "depth_m": 3.98,
+      "high_sun": {
+        "status": "ok",
+        "bytes": 50100,
+        "mean_dn": 0.323,
+        "min_dn": 0.114,
+        "dark_frac": 0.0,
+        "alerts_t1_t3": 0,
+        "kills_t4": 0
+      },
+      "low_sun": {
+        "status": "ok",
+        "bytes": 62261,
+        "mean_dn": 0.276,
+        "min_dn": 0.043,
+        "dark_frac": 0.0034,
+        "alerts_t1_t3": 0,
+        "kills_t4": 13
+      },
+      "slope": {
+        "status": "ok",
+        "bytes": 4405,
+        "mean_dn": 0.564,
+        "min_dn": 0.275,
+        "dark_frac": 0.0
+      }
+    }
+  ]
+}

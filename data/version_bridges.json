@@ -106,6 +106,26 @@
         "total": 278
       },
       "notes": "Zero silent count jumps. All 7 Mare/Highland regions verified multi-illumination ready on CDRNAC4; both Polar/PSR regions honestly show 0 daylight (<85 deg) strips. Binary .IMG/.tif downloads remain HTTP 403 in this runtime."
+    },
+    {
+      "version": "v1.5.0",
+      "date": "2026-12-21",
+      "deltas": {
+        "Tier 0": 0,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 278,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0,
+        "total": 278
+      },
+      "notes": "Live sub-meter WMS NAC mosaic pilot (12/14 tiles OK, 0.948 m/px, 173 Tier 4 kills, 16 raw low-sun/high-res alerts cleared by high-sun multi-illumination gate), cross-file CI parity checks, and scheduled endpoint health workflow."
     }
   ]
 }

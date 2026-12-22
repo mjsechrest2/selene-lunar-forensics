@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T00:28:46Z",
+  "batch": "WMS-COVERAGE-PROBE-BATCH-3",
+  "known_pits_probed": [
+    "SELENE-LPA-003 (Mare Tranquillitatis Pit)",
+    "SELENE-LPA-001 (Marius Hills Pit)",
+    "SELENE-LPA-006 (Mare Ingenii Pit)",
+    "SELENE-LPA-008 (Lacus Mortis Pit)",
+    "SELENE-LPA-119 (King 1a)",
+    "SELENE-LPA-207 (Philolaus 1)",
+    "SELENE-LPA-214 (Schomberger A 1)",
+    "SELENE-LPA-211 (Rutherfurd 1b)"
+  ],
+  "non_apollo_layers_probed": [
+    "luna_nac_featured_mosaics",
+    "luna_nac_controlled_mosaics",
+    "luna_nac_pho_sites",
+    "luna_nac_geostereo",
+    "luna_nac_dtms",
+    "luna_nac_2m_sp_mosaic",
+    "luna_nac_sp_mosaic",
+    "luna_nac_pole_psr_south"
+  ],
+  "real_pixel_hits_over_known_pits": 0,
+  "polar_89_5s_status": "timeout_all_3_layers",
+  "apollo_0_036deg_probe": {
+    "A11-0.036-N": "timeout",
+    "A11-0.036-S": "HTTP 503",
+    "A11-0.036-E": "timeout",
+    "A11-0.036-W": "HTTP 503",
+    "A17-0.036-N": "HTTP 200 (69,006 bytes)"
+  },
+  "conclusion": "Non-Apollo WMS NAC layers return 1049-byte blank tiles or timeout over all 8 tested Tier 0 pits (EPSG:4326). Only the Apollo high-resolution NAC mosaic layers remain live sub-meter pixel channels in this runtime while pds.lroc.im-ldi.com raw .IMG/.tif returns HTTP 403."
+}

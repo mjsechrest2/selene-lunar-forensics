@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T03:22:33Z",
+  "submeter_tiles_ok": 118,
+  "bytes_streamed_total": 29873647,
+  "mb_streamed_total": 29.87,
+  "all_temp_tiles_deleted": true,
+  "tier4_kills_total": 3484,
+  "raw_alerts_cleared_multi_sun": 83,
+  "raw_alerts_pending_multi_sun": 1,
+  "promoted_tier1_or_tier2": 0,
+  "batches": [
+    "WMS-NAC-BATCH-1",
+    "WMS-NAC-BATCH-2",
+    "WMS-COVERAGE-PROBE-BATCH-3",
+    "WMS-NAC-BATCH-4",
+    "WMS-NAC-BATCH-5",
+    "WMS-NAC-BATCH-6",
+    "WMS-NAC-BATCH-7",
+    "WMS-NAC-BATCH-8",
+    "WMS-NAC-BATCH-9",
+    "WMS-NAC-BATCH-10-HADLEY-RILLE",
+    "WMS-NAC-BATCH-11-HADLEY-SOUTH",
+    "WMS-NAC-BATCH-12-HADLEY-VET-SOUTH",
+    "WMS-NAC-BATCH-13-HADLEY-NORTH"
+  ],
+  "multi_sun_persistent_tier3": 3
+}

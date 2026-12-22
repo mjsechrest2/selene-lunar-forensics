@@ -56,7 +56,7 @@ class TestManifestAndBridges(unittest.TestCase):
     def test_real_version_bridges_reconcile(self) -> None:
         counts = compute_counts(self.manifest["entries"])
         self.assertEqual(validate_version_bridges(self.bridges, counts), [])
-        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.4.0")
+        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.5.0")
 
     def test_portal_link_version_and_count_integrity(self) -> None:
         self.assertEqual(validate_portal_integrity(self.manifest["release_version"]), [])
@@ -380,3 +380,37 @@ class TestSwarmMergeGovernance(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestV150Upgrades(unittest.TestCase):
+    def test_apollo_nac_wms_sites_registry(self):
+        from lroc_stream import APOLLO_NAC_WMS_SITES
+        self.assertEqual(len(APOLLO_NAC_WMS_SITES), 6)
+        ids = {s["id"] for s in APOLLO_NAC_WMS_SITES}
+        self.assertIn("APOLLO-11", ids)
+        self.assertIn("APOLLO-17", ids)
+        for s in APOLLO_NAC_WMS_SITES:
+            self.assertIn("high_res", s["layers"])
+
+    def test_decode_ode_browse_png_marks_non_submeter(self):
+        import base64, io
+        from PIL import Image
+        from lroc_stream import decode_ode_browse_png
+        buf = io.BytesIO()
+        Image.new("L", (16, 32), color=128).save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        arr, meta = decode_ode_browse_png(b64)
+        self.assertEqual(arr.shape, (32, 16))
+        self.assertFalse(meta["is_submeter"])
+        self.assertEqual(meta["usage"], "coarse_footprint_coverage_check_only")
+
+    def test_cross_file_parity_catches_drift(self):
+        from validate_manifest import validate_cross_file_parity
+        errs = validate_cross_file_parity(
+            "v1.5.0",
+            357,
+            {"release_version": "v1.3.0"},
+            {"release_version": "v1.5.0"},
+            {"release_version": "v1.5.0"},
+        )
+        self.assertTrue(any("blind_control_report.json" in e for e in errs))

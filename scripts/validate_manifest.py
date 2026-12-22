@@ -270,6 +270,34 @@ def validate_portal_integrity(release_version: str) -> list[str]:
     return errors
 
 
+
+def validate_cross_file_parity(
+    release_version: str,
+    sweep_tiles_planned: int,
+    blind: dict[str, Any],
+    sweep_queue: dict[str, Any],
+    wms_pilot: dict[str, Any],
+) -> list[str]:
+    """Ensure README.md and all core data reports stay on the same version and tile count."""
+    errors: list[str] = []
+    for name, obj in (
+        ("blind_control_report.json", blind),
+        ("sweep_queue.json", sweep_queue),
+        ("wms_nac_pilot_report.json", wms_pilot),
+    ):
+        rv = obj.get("release_version")
+        if rv != release_version:
+            errors.append(f"{name}: release_version {rv!r} != manifest {release_version!r}")
+    readme_path = ROOT / "README.md"
+    if readme_path.exists():
+        rm = readme_path.read_text(encoding="utf-8")
+        if f"`{release_version}`" not in rm:
+            errors.append(f"README.md missing release token `{release_version}`")
+        if f"`{sweep_tiles_planned}` planned tiles" not in rm:
+            errors.append(f"README.md planned tiles count does not match `{sweep_tiles_planned}` planned tiles")
+    return errors
+
+
 def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
     manifest = json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
     hardware = json.loads((DATA_DIR / "human_hardware_catalog.json").read_text(encoding="utf-8"))
@@ -278,6 +306,7 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
     blind_live = json.loads((DATA_DIR / "blind_controls.json").read_text(encoding="utf-8"))
     nac_idx = json.loads((DATA_DIR / "nac_catalog_index.json").read_text(encoding="utf-8"))
     sweep_queue = json.loads((DATA_DIR / "sweep_queue.json").read_text(encoding="utf-8"))
+    wms_pilot = json.loads((DATA_DIR / "wms_nac_pilot_report.json").read_text(encoding="utf-8"))
 
     errors = validate_manifest(manifest)
     counts = compute_counts(manifest.get("entries", []))
@@ -293,6 +322,7 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
             "blind_controls.json",
             "sweep_queue.json",
             "nac_catalog_index.json",
+            "wms_nac_pilot_report.json",
         ):
             shutil.copyfile(DATA_DIR / fname, DOCS_DATA_DIR / fname)
 
@@ -319,11 +349,18 @@ def build_portal_data(emit_docs: bool = True) -> dict[str, Any]:
         "nac_total_ode_products": nac_idx.get("total_ode_products_found"),
         "nac_pilot_daylight_strips": nac_idx.get("total_daylight_products"),
         "nac_binary_http_status": nac_idx.get("binary_img_http_status"),
+        "wms_nac_tiles_processed": wms_pilot.get("tiles_processed_ok"),
+        "wms_nac_tiles_attempted": wms_pilot.get("tiles_attempted"),
+        "wms_nac_bytes_streamed": wms_pilot.get("total_bytes_streamed"),
+        "wms_nac_tier4_kills": (wms_pilot.get("tier_counts") or {}).get("Tier 4", 0),
+        "wms_nac_raw_multi_sun_cleared": ((wms_pilot.get("tier_counts") or {}).get("Tier 2", 0) + (wms_pilot.get("tier_counts") or {}).get("Tier 3", 0)),
+        "endpoint_health": wms_pilot.get("endpoint_health"),
     }
 
     if emit_docs:
         (DOCS_DATA_DIR / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
+    errors.extend(validate_cross_file_parity(manifest["release_version"], stats["sweep_tiles_planned"], blind, sweep_queue, wms_pilot))
     errors.extend(validate_portal_integrity(manifest["release_version"]))
 
     if errors:

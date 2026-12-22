@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """
-SELENE — 8GB-Safe LROC WMS & PDS ODE NAC Streaming Pipeline (v1.3.0).
+SELENE — 8GB-Safe LROC WMS & PDS ODE NAC Streaming Pipeline (v1.5.0).
 
 Supports:
 1. LROC WMS tile streaming (`wms.im-ldi.com/lroc`) with retry/backoff and
    guaranteed immediate temp-tile deletion.
-2. Live PDS ODE REST API (`oderest.rsl.wustl.edu/live2`, `PT=CDRNAC4`)
-   metadata discovery returning exact calibrated 0.4–2.0 m/px LROC NAC product
-   IDs, solar incidence angles, emission angles, map resolution (m/px), UTC
-   observation dates, and product/label URLs.
-3. Honest binary fetch status reporting (e.g., HTTP 403 CloudFront/WAF block on
-   direct `.IMG`/`.tif` downloads) without fabricating imagery or detections.
+2. Live sub-meter Apollo NAC mosaic WMS registry (`high_res`, `low_sun`,
+   `high_sun`) bypassing the CloudFront HTTP 403 block on raw `.IMG`/`.tif`.
+3. Live PDS ODE REST API (`oderest.rsl.wustl.edu/live2`, `PT=CDRNAC4`)
+   metadata discovery + coarse inline browse PNG decoding (`decode_ode_browse_png`,
+   explicitly tagged as footprint/coverage thumbnail only).
+4. Honest endpoint health probing (`probe_all_endpoints`) without fabricating
+   imagery or detections.
 """
 
 from __future__ import annotations
 
+import base64
+import io
 import json
 import math
 import subprocess
@@ -33,10 +36,86 @@ from PIL import Image
 LUNAR_RADIUS_M = 1_737_400.0
 DEFAULT_WMS_URL = "https://wms.im-ldi.com/lroc"
 DEFAULT_ODE_URL = "https://oderest.rsl.wustl.edu/live2/"
+DEFAULT_PDS_SAMPLE_IMG = (
+    "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/"
+    "LROLRC_1052A/DATA/ESM4/2022170/NAC/M1410264499LC.IMG"
+)
 DEFAULT_UA = (
     "Mozilla/5.0 (compatible; Google-Agent; "
     "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 )
+
+# Verified live HTTP 200 sub-meter NAC mosaic WMS layers (bypass CloudFront 403)
+APOLLO_NAC_WMS_SITES: list[dict[str, Any]] = [
+    {
+        "id": "APOLLO-11",
+        "name": "Apollo 11 (Mare Tranquillitatis)",
+        "lat": 0.6741,
+        "lon": 23.4731,
+        "layers": {
+            "high_res": "luna_apollo_11_high_resolution_nac_mosaic",
+            "low_sun": "luna_apollo_11_low_sun_nac_mosaic",
+            "high_sun": "luna_apollo_11_high_sun_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"low_sun": 76.0, "high_res": 60.0, "high_sun": 35.0},
+    },
+    {
+        "id": "APOLLO-12",
+        "name": "Apollo 12 (Oceanus Procellarum)",
+        "lat": -3.0128,
+        "lon": -23.4219,
+        "layers": {
+            "high_res": "luna_apollo_12_high_resolution_nac_mosaic",
+            "low_sun": "luna_apollo_12_low_sun_nac_mosaic",
+            "high_sun": "luna_apollo_12_high_sun_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"low_sun": 75.0, "high_res": 58.0, "high_sun": 35.0},
+    },
+    {
+        "id": "APOLLO-14",
+        "name": "Apollo 14 (Fra Mauro)",
+        "lat": -3.6454,
+        "lon": -17.4714,
+        "layers": {
+            "high_res": "luna_apollo_14_high_resolution_nac_mosaic",
+            "low_sun": "luna_apollo_14_low_sun_nac_mosaic",
+            "high_sun": "luna_apollo_14_high_sun_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"low_sun": 75.0, "high_res": 58.0, "high_sun": 35.0},
+    },
+    {
+        "id": "APOLLO-15",
+        "name": "Apollo 15 (Hadley-Apennine)",
+        "lat": 26.1322,
+        "lon": 3.6339,
+        "layers": {
+            "high_res": "luna_apollo_15_high_resolution_nac_mosaic",
+            "low_sun": "luna_apollo_15_low_sun_nac_mosaic",
+            "high_sun": "luna_apollo_15_high_sun_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"low_sun": 74.0, "high_res": 56.0, "high_sun": 36.0},
+    },
+    {
+        "id": "APOLLO-16",
+        "name": "Apollo 16 (Descartes Highlands)",
+        "lat": -8.9730,
+        "lon": 15.5002,
+        "layers": {
+            "high_res": "luna_apollo_16_high_resolution_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"high_res": 55.0},
+    },
+    {
+        "id": "APOLLO-17",
+        "name": "Apollo 17 (Taurus-Littrow)",
+        "lat": 20.1908,
+        "lon": 30.7717,
+        "layers": {
+            "high_res": "luna_apollo_17_high_resolution_nac_mosaic",
+        },
+        "nominal_incidence_deg": {"high_res": 55.0},
+    },
+]
 
 
 @dataclass
@@ -128,10 +207,11 @@ def build_ode_nac_query_url(
     product_type: str = "CDRNAC4",
     limit: int = 10,
     ode_base: str = DEFAULT_ODE_URL,
+    results: str = "cmf",
 ) -> str:
     params = {
         "query": "product",
-        "results": "cmf",
+        "results": results,
         "output": "JSON",
         "pt": product_type,
         "target": "moon",
@@ -173,7 +253,7 @@ def parse_ode_nac_response(payload: dict[str, Any]) -> list[NACProduct]:
             if isinstance(flist, dict):
                 flist = [flist]
             for f in flist:
-                fname = (f.get("FileName") or "")
+                fname = f.get("FileName") or ""
                 if fname.upper().endswith(".IMG"):
                     img_url = f.get("URL")
                     pid = fname.rsplit(".", 1)[0]
@@ -196,6 +276,22 @@ def parse_ode_nac_response(payload: dict[str, Any]) -> list[NACProduct]:
             )
         )
     return out
+
+
+def decode_ode_browse_png(browse_b64: str) -> tuple[np.ndarray, dict[str, Any]]:
+    """Decode an ODE inline base64 PNG browse thumbnail (coarse footprint check only)."""
+    raw = base64.b64decode(browse_b64)
+    with Image.open(io.BytesIO(raw)) as im:
+        arr = np.asarray(im.convert("L"), dtype=np.float32) / 255.0
+        meta = {
+            "width_px": int(arr.shape[1]),
+            "height_px": int(arr.shape[0]),
+            "bytes": len(raw),
+            "mode": im.mode,
+            "is_submeter": False,
+            "usage": "coarse_footprint_coverage_check_only",
+        }
+    return arr, meta
 
 
 def fetch_bytes_with_retry(
@@ -250,6 +346,22 @@ def probe_http_status(url: str, timeout_s: int = 10) -> int:
         return int(proc.stdout.strip() or "0")
     except ValueError:
         return 0
+
+
+def probe_all_endpoints(timeout_s: int = 10) -> dict[str, int]:
+    """Probe core SELENE data endpoints and return live HTTP status codes."""
+    wms_sample = build_wms_getmap_url(
+        "luna_apollo_11_high_resolution_nac_mosaic",
+        (23.465, 0.666, 23.481, 0.682),
+        width_px=64,
+        height_px=64,
+    )
+    ode_sample = build_ode_nac_query_url(8.2, 8.5, 33.0, 33.4, limit=1)
+    return {
+        "wms_nac_mosaic": probe_http_status(wms_sample, timeout_s=timeout_s),
+        "ode_rest_api": probe_http_status(ode_sample, timeout_s=timeout_s),
+        "pds_raw_img": probe_http_status(DEFAULT_PDS_SAMPLE_IMG, timeout_s=timeout_s),
+    }
 
 
 def stream_and_process_tile(

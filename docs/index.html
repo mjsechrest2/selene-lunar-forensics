@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.4.0</title>
-  <meta name="description" content="SELENE v1.4.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <meta property="og:title" content="SELENE — Lunar Cave &amp; Anomaly Forensics v1.5.0">
+  <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 118 live tiles screened, 3,484 red-team kills, 3 Hadley Rille Tier 3 features.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23cbd5e1'/%3E%3Ccircle cx='40' cy='28' r='17' fill='%230b1120'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.5.0</title>
+  <meta name="description" content="SELENE v1.5.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
   <style>
     :root {
       color-scheme: dark;
@@ -154,7 +162,18 @@
       .kv-grid { grid-template-columns: 1fr; }
       .search, .select { width: 100%; max-width: 100%; }
     }
-  </style>
+    body { font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; }
+  code, .mono, .ver-badge { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .hr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+  .hr-card { border: 1px solid rgba(148,163,184,0.22); border-radius: 10px; padding: 12px 14px; background: rgba(15,23,42,0.55); }
+  .hr-card strong { display: block; font-size: 13px; color: #f8fafc; margin-bottom: 4px; }
+  .hr-card span { font-size: 12px; color: #94a3b8; line-height: 1.5; display: block; }
+  @media (max-width: 480px) {
+    .hr-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.45rem !important; }
+    .panel { padding: 14px !important; }
+  }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -166,7 +185,7 @@
       <div class="header-meta">
         <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
         <span>ME Frame (0–360°E)</span>
-        <span class="ver-badge" id="hdr-version">v1.4.0</span>
+        <span class="ver-badge" id="hdr-version">v1.5.0</span>
       </div>
     </header>
 
@@ -303,7 +322,7 @@
     </section>
 
     <footer>
-      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.4.0</span></span>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.5.0</span></span>
       <span>Source: data/manifest.json · zero hardcoded counts</span>
     </footer>
   </div>
@@ -647,7 +666,7 @@
         fetch('./data/blind_controls.json').then(r => r.json()),
         fetch('./data/sweep_queue.json').then(r => r.json()),
         fetch('./data/nac_catalog_index.json').then(r => r.json()),
-      ]);
+              ]);
       state.stats = stats; state.manifest = manifest; state.hardware = hardware;
       state.bridges = bridges; state.blind = blind; state.blindLive = blindLive; state.queue = queue;
       state.nacCatalog = nacCatalog;
@@ -668,6 +687,15 @@
       document.getElementById('catalog-body').innerHTML =
         `<tr class="empty-row"><td colspan="10">Failed to load catalog JSON: ${esc(err.message)}</td></tr>`;
     });
+
+    fetch('./data/wms_nac_mission_summary.json')
+      .then(r => r.json())
+      .then(p => {
+        const el = document.getElementById('wms-nac-pilot-summary');
+        if (!el) return;
+        el.textContent = `${p.submeter_tiles_ok} live sub-meter WMS NAC tiles screened (${p.mb_streamed_total} MB streamed, temp tiles deleted) · ${p.tier4_kills_total.toLocaleString()} Tier 4 artifact kills · ${p.raw_alerts_cleared_multi_sun} raw alerts cleared at high sun · ${p.multi_sun_persistent_tier3 || 0} multi-sun persistent Tier 3 anomalies (unexplained features pending raw .IMG stereo/DTM review).`;
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T03:22:33Z",
+  "batch": "WMS-NAC-BATCH-13-HADLEY-NORTH",
+  "tiles_ok": 8,
+  "tiles_attempted": 9,
+  "bytes_streamed": 2166811,
+  "tier_counts": {
+    "Tier 4": 140,
+    "Tier 2": 1
+  },
+  "cleared_by_high_sun": 1,
+  "multi_sun_persistent": [],
+  "tiles": [
+    {
+      "id": "HR-24-retry",
+      "lat": 26.058,
+      "lon": 3.602,
+      "bbox": [
+        3.594,
+        26.05,
+        3.61,
+        26.066
+      ],
+      "status": "ok",
+      "bytes": 369839,
+      "dark_frac": 0.048,
+      "tier_counts": {
+        "Tier 4": 122,
+        "Tier 2": 1
+      },
+      "high_sun": {
+        "high_sun_dark_frac": 0.0003,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 1,
+        "cleared": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-25",
+      "lat": 26.185,
+      "lon": 3.618,
+      "bbox": [
+        3.61,
+        26.177,
+        3.626,
+        26.193
+      ],
+      "status": "ok",
+      "bytes": 258271,
+      "dark_frac": 0.0001,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-26",
+      "lat": 26.2,
+      "lon": 3.624,
+      "status": "error",
+      "error": "IncompleteRead(200000 bytes read, 51791 more expected)"
+    },
+    {
+      "id": "HR-27",
+      "lat": 26.215,
+      "lon": 3.63,
+      "bbox": [
+        3.622,
+        26.207,
+        3.638,
+        26.223
+      ],
+      "status": "ok",
+      "bytes": 247385,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-28",
+      "lat": 26.23,
+      "lon": 3.636,
+      "bbox": [
+        3.628,
+        26.222,
+        3.644,
+        26.238
+      ],
+      "status": "ok",
+      "bytes": 250996,
+      "dark_frac": 0.0003,
+      "tier_counts": {
+        "Tier 4": 3
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-29",
+      "lat": 26.245,
+      "lon": 3.64,
+      "bbox": [
+        3.632,
+        26.237,
+        3.648,
+        26.253
+      ],
+      "status": "ok",
+      "bytes": 243462,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-30",
+      "lat": 26.192,
+      "lon": 3.608,
+      "bbox": [
+        3.6,
+        26.184,
+        3.616,
+        26.2
+      ],
+      "status": "ok",
+      "bytes": 261888,
+      "dark_frac": 0.0001,
+      "tier_counts": {
+        "Tier 4": 2
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-31",
+      "lat": 26.208,
+      "lon": 3.614,
+      "bbox": [
+        3.606,
+        26.2,
+        3.622,
+        26.216
+      ],
+      "status": "ok",
+      "bytes": 250069,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun": null,
+      "temp_deleted": true
+    },
+    {
+      "id": "HR-32",
+      "lat": 26.224,
+      "lon": 3.62,
+      "bbox": [
+        3.612,
+        26.216,
+        3.628,
+        26.232
+      ],
+      "status": "ok",
+      "bytes": 284901,
+      "dark_frac": 0.0233,
+      "tier_counts": {
+        "Tier 4": 13
+      },
+      "high_sun": null,
+      "temp_deleted": true
+    }
+  ]
+}

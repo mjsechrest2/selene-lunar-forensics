@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.5.0",
+  "release_version": "v1.5.0",
+  "generated_at": "2026-12-22T01:22:23Z",
+  "detector_version": "classical-shadow-geom-v1.1.0",
+  "batch": "WMS-NAC-BATCH-9",
+  "tiles_attempted": 16,
+  "tiles_ok": 13,
+  "bytes_streamed": 3163392,
+  "all_temp_tiles_deleted": true,
+  "tier_counts": {
+    "Tier 1": 0,
+    "Tier 2": 1,
+    "Tier 3": 7,
+    "Tier 4": 170
+  },
+  "cleared_by_high_sun": 8,
+  "pending_alerts": [],
+  "tiles": [
+    {
+      "site_id": "APOLLO-16",
+      "offset": "NE-018",
+      "bbox": [
+        15.5102,
+        -8.963,
+        15.5262,
+        -8.947
+      ],
+      "status": "ok",
+      "bytes": 243490,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "NW-018",
+      "bbox": [
+        15.4742,
+        -8.963,
+        15.4902,
+        -8.947
+      ],
+      "status": "ok",
+      "bytes": 242981,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "SE-018",
+      "bbox": [
+        15.5102,
+        -8.999,
+        15.5262,
+        -8.983
+      ],
+      "status": "ok",
+      "bytes": 243931,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0,
+      "tier_counts": {},
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-16",
+      "offset": "SW-018",
+      "bbox": [
+        15.4742,
+        -8.999,
+        15.4902,
+        -8.983
+      ],
+      "status": "ok",
+      "bytes": 244876,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0,
+      "tier_counts": {
+        "Tier 4": 1
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "NE-018",
+      "bbox": [
+        30.7817,
+        20.2008,
+        30.7977,
+        20.2168
+      ],
+      "status": "ok",
+      "bytes": 239934,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0011,
+      "tier_counts": {
+        "Tier 4": 17
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "NW-018",
+      "bbox": [
+        30.7457,
+        20.2008,
+        30.7617,
+        20.2168
+      ],
+      "status": "ok",
+      "bytes": 237599,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0015,
+      "tier_counts": {
+        "Tier 4": 18
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "SE-018",
+      "bbox": [
+        30.7817,
+        20.1648,
+        30.7977,
+        20.1808
+      ],
+      "status": "ok",
+      "bytes": 239234,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0018,
+      "tier_counts": {
+        "Tier 4": 24,
+        "Tier 3": 1
+      },
+      "high_sun_cross_check": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 0,
+        "cleared_by_high_sun": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-17",
+      "offset": "SW-018",
+      "bbox": [
+        30.7457,
+        20.1648,
+        30.7617,
+        20.1808
+      ],
+      "status": "ok",
+      "bytes": 244826,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0063,
+      "tier_counts": {
+        "Tier 4": 37
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-11",
+      "offset": "N-036",
+      "bbox": [
+        23.4651,
+        0.7021,
+        23.4811,
+        0.7181
+      ],
+      "status": "ok",
+      "bytes": 265198,
+      "res_m_px": 0.948,
+      "dark_frac": 0.003,
+      "tier_counts": {
+        "Tier 4": 12,
+        "Tier 3": 4
+      },
+      "high_sun_cross_check": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 0,
+        "cleared_by_high_sun": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-11",
+      "offset": "S-036",
+      "bbox": [
+        23.4651,
+        0.6301,
+        23.4811,
+        0.6461
+      ],
+      "status": "ok",
+      "bytes": 264269,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0022,
+      "tier_counts": {
+        "Tier 4": 19
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-11",
+      "offset": "E-036",
+      "bbox": [
+        23.5011,
+        0.6661,
+        23.5171,
+        0.6821
+      ],
+      "status": "ok",
+      "bytes": 170020,
+      "res_m_px": 0.948,
+      "dark_frac": 0.097,
+      "tier_counts": {
+        "Tier 4": 9
+      },
+      "high_sun_cross_check": null,
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-11",
+      "offset": "W-036",
+      "bbox": [
+        23.4291,
+        0.6661,
+        23.4451,
+        0.6821
+      ],
+      "status": "ok",
+      "bytes": 268381,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0025,
+      "tier_counts": {
+        "Tier 4": 18,
+        "Tier 2": 1,
+        "Tier 3": 1
+      },
+      "high_sun_cross_check": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 22,
+        "cleared_by_high_sun": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-12",
+      "offset": "N-036",
+      "bbox": [
+        -23.4299,
+        -2.9848,
+        -23.4139,
+        -2.9688
+      ],
+      "status": "ok",
+      "bytes": 258653,
+      "res_m_px": 0.948,
+      "dark_frac": 0.0078,
+      "tier_counts": {
+        "Tier 4": 14,
+        "Tier 3": 1
+      },
+      "high_sun_cross_check": {
+        "high_sun_dark_frac": 0.0,
+        "high_sun_alerts": 0,
+        "high_sun_t4_kills": 1,
+        "cleared_by_high_sun": true
+      },
+      "temp_deleted": true
+    },
+    {
+      "site_id": "APOLLO-12",
+      "offset": "S-036",
+      "bbox": [
+        -23.4299,
+        -3.0568,
+        -23.4139,
+        -3.0408
+      ],
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_12_high_resolu"
+    },
+    {
+      "site_id": "APOLLO-12",
+      "offset": "E-036",
+      "bbox": [
+        -23.3939,
+        -3.0208,
+        -23.3779,
+        -3.0048
+      ],
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_12_high_resolu"
+    },
+    {
+      "site_id": "APOLLO-12",
+      "offset": "W-036",
+      "bbox": [
+        -23.4659,
+        -3.0208,
+        -23.4499,
+        -3.0048
+      ],
+      "status": "error",
+      "error": "Failed after 2 attempts for https://wms.im-ldi.com/lroc?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=luna_apollo_12_high_resolu"
+    }
+  ]
+}
