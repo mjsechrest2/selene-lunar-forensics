@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:title" content="SELENE — Lunar Cave &amp; Anomaly Forensics v1.6.0">
-  <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 278 Lunar Pit Atlas baselines, 216 live tiles screened, 14,238 red-team kills, 1 Tier 1, 2 Tier 3 &amp; Batch 21-26 multi-sun candidates.">
+  <meta property="og:title" content="SELENE — Lunar Cave &amp; Anomaly Forensics v1.7.0">
+  <meta property="og:description" content="Sub-meter LROC NAC multi-illumination pit forensics: 280 published reference baselines (278 LPA + SMHP &amp; BAP), 228 live tiles screened, 14,368 red-team kills, 1 Tier 1, 2 Tier 3 &amp; Batch 21-27 sweeps + 2024-2026 pit literature.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://mjsechrest2.github.io/selene-lunar-forensics/assets/plate_apollo12_intrepid_control.jpg">
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.6.0</title>
-  <meta name="description" content="SELENE v1.6.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
+  <title>SELENE — Lunar Cave &amp; Anomaly Forensics v1.7.0</title>
+  <meta name="description" content="SELENE v1.7.0 — Single-source-of-truth lunar pit candidate, anomaly, and spacecraft hardware forensics catalog powered by NASA/LROC public data.">
   <style>
     :root {
       color-scheme: dark;
@@ -271,7 +271,7 @@
       <div class="header-meta">
         <span><a href="https://mjsechrest2.github.io/">Pelagos Research</a></span>
         <span>ME Frame (0–360°E)</span>
-        <span class="ver-badge" id="hdr-version">v1.6.0</span>
+        <span class="ver-badge" id="hdr-version">v1.7.0</span>
       </div>
     </header>
 
@@ -297,7 +297,7 @@
           <span class="ev-badge ev-badge-ctx">CONTEXT · APOLLO 15 NAC</span>
           <img src="./assets/hadley_context.jpg" alt="Hadley Rille LROC NAC mosaic overview centered on SELENE-HR-001 cluster" loading="eager">
         </div>
-        <figcaption><strong>Hadley Rille Sinuous Canyon Bend · Overview</strong><span class="mono">26.06°–26.08°N, 3.59°E · 0 Tier 0 Atlas pits within ±1°</span><span>LROC Apollo 15 High-Resolution NAC Mosaic · Screened through Batch 26 (216 sub-meter tiles OK, 14,238 Tier 4 kills).</span></figcaption>
+        <figcaption><strong>Hadley Rille Sinuous Canyon Bend · Overview</strong><span class="mono">26.06°–26.08°N, 3.59°E · 0 Tier 0 Atlas pits within ±1°</span><span>LROC Apollo 15 High-Resolution NAC Mosaic · Screened through Batch 27 (228 sub-meter tiles OK, 64.84 MB, 14,368 Tier 4 kills).</span></figcaption>
       </figure>
 
       <details class="plate-drawer">
@@ -517,8 +517,35 @@
       </div>
     </section>
 
+
+    <section class="panel" id="v170-protocol" style="margin-bottom:18px;">
+      <h2>v1.7.0 Verification Upgrade · Batch 27 &amp; 2024–2026 Literature</h2>
+      <p style="font-size:13px; color:var(--muted); margin:6px 0 12px;">Six sequential numeric gates eliminate co-registration shifts like <code>B22-HR-W22-06</code> (where an ~8–10 m mosaic offset let a bright-rimmed crater mimic dark-core overlap), alongside new published skylight entries and verified public mirrors bypassing the <code>pds.mcp.nasa.gov</code> CloudFront 403 block.</p>
+      <div class="grid-2" style="gap:12px;">
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px;">
+          <h3 style="margin:0 0 6px; font-size:13px;">6-Gate Red-Team Protocol (<code>scripts/red_team_v170.py</code>)</h3>
+          <ul style="margin:0; padding-left:18px; font-size:12px; line-height:1.55;">
+            <li><strong>G1 Co-Registration:</strong> CFOG mod-180° orientation + FFT + PSR &ge; 4.0, RMSE &le; 0.5 px, shadow-lock check vs. sun vector shift.</li>
+            <li><strong>G2 High-Sun Core (i &le; 40°):</strong> Dark core &ge; 40% aperture &amp; centroid offset &le; 0.15 D (fail &lt; 20%).</li>
+            <li><strong>G3 Apparent d/D:</strong> Pass &ge; 0.45 (strong &ge; 0.60); fail simple crater &le; 0.25.</li>
+            <li><strong>G4 Rimless Pit:</strong> Rim/background &le; 1.15; fail bright-rimmed crater &ge; 1.30 over &ge; 180°.</li>
+            <li><strong>G5 Edge Sharpness:</strong> Sharp cliff w<sub>10–90</sub> &le; 1.5 px; fail bowl ramp &ge; 3.0 px.</li>
+            <li><strong>G6 Scale-Gated Multi-Sensor:</strong> Diviner N/A below 50 m (&Delta;T &ge; +15 K above); Mini-RF N/A below 25 m (ejecta CPR 0.50–0.64).</li>
+          </ul>
+        </div>
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px;">
+          <h3 style="margin:0 0 6px; font-size:13px;">Batch 27 (Apollo 11 &amp; 14) + Literature &amp; Mirrors</h3>
+          <ul style="margin:0; padding-left:18px; font-size:12px; line-height:1.55;">
+            <li><strong>Batch 27:</strong> 12/12 OK (4.62 MB), 137 raw HR, 130 Tier 4 kills, 7 cleared (all failed high-sun gate), <strong>0</strong> natural 3-sun survivors. Apollo 11 <em>Eagle</em> center patch passed 3-sun shadow check; automated component was Tier-4 killed at 8.0 m offset.</li>
+            <li><strong>New Reference Baselines:</strong> <code>SELENE-LIT-001</code> <strong>SMHP</strong> (13.0184°N, 303.0677°E) &amp; <code>SELENE-LIT-002</code> <strong>BAP</strong> (58.6974°N, 87.5999°E) from Le Corre et al. (2025), plus <strong>MTP conduit</strong> (45&plusmn;7.5 m wide, 25–77 m ext, 135–175 m max depth) from Carrer et al. (2024).</li>
+            <li><strong>Public Data Mirrors:</strong> Raw LROC PDS links redirect to CloudFront-blocked <code>pds.mcp.nasa.gov</code> (HTTP 403). Verified open alternatives: NASA Moon Trek WMTS (regional NAC/DTMs + global layers), MIT SLDEM2015, and WUSTL Diviner/Mini-RF GeoTIFF &amp; IMG archives.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.6.0</span></span>
+      <span>SELENE Lunar Cave &amp; Anomaly Forensics · <span id="ftr-version">v1.7.0</span></span>
       <span>Source: data/manifest.json · zero hardcoded counts</span>
     </footer>
   </div>

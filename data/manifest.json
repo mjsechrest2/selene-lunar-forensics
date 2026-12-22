@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.6.0",
-  "release_version": "v1.6.0",
-  "generated_at": "2026-12-22T04:33:48Z",
+  "schema_version": "1.7.0",
+  "release_version": "v1.7.0",
+  "generated_at": "2026-12-22T23:10:00Z",
   "coordinate_frame": "Planetocentric Mean Earth/Polar Axis (ME), East-positive longitude (0-360\u00b0)",
   "dedup_policy": {
     "grid_precision_deg": 0.0002,
@@ -140,6 +140,14 @@
           "resolution_m_px": null,
           "sun_incidence_deg": null,
           "source": "ASU/LROC Lunar Pit Atlas list (lroc.im-ldi.com/atlases/pits/list)"
+        },
+        {
+          "lroc_product_id": "Mini-RF:lsz_06587_2s1_eku_10n033",
+          "date_observed": "2010-01-01",
+          "resolution_m_px": 15.0,
+          "sun_incidence_deg": null,
+          "source": "Carrer et al. (2024), Nature Astronomy 8, 1119-1126 (doi:10.1038/s41550-024-02302-y)",
+          "notes": "Radar-detected subsurface cave conduit extending west beneath MTP overhang. Width 45+/-7.5 m. Model A: 25 m ext, 135 m max depth, floor slope 3+/-2.5 deg. Model B: 77 m ext, 175 m max depth, roof slope 55+/-5 deg, floor slope 45+/-5 deg. Pixel 15 m azimuth x 30 m range."
         }
       ],
       "morphometrics": {
@@ -158,7 +166,7 @@
       "kill_reason": null,
       "region": "Mare Tranquillitatis",
       "citation_url": "https://lroc.im-ldi.com/atlases/pits/3",
-      "notes": "Host feature: Mare Tranquillitatis. Axis azimuth 170\u00b0. Inner diam 100\u00d788 m."
+      "notes": "Host feature: Mare Tranquillitatis. Axis azimuth 170\u00b0. Inner diam 100\u00d788 m. 2024 Mini-RF conduit: 45+/-7.5 m wide, 25-77 m ext, 135-175 m max depth (Carrer et al. 2024)."
     },
     {
       "id": "SELENE-LPA-004",
@@ -11325,6 +11333,84 @@
       "red_team_status": "quarantined_review",
       "kill_reason": null,
       "notes": "Multi-sun persistent shadow on very steep Hadley Rille wall (slope mean=0.800). Held pending raw NAC .IMG stereo/DTM."
+    },
+    {
+      "id": "SELENE-LIT-001",
+      "name": "South Marius Hills Pit (SMHP)",
+      "dedup_key": "g+13.0184_303.0676_r0m",
+      "lroc_product_id": "M181545193R",
+      "lat": 13.018406,
+      "lon": 303.067655,
+      "resolution_m_px": null,
+      "sun_incidence_deg": null,
+      "detector_version": "literature-import-v1.7.0",
+      "date_observed": "2025-10-01",
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M181545193R",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "Le Corre et al. (2025), Icarus 441, 116675 (Zenodo 15438463)",
+          "notes": "ESSA Class 1 Skylight (98.5% shapefile score; 96.1% bbox). Additional NAC IDs: M1132212699L, M183904057R, M193332423R. Exact D/depth pending OA PDF; SMHP.png scale bar 0-80 m."
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": null,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": null,
+        "circularity": null,
+        "pit_type": "mare_skylight_candidate"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Marius Hills",
+      "citation_url": "https://doi.org/10.1016/j.icarus.2025.116675",
+      "notes": "2025 published Class 1 candidate (SMHP) missing from 278-pit Wagner & Robinson (2022) baseline. Western rim labeled 'Cave entrance?' in Kent release fig. Note: Wagner & Robinson (Apr 2026) warned ESSA produced 8,000 false positives on 861 Mare Frigoris frames."
+    },
+    {
+      "id": "SELENE-LIT-002",
+      "name": "Bel'kovich A Pit (BAP)",
+      "dedup_key": "g+58.6974_87.6000_r0m",
+      "lroc_product_id": "M1243133690L",
+      "lat": 58.697367,
+      "lon": 87.5999,
+      "resolution_m_px": null,
+      "sun_incidence_deg": null,
+      "detector_version": "literature-import-v1.7.0",
+      "date_observed": "2025-10-01",
+      "tier": "Tier 0",
+      "classification": "known_catalog",
+      "observations": [
+        {
+          "lroc_product_id": "M1243133690L",
+          "date_observed": null,
+          "resolution_m_px": null,
+          "sun_incidence_deg": null,
+          "source": "Le Corre et al. (2025), Icarus 441, 116675 (Zenodo 15438463)",
+          "notes": "ESSA Class 1 Skylight (90.2% shapefile score). Additional NAC ID: M128727218L. Exact D/depth pending OA PDF; BAP.png scale bar 0-40 m."
+        }
+      ],
+      "morphometrics": {
+        "diameter_m": null,
+        "width_m": null,
+        "length_m": null,
+        "depth_m": null,
+        "wall_slope_deg": null,
+        "overhang_present": null,
+        "circularity": null,
+        "pit_type": "highland_skylight_candidate"
+      },
+      "red_team_status": "known_reference",
+      "kill_reason": null,
+      "region": "Bel'kovich A Crater",
+      "citation_url": "https://doi.org/10.1016/j.icarus.2025.116675",
+      "notes": "2025 published high-latitude Class 1 candidate (BAP) missing from 278-pit baseline. Western rim labeled 'Overhanging rim?' in Kent release fig."
     }
   ]
 }

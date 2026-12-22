@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.3.0",
-  "release_version": "v1.4.0",
+  "schema_version": "1.7.0",
+  "release_version": "v1.7.0",
   "bridges": [
     {
       "version": "v1.0.0",
@@ -146,6 +146,26 @@
         "total": 281
       },
       "notes": "Batches 1-15 (131 sub-meter WMS NAC tiles, 5,041 Tier 4 kills): promoted SELENE-HR-001 (Hadley Rille HR-16/CORE-A, 26.07764N 3.59297E, 3 distinct sun angles 36/56/74 deg, 0.474 m/px, diam 3.25m, depth 5.84m, circ 0.648, 238 overlapping dark px at 0.29 m/px) to Tier 1; logged HR-05 & HR-17 as Tier 3."
+    },
+    {
+      "version": "v1.7.0",
+      "date": "2026-12-22",
+      "deltas": {
+        "Tier 0": 2,
+        "Tier 1": 0,
+        "Tier 2": 0,
+        "Tier 3": 0,
+        "Tier 4": 0
+      },
+      "totals_after": {
+        "Tier 0": 280,
+        "Tier 1": 1,
+        "Tier 2": 0,
+        "Tier 3": 2,
+        "Tier 4": 0,
+        "total": 283
+      },
+      "notes": "6-gate quantitative red-team verification module (red_team_v170.py); added 2024-2026 literature entries (SELENE-LIT-001 SMHP, SELENE-LIT-002 BAP, MTP radar conduit on SELENE-LPA-003); logged Batch 27 Apollo 11 & 14 sweep (12/12 OK, 4.62 MB, 130 T4 kills, 0 survivors); documented pds.mcp.nasa.gov CloudFront 403 and public mirrors."
     }
   ]
 }

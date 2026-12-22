@@ -50,8 +50,8 @@ class TestManifestAndBridges(unittest.TestCase):
         self.policy = self.manifest["dedup_policy"]
 
     def test_real_manifest_passes_all_278_lpa_entries(self) -> None:
-        self.assertEqual(len(self.manifest["entries"]), 281)
-        self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 0"), 278)
+        self.assertEqual(len(self.manifest["entries"]), 283)
+        self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 0"), 280)
         self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 1"), 1)
         self.assertEqual(sum(1 for e in self.manifest["entries"] if e["tier"] == "Tier 3"), 2)
         self.assertEqual(validate_manifest(self.manifest), [])
@@ -59,7 +59,7 @@ class TestManifestAndBridges(unittest.TestCase):
     def test_real_version_bridges_reconcile(self) -> None:
         counts = compute_counts(self.manifest["entries"])
         self.assertEqual(validate_version_bridges(self.bridges, counts), [])
-        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.6.0")
+        self.assertEqual(self.bridges["bridges"][-1]["version"], "v1.7.0")
 
     def test_portal_link_version_and_count_integrity(self) -> None:
         self.assertEqual(validate_portal_integrity(self.manifest["release_version"]), [])
@@ -417,3 +417,55 @@ class TestV150Upgrades(unittest.TestCase):
             {"release_version": "v1.6.0"},
         )
         self.assertTrue(any("blind_control_report.json" in e for e in errs))
+
+
+class TestRedTeamV170Gates(unittest.TestCase):
+    """Tests for SELENE v1.7.0 6-gate quantitative red-team verification."""
+
+    def test_gate1_shadow_lock_flag(self):
+        from scripts.red_team_v170 import evaluate_gate1_coregistration
+        res = evaluate_gate1_coregistration(
+            inlier_count=16, rmse_px=0.3, shift_m=8.0, diameter_m=40.0, psr=6.0,
+            shift_vec_m=(8.0, 0.0), sun_vec_1=(1.0, 0.0), sun_vec_2=(-1.0, 0.0),
+        )
+        self.assertEqual(res["status"], "FAIL")
+        self.assertTrue(res["suspect_shadow_lock"])
+
+    def test_gate1_pass(self):
+        from scripts.red_team_v170 import evaluate_gate1_coregistration
+        res = evaluate_gate1_coregistration(
+            inlier_count=18, rmse_px=0.35, shift_m=1.2, diameter_m=40.0, psr=7.5,
+        )
+        self.assertEqual(res["status"], "PASS")
+        self.assertFalse(res["suspect_shadow_lock"])
+
+    def test_gate2_high_sun_core(self):
+        from scripts.red_team_v170 import evaluate_gate2_high_sun_core
+        self.assertEqual(evaluate_gate2_high_sun_core(36.0, 0.50, 0.5, 10.0)["status"], "PASS")
+        self.assertEqual(evaluate_gate2_high_sun_core(36.0, 0.12, 0.5, 10.0)["status"], "FAIL")
+        self.assertEqual(evaluate_gate2_high_sun_core(56.0, 0.50, 0.5, 10.0)["status"], "SKIP_HIGH_INC")
+
+    def test_gate3_apparent_dd(self):
+        from scripts.red_team_v170 import evaluate_gate3_apparent_dd
+        # Fresh crater at i=36 deg: L=1.09 m, D=7.5 m -> d/D ~ 0.20 -> FAIL
+        self.assertEqual(evaluate_gate3_apparent_dd(1.09, 36.0, 7.5)["status"], "FAIL")
+        # Deep shaft at i=36 deg: L=4.36 m, D=7.5 m -> d/D ~ 0.80 -> PASS
+        self.assertEqual(evaluate_gate3_apparent_dd(4.36, 36.0, 7.5)["status"], "PASS")
+
+    def test_gate4_and_gate5(self):
+        from scripts.red_team_v170 import evaluate_gate4_rim_halo, evaluate_gate5_edge_sharpness
+        self.assertEqual(evaluate_gate4_rim_halo(1.08, 0.0)["status"], "PASS")
+        self.assertEqual(evaluate_gate4_rim_halo(1.35, 220.0)["status"], "FAIL")
+        self.assertEqual(evaluate_gate5_edge_sharpness(1.2)["status"], "PASS")
+        self.assertEqual(evaluate_gate5_edge_sharpness(3.4)["status"], "FAIL")
+
+    def test_gate6_scale_gating(self):
+        from scripts.red_team_v170 import evaluate_gate6_multisensor
+        small = evaluate_gate6_multisensor(diameter_m=7.5, diviner_delta_t_k=0.0, minirf_halo_cpr=0.6)
+        self.assertEqual(small["diviner"], "DIVINER_NA_SUBPIXEL")
+        self.assertEqual(small["minirf"], "MINIRF_NA_SUBPIXEL")
+        self.assertEqual(small["status"], "PASS")
+        large = evaluate_gate6_multisensor(diameter_m=100.0, diviner_delta_t_k=85.0, minirf_halo_cpr=0.58)
+        self.assertEqual(large["diviner"], "PASS")
+        self.assertEqual(large["minirf"], "FLAG_FRESH_EJECTA_CPR")
+        self.assertEqual(large["status"], "REVIEW")

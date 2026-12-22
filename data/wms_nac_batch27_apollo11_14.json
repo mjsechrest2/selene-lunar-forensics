@@ -1,0 +1,135 @@
+{
+  "batch_id": "WMS-NAC-BATCH-27-APOLLO11-14",
+  "release_version": "v1.7.0",
+  "date_utc": "2026-12-22T23:10:00Z",
+  "endpoint": "https://wms.im-ldi.com/lroc",
+  "detector_version": "classical-shadow-geom-v1.1.0",
+  "resolution_m_px": 0.475,
+  "tile_size_m": 243,
+  "tile_px": 512,
+  "tiles_attempted": 12,
+  "tiles_ok": 12,
+  "bytes_streamed_main": 4618268,
+  "mb_streamed_main": 4.62,
+  "bytes_streamed_eagle_diag": 746803,
+  "all_temp_tiles_deleted": true,
+  "raw_hr_detections": 137,
+  "raw_by_site": {
+    "apollo_11": 135,
+    "apollo_14": 2
+  },
+  "tier4_kills": 130,
+  "tier4_breakdown": {
+    "missing_sunlit_opposite_rim": 104,
+    "secondary_crater_chain": 13,
+    "boulder_shadow_artifact": 13
+  },
+  "cleared_hr_detections": 7,
+  "cleared_passed_3sun_gate": 0,
+  "natural_strict_3sun_survivors": 0,
+  "blind_hardware_controls": {
+    "apollo_11_eagle": {
+      "lat": 0.6741,
+      "lon": 23.4731,
+      "direct_center_patch_41px": {
+        "hr_min": 0.0039,
+        "hr_dark_pct": 7.14,
+        "hs_min": 0.0,
+        "hs_dark_pct": 10.35,
+        "hs_pass": true,
+        "ls_min": 0.0039,
+        "ls_dark_pct": 6.96,
+        "ls_pass": true
+      },
+      "automated_detector_status": "tier4_killed_secondary_chain_8.00m_offset"
+    },
+    "apollo_14_antares": {
+      "lat": -3.6454,
+      "lon": -17.4714,
+      "direct_center_patch_41px": {
+        "hr_min": 0.2745,
+        "hr_dark_pct": 0.0,
+        "hs_min": 0.3255,
+        "hs_dark_pct": 0.0,
+        "hs_pass": false,
+        "ls_min": 0.0078,
+        "ls_dark_pct": 0.95,
+        "ls_pass": false
+      },
+      "automated_detector_status": "tier4_killed_23.69m_offset"
+    }
+  },
+  "cleared_candidates_all_failed_high_sun": [
+    {
+      "site": "A11",
+      "tile": "LM-CENTER",
+      "lat": 0.676644,
+      "lon": 23.476614,
+      "diam_m": 9.11,
+      "hs_min": 0.2784,
+      "hs_dark_pct": 0.0,
+      "ls_pass": true
+    },
+    {
+      "site": "A11",
+      "tile": "LM-CENTER",
+      "lat": 0.674374,
+      "lon": 23.475174,
+      "diam_m": 10.87,
+      "hs_min": 0.4745,
+      "hs_dark_pct": 0.0,
+      "ls_pass": true
+    },
+    {
+      "site": "A11",
+      "tile": "N-243m",
+      "lat": 0.686004,
+      "lon": 23.477037,
+      "diam_m": 5.47,
+      "hs_min": 0.5647,
+      "hs_dark_pct": 0.0,
+      "ls_pass": true
+    },
+    {
+      "site": "A11",
+      "tile": "E-243m",
+      "lat": 0.673623,
+      "lon": 23.482421,
+      "diam_m": 3.87,
+      "hs_min": 0.3255,
+      "hs_dark_pct": 0.0,
+      "ls_pass": false
+    },
+    {
+      "site": "A11",
+      "tile": "E-243m",
+      "lat": 0.672715,
+      "lon": 23.477318,
+      "diam_m": 2.68,
+      "hs_min": 0.1608,
+      "hs_dark_pct": 0.0,
+      "ls_pass": true
+    },
+    {
+      "site": "A11",
+      "tile": "E-243m",
+      "lat": 0.672699,
+      "lon": 23.47857,
+      "diam_m": 3.47,
+      "hs_min": 0.0706,
+      "hs_dark_pct": 0.16,
+      "ls_pass": true
+    },
+    {
+      "site": "A11",
+      "tile": "E-243m",
+      "lat": 0.671416,
+      "lon": 23.483407,
+      "diam_m": 3.56,
+      "hs_min": 0.3098,
+      "hs_dark_pct": 0.0,
+      "ls_pass": false
+    }
+  ],
+  "notes": "Read-only 3-angle sweep of Apollo 11 & 14 (nominal HR inc 60 deg / 58 deg). All 7 cleared Apollo 11 detections eliminated by high_sun gate. Apollo 14 W-243m succeeded on 60s retry."
+}
