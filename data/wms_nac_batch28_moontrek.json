@@ -1,0 +1,30 @@
+{
+  "batch_id": "MOONTREK-WMTS-BATCH-28-LACUS-MORTIS",
+  "release_version": "v1.7.0",
+  "date_utc": "2026-12-23T04:12:00Z",
+  "endpoint": "https://trek.nasa.gov/tiles/Moon/EQ/20200415_lacusmortis_orthomos_filled_8bit_lzw",
+  "target_control": "SELENE-LPA-008 (Lacus Mortis Pit)",
+  "target_lat": 44.9608,
+  "target_lon": 25.6119,
+  "zoom_levels": [
+    13,
+    14
+  ],
+  "tiles_attempted": 18,
+  "tiles_ok": 18,
+  "bytes_streamed": 481813,
+  "mb_streamed": 0.482,
+  "resolution_z14_m_px": {
+    "lat": 1.301,
+    "lon": 0.921
+  },
+  "pit_center_patch_stats_z14": {
+    "min": 0.0,
+    "p10": 0.0,
+    "median": 0.2863,
+    "dark_frac_lt_015_pct": 31.66
+  },
+  "evidence_plate": "docs/assets/plate_lacus_mortis_pit_moontrek.jpg",
+  "all_temp_tiles_deleted": true,
+  "notes": "First live non-Apollo NASA Moon Trek WMTS orthomosaic positive control (z=13 context + z=14 0.92 m/px E-W zoom) bypassing pds.mcp.nasa.gov HTTP 403. Zero auth required."
+}
